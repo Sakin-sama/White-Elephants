@@ -43,9 +43,9 @@
     };
 
     struct moveAbsoluteConditions {
-        bool isExitCondition = true;
-        double errorExitCondition = 5;
-        int timeoutExitCondition = 10000;
+        bool isAnyExitCondition = true;
+        std::optional<double> errorExitCondition = 5;
+        std::optional<int> timeoutExitCondition = 10000;
     };
 
     struct moveAbsoluteSensor {

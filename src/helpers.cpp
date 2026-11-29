@@ -59,30 +59,32 @@ then asks which type of button press we want
 
 //PID exit condition
     bool exitConditionPID(const pros::Motor& motor, const double desiredPosition, const int time, const moveAbsoluteSensor sensor, const moveAbsoluteConditions exitConditions) {
-        if (!exitConditions.isExitCondition) {
+        if (!exitConditions.isAnyExitCondition) {
             return true;
         }
 
-        if (exitConditions.timeoutExitCondition < time) {
+        if (exitConditions.timeoutExitCondition && *exitConditions.timeoutExitCondition < time) {
             return false;
         }
 
-        if (sensor.rotationSensor) {
-            if (exitConditions.errorExitCondition > std::abs((desiredPosition - (sensor.rotationSensor->get_position()/100.0)))) {
+        if (exitConditions.errorExitCondition) {
+            if (sensor.rotationSensor) {
+                if (*exitConditions.errorExitCondition > std::abs((desiredPosition - (sensor.rotationSensor->get_position()/100.0)))) {
+                    return false;
+                }
+                return true;
+            }
+
+            if (sensor.motorSensor) {
+                if (*exitConditions.errorExitCondition > std::abs((desiredPosition - sensor.motorSensor->get_position()))) {
+                    return false;
+                }
+                return true;
+            }
+
+            if (*exitConditions.errorExitCondition > std::abs((desiredPosition - motor.get_position()))) {
                 return false;
             }
-            return true;
-        }
-
-        if (sensor.motorSensor) {
-            if (exitConditions.errorExitCondition > std::abs((desiredPosition - (sensor.motorSensor->get_position()/100.0)))) {
-                return false;
-            }
-            return true;
-        }
-
-        if (exitConditions.errorExitCondition > std::abs((desiredPosition - (motor.get_position()/100.0)))) {
-            return false;
         }
 
         return true;
