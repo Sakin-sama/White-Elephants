@@ -7,6 +7,12 @@
     extern bool isIntaking;
     extern float drivetrainSpeedConstant;
     extern float currentDriveSpeedMultiplier;
+//Enums for classes
+    enum class buttonPressTypes {
+        HELD,
+        NEW_PRESS,
+        NEW_RELEASE
+    };
 //Structs
     struct motorControlOptions {
         /*
@@ -42,22 +48,21 @@
         double minSpeed = 0.0;
     };
 
+    struct buttonInput {
+        pros::controller_digital_e_t button;
+        buttonPressTypes pressType = buttonPressTypes::HELD;
+    };
+
     struct motorPIDConditions {
         bool isAnyExitCondition = true;
         std::optional<double> errorExitCondition = 5;
         std::optional<int> timeoutExitCondition = 10000;
+        std::vector<buttonInput> buttonsExitCondition = {};
     };
 
     struct motorPIDSensor {
         pros::Rotation *rotationSensor = nullptr;
         pros::Motor *motorSensor = nullptr;
-    };
-
-//Enums for classes
-    enum class buttonPressTypes {
-        HELD,
-        NEW_PRESS,
-        NEW_RELEASE
     };
 //Functions (can make own, ask for help as needed)
     //Miscellaneous helpers

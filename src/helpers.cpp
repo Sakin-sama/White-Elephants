@@ -16,7 +16,7 @@ Motor velocity conversion
 mostly for my own simplification
 */
 	double motorVelocity(int givenVelocity) {
-	    return (std::max(std::min(((givenVelocity * 127) / 100), 127), -127));
+	    return (std::max(std::min(((givenVelocity * 127.0) / 100.0), 127.0), -127.0));
 	}
 
 /*
@@ -61,6 +61,12 @@ then asks which type of button press we want
             return true;
         }
 
+        for (const buttonInput& button : exitConditions.buttonsExitCondition) {
+            if (buttonStatus(button.button, button.pressType)) {
+                return false;
+            }
+        }
+
         if (exitConditions.timeoutExitCondition && *exitConditions.timeoutExitCondition <= time) {
             return false;
         }
@@ -72,6 +78,7 @@ then asks which type of button press we want
             } else {
                 currentPosition = sensor.motorSensor->get_position();
             }
+            
             if (*exitConditions.errorExitCondition > std::abs(currentPosition - desiredPosition)) {
                 return false;
             }
