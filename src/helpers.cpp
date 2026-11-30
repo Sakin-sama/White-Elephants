@@ -118,8 +118,8 @@ that the old task has ended by the new call
             }
         
         //Declares PID and gives starting values
-            double previousPosition;
-            double currentPosition;
+            double previousPosition = 0;
+            double currentPosition = 0;
             if (sensor.rotationSensor) {
                 currentPosition = (sensor.rotationSensor->get_position()/100.0);
             } else {
