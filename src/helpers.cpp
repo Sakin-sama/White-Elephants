@@ -11,8 +11,6 @@
     bool isIntaking = false;
     float drivetrainSpeedConstant = 0.85;
     float currentDriveSpeedMultiplier = 1.0;
-//Maps
-    std::unordered_map<int, std::unique_ptr<pros::Task>> motorPIDTasks;
 /*
 Motor velocity conversion
 mostly for my own simplification
@@ -58,31 +56,23 @@ then asks which type of button press we want
     }
 
 //PID exit condition
-    bool exitConditionPID(const pros::Motor& motor, const double desiredPosition, const int time, const moveAbsoluteSensor sensor, const moveAbsoluteConditions exitConditions) {
+    bool exitConditionPID(const double desiredPosition, const int time, const motorPIDSensor sensor, const motorPIDConditions exitConditions) {
         if (!exitConditions.isAnyExitCondition) {
             return true;
         }
 
-        if (exitConditions.timeoutExitCondition && *exitConditions.timeoutExitCondition < time) {
+        if (exitConditions.timeoutExitCondition && *exitConditions.timeoutExitCondition <= time) {
             return false;
         }
 
         if (exitConditions.errorExitCondition) {
+            double currentPosition = 0;
             if (sensor.rotationSensor) {
-                if (*exitConditions.errorExitCondition > std::abs((desiredPosition - (sensor.rotationSensor->get_position()/100.0)))) {
-                    return false;
-                }
-                return true;
+                currentPosition = sensor.rotationSensor->get_position()/100.0;
+            } else {
+                currentPosition = sensor.motorSensor->get_position();
             }
-
-            if (sensor.motorSensor) {
-                if (*exitConditions.errorExitCondition > std::abs((desiredPosition - sensor.motorSensor->get_position()))) {
-                    return false;
-                }
-                return true;
-            }
-
-            if (*exitConditions.errorExitCondition > std::abs((desiredPosition - motor.get_position()))) {
+            if (*exitConditions.errorExitCondition > std::abs(currentPosition - desiredPosition)) {
                 return false;
             }
         }
@@ -108,7 +98,7 @@ then asks which type of button press we want
             return 0;
         }
 
-        return previousI + (desiredPosition - currentPosition);
+        return previousI + (0.025 * (desiredPosition - currentPosition));
     }
 
 //D value updates
@@ -121,20 +111,21 @@ THIS FUNCTION THREADS
 Do not call it for a singular motor multiple times unless certain
 that the old task has ended by the new call
 */
-    void motorPID(const pros::Motor motor, const double desiredPosition, const moveAbsoluteSensor sensor, const struct moveAbsolutePID PID, const struct moveAbsoluteConditions exitConditions) {
+    void motorPID(pros::Motor& motor, const double desiredPosition, motorPIDSensor sensor, const struct motorPIDValues PID, const struct motorPIDConditions exitConditions) {
+        //Defaults sensor to given motor if no sensor given
+            if (!sensor.rotationSensor && !sensor.motorSensor) {
+                sensor.motorSensor = &motor;
+            }
+        
         //Declares PID and gives starting values
             double previousPosition;
             double currentPosition;
             if (sensor.rotationSensor) {
-                previousPosition = (sensor.rotationSensor->get_position()/100.0);
                 currentPosition = (sensor.rotationSensor->get_position()/100.0);
-            } else if (sensor.motorSensor) {
-                previousPosition = sensor.motorSensor->get_position();
-                currentPosition = sensor.motorSensor->get_position();
             } else {
-                previousPosition = motor.get_position();
-                currentPosition = motor.get_position();
+                currentPosition = sensor.motorSensor->get_position();
             }
+            previousPosition = currentPosition;
             double P = 0;
             double I = 0;
             double D = 0;
@@ -142,14 +133,12 @@ that the old task has ended by the new call
             double velocity = 0;
     
         //Runs PID program
-            while (exitConditionPID(motor, desiredPosition, time, sensor, exitConditions)) {
+            while (exitConditionPID(desiredPosition, time, sensor, exitConditions)) {
                 //Runs PID calculations
                     if (sensor.rotationSensor) {
                         currentPosition = sensor.rotationSensor->get_position()/100.0;
-                    } else if (sensor.motorSensor) {
-                        currentPosition = sensor.motorSensor->get_position();
                     } else {
-                        currentPosition = motor.get_position();
+                        currentPosition = sensor.motorSensor->get_position();
                     }
                     P = returnP(desiredPosition, currentPosition);
                     I = returnI(I, previousPosition, currentPosition, desiredPosition);
