@@ -113,11 +113,46 @@ void opcontrol() {
     pros::Task liftPlateAutomation([=]() {
         while (true) {
             if ((liftRotatorPosition.get_position()/100.0) < 150) {
-                motorPID(liftPlate, -(1*(liftRotatorPosition.get_position()/100.0)/3), {.rotationSensor = &liftPlatePosition}, {.kP = 0.5, .kD = 0.01, .maxSpeed = motorVelocity(15)}, {.timeoutExitCondition = 150});
+                motorPID(
+                    liftPlate,
+                    -(1*(liftRotatorPosition.get_position()/100.0)/3),
+                    {.rotationSensor = &liftPlatePosition},
+                    {
+                        .kP = 0.5,
+                        .kI = 1,
+                        .kD = 0.01,
+                        .maxSpeed = motorVelocity(15)
+                    },
+                    {
+                        .errorExitCondition = std::nullopt,
+                        .timeoutExitCondition = std::nullopt,
+                        .buttonsExitCondition = {
+                            {pros::E_CONTROLLER_DIGITAL_L1},
+                            {pros::E_CONTROLLER_DIGITAL_L2}
+                        }
+                    });
             }
 
             if ((liftRotatorPosition.get_position()/100.0) >= 150) {
-                motorPID(liftPlate, 90-(1*(liftRotatorPosition.get_position()/100.0)/3), {.rotationSensor = &liftPlatePosition}, {.kP = 0.5, .kD = 0.01, .maxSpeed = motorVelocity(15)}, {.timeoutExitCondition = 150});
+                motorPID(
+                    liftPlate,
+                    90-(1*(liftRotatorPosition.get_position()/100.0)/3),
+                    {.rotationSensor = &liftPlatePosition},
+                    {
+                        .kP = 0.5,
+                        .kI = 1,
+                        .kD = 0.01,
+                        .maxSpeed = motorVelocity(15)
+                    },
+                    {
+                        .errorExitCondition = std::nullopt,
+                        .timeoutExitCondition = std::nullopt,
+                        .buttonsExitCondition = {
+                            {pros::E_CONTROLLER_DIGITAL_L1},
+                            {pros::E_CONTROLLER_DIGITAL_L2}
+                        }
+                    }
+                );
             }
             pros::delay(50);
         }
@@ -125,26 +160,31 @@ void opcontrol() {
 	//All of the robot controls
 	pros::Task robotControl([&] {
 	  while (true) {
-		motorControls({
-			//Controls options for motors
-			//remove entire line for no control of said motor
-			.intakeForward = pros::E_CONTROLLER_DIGITAL_B,
-			.intakeBackward = pros::E_CONTROLLER_DIGITAL_A,
-			.liftUp = pros::E_CONTROLLER_DIGITAL_L1,
-			.liftDown = pros::E_CONTROLLER_DIGITAL_L2,
-			.liftRotatorUp = pros::E_CONTROLLER_DIGITAL_R1,
-			.liftRotatorDown = pros::E_CONTROLLER_DIGITAL_R2
-		},{
-			//Speed options for the motors
-			//remove entire line for default speed of 100% for said motor
-			.intakeSpeed = motorVelocity(85),
-			.liftSpeed = motorVelocity(90),
-			.liftRotatorSpeed = motorVelocity(40)
-		});
+		motorControls(
+            {
+                //Controls options for motors
+                //remove entire line for no control of said motor
+                .intakeForward = pros::E_CONTROLLER_DIGITAL_B,
+                .intakeBackward = pros::E_CONTROLLER_DIGITAL_A,
+                .liftUp = pros::E_CONTROLLER_DIGITAL_L1,
+                .liftDown = pros::E_CONTROLLER_DIGITAL_L2,
+                .liftRotatorUp = pros::E_CONTROLLER_DIGITAL_R1,
+                .liftRotatorDown = pros::E_CONTROLLER_DIGITAL_R2
+		    },
+        {
+                //Speed options for the motors
+                //remove entire line for default speed of 100% for said motor
+                .intakeSpeed = motorVelocity(85),
+                .liftSpeed = motorVelocity(90),
+                .liftRotatorSpeed = motorVelocity(40)
+		    }
+        );
 
-		pneumaticControls({
-            .clawToggle = pros::E_CONTROLLER_DIGITAL_X
-        });
+		pneumaticControls( 
+            {
+                .clawToggle = pros::E_CONTROLLER_DIGITAL_X
+            }
+        );
 		//Delay for resources
 		pros::delay(10);
 	  }

@@ -15,7 +15,7 @@
 Motor velocity conversion
 mostly for my own simplification
 */
-	double motorVelocity(int givenVelocity) {
+	double motorVelocity(double givenVelocity) {
 	    return (std::max(std::min(((givenVelocity * 127.0) / 100.0), 127.0), -127.0));
 	}
 
@@ -94,14 +94,7 @@ then asks which type of button press we want
 
 //I value updates
     double returnI(const double previousI, const double previousPosition, const double currentPosition, const double desiredPosition) {
-        bool crossedTarget;
-        if (std::signbit(previousPosition - desiredPosition) == std::signbit(currentPosition - desiredPosition)) {
-            crossedTarget = false;
-        } else {
-            crossedTarget = true;
-        }
-
-        if (crossedTarget) {
+        if (std::signbit(previousPosition - desiredPosition) != std::signbit(currentPosition - desiredPosition)) {
             return 0;
         }
 

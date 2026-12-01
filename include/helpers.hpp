@@ -66,7 +66,7 @@
     };
 //Functions (can make own, ask for help as needed)
     //Miscellaneous helpers
-        double motorVelocity(int givenVelocity);
+        double motorVelocity(double givenVelocity);
         float drivetrainSpeedModifier(const std::optional<pros::controller_digital_e_t>& button = std::nullopt);
         bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum buttonPressTypes& pressType = buttonPressTypes::HELD);
         bool exitConditionPID(const double desiredPosition, const int time, const motorPIDSensor sensor, const motorPIDConditions exitConditions);
