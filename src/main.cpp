@@ -119,18 +119,17 @@ void opcontrol() {
                     -(1*(liftRotatorPosition.get_position()/100.0)/3),
                     {.rotationSensor = &liftPlatePosition},
                     {
-                        .kP = 1.45,
+                        .kP = 1.35,
                         .kI = 0,
                         .kD = 0.1,
                     },
                     {
                         .errorExitCondition = std::nullopt,
-                        .timeoutExitCondition = 150,
-                        // .timeoutExitCondition = std::nullopt,
-                        // .buttonsExitCondition = {
-                        //     {pros::E_CONTROLLER_DIGITAL_L1},
-                        //     {pros::E_CONTROLLER_DIGITAL_L2}
-                        // }
+                        .timeoutExitCondition = std::nullopt,
+                        .buttonsExitCondition = {
+                            {pros::E_CONTROLLER_DIGITAL_R1},
+                            {pros::E_CONTROLLER_DIGITAL_R2}
+                        }
                     });
             }
 
@@ -147,11 +146,11 @@ void opcontrol() {
                     },
                     {
                         .errorExitCondition = std::nullopt,
-                        .timeoutExitCondition = 150,
-                        // .buttonsExitCondition = {
-                        //     {pros::E_CONTROLLER_DIGITAL_L1},
-                        //     {pros::E_CONTROLLER_DIGITAL_L2}
-                        // }
+                        .timeoutExitCondition = std::nullopt,
+                        .buttonsExitCondition = {
+                            {pros::E_CONTROLLER_DIGITAL_R1},
+                            {pros::E_CONTROLLER_DIGITAL_R2}
+                        }
                     }
                 );
             }
@@ -176,8 +175,6 @@ void opcontrol() {
                 //Speed options for the motors
                 //remove entire line for default speed of 100% for said motor
                 .intakeSpeed = motorVelocity(85),
-                .liftSpeed = motorVelocity(90),
-                .liftRotatorSpeed = motorVelocity(40)
 		    }
         );
 

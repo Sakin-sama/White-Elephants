@@ -56,7 +56,7 @@ then asks which type of button press we want
     }
 
 //PID exit condition
-    bool exitConditionPID(const double desiredPosition, const int time, const motorPIDSensor sensor, const motorPIDConditions exitConditions) {
+    bool exitConditionPID(const double currentPosition, const double desiredPosition, const int time, const motorPIDConditions exitConditions) {
         if (!exitConditions.isAnyExitCondition) {
             return true;
         }
@@ -71,17 +71,8 @@ then asks which type of button press we want
             return false;
         }
 
-        if (exitConditions.errorExitCondition) {
-            double currentPosition = 0;
-            if (sensor.rotationSensor) {
-                currentPosition = sensor.rotationSensor->get_position()/100.0;
-            } else {
-                currentPosition = sensor.motorSensor->get_position();
-            }
-            
-            if (*exitConditions.errorExitCondition > std::abs(currentPosition - desiredPosition)) {
-                return false;
-            }
+        if (exitConditions.errorExitCondition && std::abs(currentPosition - desiredPosition) > *exitConditions.errorExitCondition) {
+            return false;
         }
 
         return true;
@@ -106,11 +97,7 @@ then asks which type of button press we want
         return (previousPosition - currentPosition)/0.025;
     }
 
-/*
-THIS FUNCTION THREADS
-Do not call it for a singular motor multiple times unless certain
-that the old task has ended by the new call
-*/
+//PID function, single motor version
     void motorPID(pros::Motor& motor, const double desiredPosition, motorPIDSensor sensor, const struct motorPIDValues PID, const struct motorPIDConditions exitConditions) {
         //Defaults sensor to given motor if no sensor given
             if (!sensor.rotationSensor && !sensor.motorSensor) {
@@ -156,8 +143,58 @@ that the old task has ended by the new call
                     motor.move(velocity);
                     pros::delay(25);
                     time += 25;
-            } while (exitConditionPID(desiredPosition, time, sensor, exitConditions));
+            } while (exitConditionPID(currentPosition, desiredPosition, time, exitConditions));
             motor.brake();
+    }
+
+//PID function, motor group version
+    void motorPID(pros::MotorGroup& motors, const double desiredPosition, motorGroupPIDSensor sensor, const struct motorPIDValues PID, const struct motorPIDConditions exitConditions) {
+        //Defaults sensor to given motor if no sensor given
+            if (!sensor.rotationSensor && !sensor.motorGroupSensor) {
+                sensor.motorGroupSensor = 0;
+            }
+        
+        //Declares PID and gives starting values
+            double previousPosition = 0;
+            double currentPosition = 0;
+            if (sensor.rotationSensor) {
+                currentPosition = (sensor.rotationSensor->get_position()/100.0);
+            } else {
+                currentPosition = motors.get_position(*sensor.motorGroupSensor);
+            }
+            previousPosition = currentPosition;
+            double P = 0;
+            double I = 0;
+            double D = 0;
+            int time = 0;
+            double velocity = 0;
+    
+        //Runs PID program
+            do {
+                //Runs PID calculations
+                    if (sensor.rotationSensor) {
+                        currentPosition = sensor.rotationSensor->get_position()/100.0;
+                    } else {
+                        currentPosition = motors.get_position(*sensor.motorGroupSensor);
+                    }
+                    P = returnP(desiredPosition, currentPosition);
+                    I = returnI(I, previousPosition, currentPosition, desiredPosition);
+                    D = returnD(currentPosition, previousPosition);
+                    previousPosition = currentPosition;
+                
+                //Uses PID on motor and gives small delay
+                    velocity = std::clamp((P * PID.kP) + (I * PID.kI) + (D * PID.kD), -PID.maxSpeed, PID.maxSpeed);
+                    if (0 < velocity && velocity < PID.minSpeed) {
+                        velocity = PID.minSpeed;
+                    }
+                    if (-PID.minSpeed < velocity && velocity < 0) {
+                        velocity = -PID.minSpeed;
+                    }
+                    motors.move(velocity);
+                    pros::delay(25);
+                    time += 25;
+            } while (exitConditionPID(currentPosition, desiredPosition, time, exitConditions));
+            motors.brake();
     }
 
 //Function for intaking
