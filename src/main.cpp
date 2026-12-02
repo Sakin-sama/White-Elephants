@@ -27,12 +27,12 @@ void initialize() {
 	pros::Task screenTask([&]() {
 		while (true) {
 			// print robot location to the brain screen
-			// pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
-			// pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
+			pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
+			pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
 			pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
 			pros::lcd::print(3, "Lift: %f", lift.get_position()); // lift position
-			pros::lcd::print(4, "isIntaking: %f", isIntaking); // is the intake running
-			pros::lcd::print(5, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
+			pros::lcd::print(4, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
+			pros::lcd::print(5, "ratio: %f", (90-(liftPlatePosition.get_position()/100.0))/(liftRotatorPosition.get_position()/100.0)); // what is the ratio of the lift plate to the lift rotator
             pros::lcd::print(6, "liftRotator: %f", (liftRotatorPosition.get_position()/100.0)); // what is the position of the lift rotator
             pros::lcd::print(7, "liftPlate: %f", (liftPlatePosition.get_position()/100.0)); // what is the position of the lift plate
 			// log position telemetry
@@ -112,45 +112,46 @@ void opcontrol() {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
     pros::Task liftPlateAutomation([=]() {
         while (true) {
+
             if ((liftRotatorPosition.get_position()/100.0) < 150) {
                 motorPID(
                     liftPlate,
                     -(1*(liftRotatorPosition.get_position()/100.0)/3),
                     {.rotationSensor = &liftPlatePosition},
                     {
-                        .kP = 0.5,
-                        .kI = 1,
-                        .kD = 0.01,
-                        .maxSpeed = motorVelocity(15)
+                        .kP = 1.45,
+                        .kI = 0,
+                        .kD = 0.1,
                     },
                     {
                         .errorExitCondition = std::nullopt,
-                        .timeoutExitCondition = std::nullopt,
-                        .buttonsExitCondition = {
-                            {pros::E_CONTROLLER_DIGITAL_L1},
-                            {pros::E_CONTROLLER_DIGITAL_L2}
-                        }
+                        .timeoutExitCondition = 150,
+                        // .timeoutExitCondition = std::nullopt,
+                        // .buttonsExitCondition = {
+                        //     {pros::E_CONTROLLER_DIGITAL_L1},
+                        //     {pros::E_CONTROLLER_DIGITAL_L2}
+                        // }
                     });
             }
 
             if ((liftRotatorPosition.get_position()/100.0) >= 150) {
                 motorPID(
                     liftPlate,
-                    90-(1*(liftRotatorPosition.get_position()/100.0)/3),
+                    90-(3.0*(liftRotatorPosition.get_position()/100.0)/10.0),
                     {.rotationSensor = &liftPlatePosition},
                     {
-                        .kP = 0.5,
-                        .kI = 1,
-                        .kD = 0.01,
-                        .maxSpeed = motorVelocity(15)
+                        .kP = 1.65,
+                        .kI = 0,
+                        .kD = 0.15,
+                        .minSpeed = motorVelocity(5)
                     },
                     {
                         .errorExitCondition = std::nullopt,
-                        .timeoutExitCondition = std::nullopt,
-                        .buttonsExitCondition = {
-                            {pros::E_CONTROLLER_DIGITAL_L1},
-                            {pros::E_CONTROLLER_DIGITAL_L2}
-                        }
+                        .timeoutExitCondition = 150,
+                        // .buttonsExitCondition = {
+                        //     {pros::E_CONTROLLER_DIGITAL_L1},
+                        //     {pros::E_CONTROLLER_DIGITAL_L2}
+                        // }
                     }
                 );
             }

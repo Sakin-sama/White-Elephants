@@ -133,7 +133,7 @@ that the old task has ended by the new call
             double velocity = 0;
     
         //Runs PID program
-            while (exitConditionPID(desiredPosition, time, sensor, exitConditions)) {
+            do {
                 //Runs PID calculations
                     if (sensor.rotationSensor) {
                         currentPosition = sensor.rotationSensor->get_position()/100.0;
@@ -156,7 +156,7 @@ that the old task has ended by the new call
                     motor.move(velocity);
                     pros::delay(25);
                     time += 25;
-            }
+            } while (exitConditionPID(desiredPosition, time, sensor, exitConditions));
             motor.brake();
     }
 
@@ -248,8 +248,7 @@ Claw toggle function
 */
     void clawStateControl(bool toggle) {
         if (toggle) {
-            clawLeft.toggle();
-            clawRight.toggle();
+            clawToggle.toggle();
         }
     }
 /*

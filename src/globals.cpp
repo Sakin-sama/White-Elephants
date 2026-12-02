@@ -9,19 +9,18 @@
 
 //Motors
   //Miscellaneous motors
-    pros::Motor intake(20, pros::v5::MotorGears::blue);
-    pros::Motor liftPlate(-2, pros::v5::MotorGears::green);
-    pros::Motor liftRotator(-1,pros::v5::MotorGears::green);
-    pros::MotorGroup lift({-11,20}, pros::v5::MotorGears::green);
+    pros::Motor intake(2, pros::v5::MotorGears::blue);
+    pros::Motor liftPlate(-4, pros::v5::MotorGears::green);
+    pros::Motor liftRotator(-8,pros::v5::MotorGears::green);
+    pros::MotorGroup lift({-3,9}, pros::v5::MotorGears::green);
 
   //Drivetrain
-    pros::MotorGroup intakeRight({10,-10}, pros::v5::MotorGears::green);
-    pros::MotorGroup intakeLeft({-10,10}, pros::v5::MotorGears::green);
+    pros::MotorGroup intakeRight({12,11}, pros::v5::MotorGears::green);
+    pros::MotorGroup intakeLeft({-20,-19}, pros::v5::MotorGears::green);
 
 //Pneumatics
   //Claw - Left/Right is relative to INTAKE
-    pros::adi::Pneumatics clawLeft('H', false);
-    pros::adi::Pneumatics clawRight('A', false);
+    pros::adi::Pneumatics clawToggle('A', true);
 
 
 //Sensors
@@ -29,14 +28,14 @@
 
 //Rotation sensors
     //Miscellaneous
-        pros::Rotation liftRotatorPosition(-3);
-        pros::Rotation liftPlatePosition(4);
+        pros::Rotation liftRotatorPosition(-7);
+        pros::Rotation liftPlatePosition(6);
     //Tracking Wheels
-        pros::Rotation verticalEncoder(18);
-        lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_2, -0.75);
+        pros::Rotation verticalEncoder(21);
+        lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_2, 0);
 
-        pros::Rotation horizontalEncoder(14);
-        lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_2, -0.75);
+        pros::Rotation horizontalEncoder(1);
+        lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_2, 0);
 
 //Odometry Settings
   	lemlib::OdomSensors Sensors(

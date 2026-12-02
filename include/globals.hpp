@@ -26,8 +26,7 @@
   extern pros::MotorGroup lift;
   
 //Pneumatics
-  extern pros::adi::Pneumatics clawLeft;
-  extern pros::adi::Pneumatics clawRight;
+  extern pros::adi::Pneumatics clawToggle;
 
 //Sensors
   extern pros::Imu imu;
