@@ -119,7 +119,7 @@ void opcontrol() {
                     -(1*(liftRotatorPosition.get_position()/100.0)/3),
                     {.rotationSensor = &liftPlatePosition},
                     {
-                        .kP = 1.35,
+                        .kP = 1.25,
                         .kI = 0,
                         .kD = 0.1,
                     },
@@ -140,7 +140,7 @@ void opcontrol() {
                     {.rotationSensor = &liftPlatePosition},
                     {
                         .kP = 1.65,
-                        .kI = 0,
+                        .kI = 2.5,
                         .kD = 0.15,
                         .minSpeed = motorVelocity(5)
                     },
