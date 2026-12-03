@@ -218,39 +218,28 @@ then asks which type of button press we want
 	}
 
 //Function for your lift
-	void liftControl(bool up, bool down, double speed) {
-        if (up && ((liftRotatorPosition.get_position()/100.0) > 125)) {
-            // lift.move_absolute(1080, speed);
-            lift.move(speed);
+	void liftControl(bool up, bool down, double liftSpeed, double rotatorSpeed) {
+        if (up && ((liftRotatorPosition.get_position()/100.0) < 800)) {
+            liftRotator.move_absolute(820, rotatorSpeed);
             return;
         }
 
+        // if (up) {
+        //     lift.move_absolute(1080, liftSpeed);
+        //     return;
+        // }
+
+        // if (down && lift.get_position() > 25) {
+        //     lift.move_absolute(0, liftSpeed);
+        //     return;
+        // }
+
         if (down) {
-            lift.move_absolute(0, speed);
+            liftRotator.move_absolute(0,rotatorSpeed);
             return;
         }
 
         lift.brake();
-	}
-
-
-//Function for your claw rotator
-	void liftRotatorControl(bool up, bool down, double speed) {
-        if (up) {
-            liftRotator.move_absolute(540, speed);
-            return;
-        }
-
-        if (down && (lift.get_position() > 25)) {
-            liftRotator.move_absolute(140, speed);
-            return;
-        }
-
-        if (down) {
-            liftRotator.move_absolute(0,speed);
-            return;
-        }
-
         liftRotator.brake();
 	}
 
@@ -269,15 +258,9 @@ assign controls in main.cpp
 		liftControl(
 			buttonStatus(options.liftUp),
 			buttonStatus(options.liftDown),
-			motorVelocity(speedOptions.liftSpeed)
-		);
-
-		liftRotatorControl(
-			buttonStatus(options.liftRotatorUp),
-			buttonStatus(options.liftRotatorDown),
+			motorVelocity(speedOptions.liftSpeed),
 			motorVelocity(speedOptions.liftRotatorSpeed)
 		);
-
 	}
 
 /*

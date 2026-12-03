@@ -33,7 +33,8 @@ void initialize() {
 			pros::lcd::print(3, "Lift: %f", lift.get_position()); // lift position
 			pros::lcd::print(4, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
 			pros::lcd::print(5, "ratio: %f", (90-(liftPlatePosition.get_position()/100.0))/(liftRotatorPosition.get_position()/100.0)); // what is the ratio of the lift plate to the lift rotator
-            pros::lcd::print(6, "liftRotator: %f", (liftRotatorPosition.get_position()/100.0)); // what is the position of the lift rotator
+            // pros::lcd::print(6, "liftRotator: %f", (liftRotatorPosition.get_position()/100.0)); // what is the position of the lift rotator
+            pros::lcd::print(6, "liftRotator: %f", liftRotator.get_position())  ; // what is the position of the lift rotator
             pros::lcd::print(7, "liftPlate: %f", (liftPlatePosition.get_position()/100.0)); // what is the position of the lift plate
 			// log position telemetry
 			lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
@@ -52,8 +53,8 @@ void initialize() {
 	liftRotator.tare_position();
     liftPlate.tare_position();
 	lift.set_zero_position(0);
-    liftRotator.set_zero_position(-15);
-    liftRotatorPosition.set_position(1500);
+    liftRotator.set_zero_position(0);
+    liftRotatorPosition.set_position(0);
     liftPlate.set_zero_position(0);
     liftPlatePosition.set_position(0);
 	
@@ -167,14 +168,12 @@ void opcontrol() {
                 .intakeForward = pros::E_CONTROLLER_DIGITAL_B,
                 .intakeBackward = pros::E_CONTROLLER_DIGITAL_A,
                 .liftUp = pros::E_CONTROLLER_DIGITAL_L1,
-                .liftDown = pros::E_CONTROLLER_DIGITAL_L2,
-                .liftRotatorUp = pros::E_CONTROLLER_DIGITAL_R1,
-                .liftRotatorDown = pros::E_CONTROLLER_DIGITAL_R2
+                .liftDown = pros::E_CONTROLLER_DIGITAL_L2
 		    },
         {
                 //Speed options for the motors
                 //remove entire line for default speed of 100% for said motor
-                .intakeSpeed = motorVelocity(85),
+                .intakeSpeed = motorVelocity(40),
 		    }
         );
 
