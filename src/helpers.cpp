@@ -219,23 +219,23 @@ then asks which type of button press we want
 
 //Function for your lift
 	void liftControl(bool up, bool down, double liftSpeed, double rotatorSpeed) {
-        if (up && ((liftRotatorPosition.get_position()/100.0) < 800)) {
-            liftRotator.move_absolute(820, rotatorSpeed);
+        if (up && ((liftRotatorPosition.get_position()/100.0) < 425)) {
+            liftRotator.move(rotatorSpeed);
             return;
         }
 
-        // if (up) {
-        //     lift.move_absolute(1080, liftSpeed);
-        //     return;
-        // }
+        if (up) {
+            lift.move(liftSpeed);
+            return;
+        }
 
-        // if (down && lift.get_position() > 25) {
-        //     lift.move_absolute(0, liftSpeed);
-        //     return;
-        // }
+        if (down && lift.get_position() > 25) {
+            lift.move_absolute(0, liftSpeed);
+            return;
+        }
 
         if (down) {
-            liftRotator.move_absolute(0,rotatorSpeed);
+            liftRotator.move(-rotatorSpeed*0.5);
             return;
         }
 

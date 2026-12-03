@@ -33,8 +33,7 @@ void initialize() {
 			pros::lcd::print(3, "Lift: %f", lift.get_position()); // lift position
 			pros::lcd::print(4, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
 			pros::lcd::print(5, "ratio: %f", (90-(liftPlatePosition.get_position()/100.0))/(liftRotatorPosition.get_position()/100.0)); // what is the ratio of the lift plate to the lift rotator
-            // pros::lcd::print(6, "liftRotator: %f", (liftRotatorPosition.get_position()/100.0)); // what is the position of the lift rotator
-            pros::lcd::print(6, "liftRotator: %f", liftRotator.get_position())  ; // what is the position of the lift rotator
+            pros::lcd::print(6, "liftRotator: %f", (liftRotatorPosition.get_position()/100.0)); // what is the position of the lift rotator
             pros::lcd::print(7, "liftPlate: %f", (liftPlatePosition.get_position()/100.0)); // what is the position of the lift plate
 			// log position telemetry
 			lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
@@ -117,7 +116,7 @@ void opcontrol() {
             if ((liftRotatorPosition.get_position()/100.0) < 150) {
                 motorPID(
                     liftPlate,
-                    -(1*(liftRotatorPosition.get_position()/100.0)/3),
+                    -((liftRotatorPosition.get_position()/100.0)/3),
                     {.rotationSensor = &liftPlatePosition},
                     {
                         .kP = 1.35,
@@ -128,8 +127,8 @@ void opcontrol() {
                         .errorExitCondition = std::nullopt,
                         .timeoutExitCondition = std::nullopt,
                         .buttonsExitCondition = {
-                            {pros::E_CONTROLLER_DIGITAL_R1},
-                            {pros::E_CONTROLLER_DIGITAL_R2}
+                            {pros::E_CONTROLLER_DIGITAL_L1},
+                            {pros::E_CONTROLLER_DIGITAL_L2}
                         }
                     });
             }
@@ -140,8 +139,8 @@ void opcontrol() {
                     90-(3.0*(liftRotatorPosition.get_position()/100.0)/10.0),
                     {.rotationSensor = &liftPlatePosition},
                     {
-                        .kP = 1.65,
-                        .kI = 0,
+                        .kP = 1.55,
+                        .kI = 1,
                         .kD = 0.15,
                         .minSpeed = motorVelocity(5)
                     },
@@ -149,8 +148,8 @@ void opcontrol() {
                         .errorExitCondition = std::nullopt,
                         .timeoutExitCondition = std::nullopt,
                         .buttonsExitCondition = {
-                            {pros::E_CONTROLLER_DIGITAL_R1},
-                            {pros::E_CONTROLLER_DIGITAL_R2}
+                            {pros::E_CONTROLLER_DIGITAL_L1},
+                            {pros::E_CONTROLLER_DIGITAL_L2}
                         }
                     }
                 );
@@ -173,7 +172,8 @@ void opcontrol() {
         {
                 //Speed options for the motors
                 //remove entire line for default speed of 100% for said motor
-                .intakeSpeed = motorVelocity(40),
+                .intakeSpeed = motorVelocity(100),
+                .liftRotatorSpeed = motorVelocity(60),
 		    }
         );
 

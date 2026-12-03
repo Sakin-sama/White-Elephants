@@ -11,7 +11,7 @@
   //Miscellaneous motors
     pros::Motor intake(2, pros::v5::MotorGears::blue);
     pros::Motor liftPlate(-4, pros::v5::MotorGears::green);
-    pros::Motor liftRotator(8,pros::v5::MotorGears::green);
+    pros::Motor liftRotator(-8,pros::v5::MotorGears::green);
     pros::MotorGroup lift({-3,9}, pros::v5::MotorGears::green);
 
   //Drivetrain
@@ -28,7 +28,7 @@
 
 //Rotation sensors
     //Miscellaneous
-        pros::Rotation liftRotatorPosition(-7);
+        pros::Rotation liftRotatorPosition(7);
         pros::Rotation liftPlatePosition(6);
     //Tracking Wheels
         pros::Rotation verticalEncoder(21);
