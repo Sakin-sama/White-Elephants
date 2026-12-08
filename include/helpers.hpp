@@ -23,11 +23,13 @@
         std::optional<pros::controller_digital_e_t> intakeBackward = std::nullopt;
         std::optional<pros::controller_digital_e_t> liftUp = std::nullopt;
         std::optional<pros::controller_digital_e_t> liftDown = std::nullopt;
+        std::optional<pros::controller_digital_e_t> clawUp = std::nullopt;
+        std::optional<pros::controller_digital_e_t> clawDown = std::nullopt;
     };
     struct motorSpeedOptions {
         double intakeSpeed = 127;
         double liftSpeed = 127;
-        double liftRotatorSpeed = 127;
+        double clawSpeed = 127;
     };
     
     struct pneumaticControlOptions {
@@ -81,7 +83,8 @@
     //Related to motors (use motorControls, do not remove it)
         void motorControls(const struct motorControlOptions& options = {}, const struct motorSpeedOptions& speedOptions = {});
         void intakeControl(bool forward, bool backward, double speed);
-        void liftControl(bool up, bool down, double liftSpeed, double rotatorSpeed);
+        void liftControl(bool up, bool down, double liftSpeed);
+        void clawControl(bool up, bool down, double clawSpeed);
     //Related to pneumatics (use pneumaticControls, do not remove it)
         void pneumaticControls(const struct pneumaticControlOptions& options = {});
         void clawStateControl(bool toggle);

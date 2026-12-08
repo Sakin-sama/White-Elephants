@@ -218,31 +218,34 @@ then asks which type of button press we want
 	}
 
 //Function for your lift
-	void liftControl(bool up, bool down, double liftSpeed, double rotatorSpeed) {
-        if (up && ((liftRotatorPosition.get_position()/100.0) < 425)) {
-            liftRotator.move(rotatorSpeed);
-            return;
-        }
-
+	void liftControl(bool up, bool down, double liftSpeed) {
         if (up) {
             lift.move(liftSpeed);
-            liftRotator.brake();
-            return;
-        }
-
-        if (down && lift.get_position() > 25) {
-            lift.move_absolute(0, liftSpeed);
             return;
         }
 
         if (down) {
-            liftRotator.move(-rotatorSpeed*0.5);
+            lift.move(-liftSpeed);
             return;
         }
 
         lift.brake();
-        liftRotator.brake();
 	}
+
+// Function for claw
+    void clawControl(bool up, bool down, double clawSpeed) {
+        if (up) {
+            claw.move(clawSpeed);
+            return;
+        }
+
+        if (down) {
+            claw.move(-clawSpeed);
+            return;
+        }
+
+        claw.brake();
+    }
 
 /*
 Motor controls
@@ -259,9 +262,14 @@ assign controls in main.cpp
 		liftControl(
 			buttonStatus(options.liftUp),
 			buttonStatus(options.liftDown),
-			motorVelocity(speedOptions.liftSpeed),
-			motorVelocity(speedOptions.liftRotatorSpeed)
+			motorVelocity(speedOptions.liftSpeed)
 		);
+
+        clawControl (
+            buttonStatus(options.clawUp),
+            buttonStatus(options.clawDown),
+            motorVelocity(speedOptions.clawSpeed)
+        );
 	}
 
 /*

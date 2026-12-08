@@ -11,12 +11,12 @@
   //Miscellaneous motors
     pros::Motor intake(2, pros::v5::MotorGears::blue);
     pros::Motor liftPlate(-4, pros::v5::MotorGears::green);
-    pros::Motor liftRotator(-8,pros::v5::MotorGears::green);
+    pros::Motor claw(-7,pros::v5::MotorGears::green);
     pros::MotorGroup lift({-3,9}, pros::v5::MotorGears::green);
 
   //Drivetrain
-    pros::MotorGroup intakeRight({-20,-19}, pros::v5::MotorGears::green);
-    pros::MotorGroup intakeLeft({12,11}, pros::v5::MotorGears::green);
+    pros::MotorGroup intakeRight({20,19}, pros::v5::MotorGears::green);
+    pros::MotorGroup intakeLeft({-12,-11}, pros::v5::MotorGears::green);
 
 //Pneumatics
   //Claw - Left/Right is relative to INTAKE
