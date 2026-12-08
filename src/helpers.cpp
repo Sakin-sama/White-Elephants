@@ -226,6 +226,7 @@ then asks which type of button press we want
 
         if (up) {
             lift.move(liftSpeed);
+            liftRotator.brake();
             return;
         }
 
