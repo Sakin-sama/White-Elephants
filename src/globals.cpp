@@ -15,8 +15,8 @@
     pros::MotorGroup lift({-3,9}, pros::v5::MotorGears::green);
 
   //Drivetrain
-    pros::MotorGroup intakeRight({12,11}, pros::v5::MotorGears::green);
-    pros::MotorGroup intakeLeft({-20,-19}, pros::v5::MotorGears::green);
+    pros::MotorGroup intakeRight({-20,-19}, pros::v5::MotorGears::green);
+    pros::MotorGroup intakeLeft({12,11}, pros::v5::MotorGears::green);
 
 //Pneumatics
   //Claw - Left/Right is relative to INTAKE
@@ -28,8 +28,8 @@
 
 //Rotation sensors
     //Miscellaneous
-        pros::Rotation liftRotatorPosition(7);
-        pros::Rotation liftPlatePosition(6);
+        pros::Rotation liftRotatorPosition(-7);
+        pros::Rotation liftPlatePosition(-6);
     //Tracking Wheels
         pros::Rotation verticalEncoder(21);
         lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_2, 0);
