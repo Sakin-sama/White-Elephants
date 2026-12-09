@@ -12,6 +12,7 @@
     float drivetrainSpeedConstant = 0.85;
     float currentDriveSpeedMultiplier = 1.0;
     int clawStage = 0;
+    std::array<int, 3> clawPositions = {0, 200, 300};
 /*
 Motor velocity conversion
 mostly for my own simplification
@@ -225,7 +226,15 @@ then asks which type of button press we want
             return;
         }
 
+        if (clawStage == 0 && lift.get_position() < 50) {
+            lift.move_absolute(50, liftSpeed);
+            return;
+        }
+
         if (down) {
+            if (lift.get_position() < 100 && clawStage == 0) {
+                clawToggle.retract();
+            }
             lift.move_absolute(0, -(0.8 * liftSpeed));
             return;
         }
@@ -234,16 +243,16 @@ then asks which type of button press we want
 	}
 
 // Function for claw
-    void clawControl(bool up, bool down, double clawSpeed) {
+    void clawControl(bool up, bool down, double clawSpeed, double liftSpeed) {
         if (up) {
             switch (clawStage) {
                 case 0:
-                    claw.move_absolute(175, clawSpeed);
                     clawStage++;
+                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
                 case 1:
-                    claw.move_absolute(300, clawSpeed);
                     clawStage++;
+                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
             }
             return;
@@ -252,12 +261,15 @@ then asks which type of button press we want
         if (down) {
             switch(clawStage) {
                 case 2:
-                    claw.move_absolute(175, clawSpeed);
                     clawStage--;
+                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
                 case 1:
-                    claw.move_absolute(0, clawSpeed);
+                    if (lift.get_position() < 100) {
+                        clawToggle.retract();
+                    }
                     clawStage--;
+                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
             }
             
@@ -287,7 +299,8 @@ assign controls in main.cpp
         clawControl (
             buttonStatus(options.clawUp, buttonPressTypes::NEW_PRESS),
             buttonStatus(options.clawDown, buttonPressTypes::NEW_PRESS),
-            motorVelocity(speedOptions.clawSpeed)
+            motorVelocity(speedOptions.clawSpeed),
+            motorVelocity(speedOptions.liftSpeed)
         );
 	}
 

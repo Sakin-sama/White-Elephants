@@ -7,6 +7,7 @@
     extern bool isIntaking;
     extern float drivetrainSpeedConstant;
     extern float currentDriveSpeedMultiplier;
+    extern std::array<int, 3> clawPositions;
 //Enums for classes
     enum class buttonPressTypes {
         HELD,
@@ -84,7 +85,7 @@
         void motorControls(const struct motorControlOptions& options = {}, const struct motorSpeedOptions& speedOptions = {});
         void intakeControl(bool forward, bool backward, double speed);
         void liftControl(bool up, bool down, double liftSpeed);
-        void clawControl(bool up, bool down, double clawSpeed);
+        void clawControl(bool up, bool down, double clawSpeed, double liftSpeed);
     //Related to pneumatics (use pneumaticControls, do not remove it)
         void pneumaticControls(const struct pneumaticControlOptions& options = {});
         void clawStateControl(bool toggle);

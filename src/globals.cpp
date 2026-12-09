@@ -70,9 +70,9 @@
 
   // lateral PID controller
     lemlib::ControllerSettings LateralController(
-        20, // proportional gain (kP)
+        15, // proportional gain (kP)
         0, // integral gain (kI)
-        80, // derivative gain (kD)
+        75, // derivative gain (kD)
         0, // anti windup
         0, // small error range, in inches
         0, // small error range timeout, in milliseconds
