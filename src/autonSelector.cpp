@@ -9,30 +9,30 @@
         //Stays none
         "None",
         //Set to name of corresponding function
-        "Teamwork",
+        "Testing PID",
+        "Go right blue",
+        "Go right red",
         "Skills full",
         "Skills park",
         "N/A 1",
         "N/A 2",
         "N/A 3",
-        "N/A 4",
-        "N/A 5",
-        "N/A 6",
+        "N/A 4"
     };
 
     void (*autonFunctions[])() = {
         //Stays nullptr
         nullptr,
         //Set to name of corresponding function
-        teamworkAuton,
+        testingPID,
+        goRightBlue,
+        goRightRed,
         skillsAuton,
         skillsParkAuton,
         nullptr,
         nullptr,
         nullptr,
-        nullptr,
-        nullptr,
-		nullptr
+        nullptr
     };
 
 /*
@@ -105,8 +105,9 @@ make sure names match with function placement in arrays
 				autonSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS));
 			//Breaks function when auton is selected
 				if (buttonStatus(options.selectAuton)) {
-					pros::lcd::clear_line(6);
-					pros::lcd::clear_line(7);
+                    for (int i = 0; i < 8; i++) {
+                        pros::lcd::clear_line(i);
+                    }
 					break;
 				}
 			pros::delay(50);

@@ -21,7 +21,10 @@ void initialize() {
 	// works, refer to the fmtlib docs
 
 	//Auton selection
-	  autonSelector();
+	  autonSelector({
+        .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
+        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN
+      });
 
 	// thread to for brain screen and position logging
 	pros::Task screenTask([&]() {
@@ -30,10 +33,9 @@ void initialize() {
 			pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
 			pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
 			pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
-			pros::lcd::print(3, "Lift: %f", lift.get_position()); // lift position
-			pros::lcd::print(4, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
-            pros::lcd::print(5, "claw: %f", claw.get_position()); // what is the position of the claw
-            pros::lcd::print(6, "lift: %f", lift.get_position()); // what is the position of the lift plate
+			pros::lcd::print(3, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
+            pros::lcd::print(4, "claw: %f", claw.get_position()); // what is the position of the claw
+            pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
 			// log position telemetry
 			lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
 			// delay to save resources
@@ -43,18 +45,12 @@ void initialize() {
 
 	lift.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
     claw.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
-    liftPlate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
 	lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-    liftPlate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	lift.tare_position();
     claw.tare_position();
-    liftPlate.tare_position();
 	lift.set_zero_position(0);
     claw.set_zero_position(0);
-    liftRotatorPosition.set_position(0);
-    liftPlate.set_zero_position(0);
-    liftPlatePosition.set_position(0);
 	
 	//MVlib logger - straight from documentation example. See https://github.com/lewispinstein-hue/MotionView/blob/main/MVLib/README.md
 	//   auto& logger = mvlib::Logger::getInstance();
@@ -106,7 +102,9 @@ void autonomous() {
  */
 void opcontrol() {
   //Temporary code
-
+    if (autonFunctions[autonSelection + autonSelectionScrollAmount] != nullptr) {
+	    autonFunctions[autonSelection + autonSelectionScrollAmount]();
+    }
   //Permanent code
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls
@@ -127,6 +125,7 @@ void opcontrol() {
                 //Speed options for the motors
                 //remove entire line for default speed of 100% for said motor
                 .intakeSpeed = motorVelocity(100),
+                .liftSpeed = motorVelocity(80),
                 .clawSpeed = motorVelocity(70)
 		    }
         );

@@ -11,6 +11,7 @@
     bool isIntaking = false;
     float drivetrainSpeedConstant = 0.85;
     float currentDriveSpeedMultiplier = 1.0;
+    int clawStage = 0;
 /*
 Motor velocity conversion
 mostly for my own simplification
@@ -220,12 +221,12 @@ then asks which type of button press we want
 //Function for your lift
 	void liftControl(bool up, bool down, double liftSpeed) {
         if (up) {
-            lift.move(liftSpeed);
+            lift.move_absolute(3800,liftSpeed);
             return;
         }
 
         if (down) {
-            lift.move(-liftSpeed);
+            lift.move_absolute(0, -(0.8 * liftSpeed));
             return;
         }
 
@@ -235,16 +236,34 @@ then asks which type of button press we want
 // Function for claw
     void clawControl(bool up, bool down, double clawSpeed) {
         if (up) {
-            claw.move(clawSpeed);
+            switch (clawStage) {
+                case 0:
+                    claw.move_absolute(175, clawSpeed);
+                    clawStage++;
+                break;
+                case 1:
+                    claw.move_absolute(300, clawSpeed);
+                    clawStage++;
+                break;
+            }
             return;
         }
 
         if (down) {
-            claw.move(-clawSpeed);
-            return;
+            switch(clawStage) {
+                case 2:
+                    claw.move_absolute(175, clawSpeed);
+                    clawStage--;
+                break;
+                case 1:
+                    claw.move_absolute(0, clawSpeed);
+                    clawStage--;
+                break;
+            }
+            
         }
 
-        claw.brake();
+        return;
     }
 
 /*
@@ -266,8 +285,8 @@ assign controls in main.cpp
 		);
 
         clawControl (
-            buttonStatus(options.clawUp),
-            buttonStatus(options.clawDown),
+            buttonStatus(options.clawUp, buttonPressTypes::NEW_PRESS),
+            buttonStatus(options.clawDown, buttonPressTypes::NEW_PRESS),
             motorVelocity(speedOptions.clawSpeed)
         );
 	}
