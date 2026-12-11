@@ -3,18 +3,18 @@
 #include "pros/misc.h"
 #include <sys/_intsup.h>
 
+//Classes
+    enum class buttonPressTypes {
+        HELD,
+        NEW_PRESS,
+        NEW_RELEASE
+    };
 //Variables
     extern bool isIntaking;
     extern float drivetrainSpeedConstant;
     extern float currentDriveSpeedMultiplier;
     extern const std::array<int, 3> clawPositions;
     extern int clawStage;
-//Enums for classes
-    enum class buttonPressTypes {
-        HELD,
-        NEW_PRESS,
-        NEW_RELEASE
-    };
 //Structs
     struct motorControlOptions {
         /*
