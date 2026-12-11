@@ -9,7 +9,7 @@
 
 //Motors
   //Miscellaneous motors
-    pros::Motor intake(2, pros::v5::MotorGears::blue);
+    pros::Motor intake(2, pros::v5::MotorGears::green);
     pros::Motor claw(-7,pros::v5::MotorGears::green);
     pros::MotorGroup lift({-3,9}, pros::v5::MotorGears::green);
 
@@ -70,9 +70,9 @@
 
   // lateral PID controller
     lemlib::ControllerSettings LateralController(
-        15, // proportional gain (kP)
+        12, // proportional gain (kP)
         0, // integral gain (kI)
-        75, // derivative gain (kD)
+        70, // derivative gain (kD)
         0, // anti windup
         0, // small error range, in inches
         0, // small error range timeout, in milliseconds

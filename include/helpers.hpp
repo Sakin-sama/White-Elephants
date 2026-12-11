@@ -7,7 +7,8 @@
     extern bool isIntaking;
     extern float drivetrainSpeedConstant;
     extern float currentDriveSpeedMultiplier;
-    extern std::array<int, 3> clawPositions;
+    extern const std::array<int, 3> clawPositions;
+    extern int clawStage;
 //Enums for classes
     enum class buttonPressTypes {
         HELD,

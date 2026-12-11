@@ -12,7 +12,7 @@
     float drivetrainSpeedConstant = 0.85;
     float currentDriveSpeedMultiplier = 1.0;
     int clawStage = 0;
-    std::array<int, 3> clawPositions = {0, 200, 300};
+    const std::array<int, 3> clawPositions = {-25, 200, 300};
 /*
 Motor velocity conversion
 mostly for my own simplification
