@@ -228,7 +228,7 @@ then asks which type of button press we want
 
 //Function for your lift
 	void liftControl(bool up, bool down, double liftSpeed) {
-        if (up) {
+        if (up && !macroOverrides) {
             lift.move_absolute(3800,liftSpeed);
             stopMacro = true;
             return;
@@ -239,7 +239,7 @@ then asks which type of button press we want
             return;
         }
 
-        if (down) {
+        if (down && !macroOverrides) {
             if (lift.get_position() < 100 && clawStage == 0) {
                 clawToggle.retract();
             }
@@ -255,7 +255,7 @@ then asks which type of button press we want
 
 // Function for claw
     void clawControl(bool up, bool down, double clawSpeed, double liftSpeed) {
-        if (up) {
+        if (up && !macroOverrides) {
             switch (clawStage) {
                 case 0:
                     clawStage++;
@@ -270,7 +270,7 @@ then asks which type of button press we want
             return;
         }
 
-        if (down) {
+        if (down && !macroOverrides) {
             switch(clawStage) {
                 case 2:
                     clawStage--;
@@ -344,7 +344,6 @@ assign controls in main.cpp
                 stopMacro = false;
                 pros::Task macroRunner(macro);
             }
-            stopMacro = false;
         }
     }
 
@@ -352,12 +351,18 @@ assign controls in main.cpp
 
 */
     void macro() {
-        clawStage = 0;
         lift.move_absolute(0, motorVelocity(80));
+        //Lwk broken as FUCKKK but we ball
+        while (std::abs(lift.get_position() - 32) > 10) {
+            if (stopMacro) {
+                macroRunning = false;
+                return;
+            }
+        }
+        clawStage = 0;
         claw.move_absolute(0, motorVelocity(100));
         clawToggle.retract();
-        //Lwk broken as FUCKKK but we ball
-        while (lift.get_position() > 32) {
+        while (std::abs(claw.get_position()) > 10) {
             if (stopMacro) {
                 macroRunning = false;
                 return;
@@ -376,6 +381,6 @@ assign controls in main.cpp
         claw.move_absolute(clawPositions[1], 127);
         intake.brake();
         while (std::abs(lift.get_position() - 125.0) > 10 || std::abs(claw.get_position() - clawPositions[1]) > 10) {}
-        macroRunning = false;
         macroOverrides = false;
+        macroRunning = false;
     }
