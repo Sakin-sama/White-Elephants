@@ -38,4 +38,10 @@
         std::optional<pros::controller_digital_e_t> select = pros::E_CONTROLLER_DIGITAL_A;
     };
 //Functions
+    void printTeamSelection ();
+    void printAutons(std::array<std::string, 10> autons);
+    void teamSelectionUp(bool button);
+    void teamSelectionDown(bool button);
+    void autonSelectionUp(bool button, std::array<std::string, 10> autons);
+    void autonSelectionDown(bool button, std::array<std::string, 10> autons);
     void autonSelector(const struct autonSelectorOptions& options = {});
