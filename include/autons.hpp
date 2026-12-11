@@ -1,6 +1,9 @@
 #include "globals.hpp"
+#include "helpers.hpp"
 
 //Auton functions
-    void teamworkAuton();
+    void testingPID();
+    void goRightBlue();
+    void goRightRed();
     void skillsAuton();
     void skillsParkAuton();

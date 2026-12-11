@@ -3,6 +3,8 @@
 #include "lemlib/api.hpp"
 #include "main.h"
 #include "mvlib/Optional/lemlib.hpp"
+#include "pros/colors.hpp"
+#include "pros/optical.hpp"
 #include <array>
 #include <string>
 #include <algorithm>
@@ -21,8 +23,6 @@
 //Motors
   extern pros::Motor intake;
   extern pros::Motor claw;
-  extern pros::Motor liftRotator;
-  extern pros::Motor liftPlate;
   extern pros::MotorGroup lift;
   
 //Pneumatics
@@ -32,8 +32,7 @@
   extern pros::Imu imu;
   extern pros::Distance left;
   extern pros::Distance right;
-  extern pros::Rotation liftRotatorPosition;
-  extern pros::Rotation liftPlatePosition;
+  extern pros::Optical toggleColor;
 
 //Tracking Wheel
   extern pros::Rotation verticalEncoder;

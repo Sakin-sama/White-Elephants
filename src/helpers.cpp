@@ -11,6 +11,8 @@
     bool isIntaking = false;
     float drivetrainSpeedConstant = 0.85;
     float currentDriveSpeedMultiplier = 1.0;
+    int clawStage = 0;
+    const std::array<int, 3> clawPositions = {-25, 200, 300};
 /*
 Motor velocity conversion
 mostly for my own simplification
@@ -218,41 +220,63 @@ then asks which type of button press we want
 	}
 
 //Function for your lift
-	void liftControl(bool up, bool down, double speed) {
-        if (up && ((liftRotatorPosition.get_position()/100.0) > 125)) {
-            // lift.move_absolute(1080, speed);
-            lift.move(speed);
+	void liftControl(bool up, bool down, double liftSpeed) {
+        if (up) {
+            lift.move_absolute(3800,liftSpeed);
+            return;
+        }
+
+        if (clawStage == 0 && lift.get_position() < 50) {
+            lift.move_absolute(50, liftSpeed);
             return;
         }
 
         if (down) {
-            lift.move_absolute(0, speed);
+            if (lift.get_position() < 100 && clawStage == 0) {
+                clawToggle.retract();
+            }
+            lift.move_absolute(0, -(0.8 * liftSpeed));
             return;
         }
 
         lift.brake();
 	}
 
-
-//Function for your claw rotator
-	void liftRotatorControl(bool up, bool down, double speed) {
+// Function for claw
+    void clawControl(bool up, bool down, double clawSpeed, double liftSpeed) {
         if (up) {
-            liftRotator.move_absolute(540, speed);
-            return;
-        }
-
-        if (down && (lift.get_position() > 25)) {
-            liftRotator.move_absolute(140, speed);
+            switch (clawStage) {
+                case 0:
+                    clawStage++;
+                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
+                break;
+                case 1:
+                    clawStage++;
+                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
+                break;
+            }
             return;
         }
 
         if (down) {
-            liftRotator.move_absolute(0,speed);
-            return;
+            switch(clawStage) {
+                case 2:
+                    clawStage--;
+                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
+                break;
+                case 1:
+                    if (lift.get_position() < 100) {
+                        clawToggle.retract();
+                    }
+                    clawStage--;
+                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
+                break;
+            }
+            
         }
 
-        liftRotator.brake();
-	}
+        return;
+    }
 
 /*
 Motor controls
@@ -272,12 +296,12 @@ assign controls in main.cpp
 			motorVelocity(speedOptions.liftSpeed)
 		);
 
-		liftRotatorControl(
-			buttonStatus(options.liftRotatorUp),
-			buttonStatus(options.liftRotatorDown),
-			motorVelocity(speedOptions.liftRotatorSpeed)
-		);
-
+        clawControl (
+            buttonStatus(options.clawUp, buttonPressTypes::NEW_PRESS),
+            buttonStatus(options.clawDown, buttonPressTypes::NEW_PRESS),
+            motorVelocity(speedOptions.clawSpeed),
+            motorVelocity(speedOptions.liftSpeed)
+        );
 	}
 
 /*

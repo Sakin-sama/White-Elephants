@@ -9,14 +9,13 @@
 
 //Motors
   //Miscellaneous motors
-    pros::Motor intake(2, pros::v5::MotorGears::blue);
-    pros::Motor liftPlate(-4, pros::v5::MotorGears::green);
-    pros::Motor liftRotator(-8,pros::v5::MotorGears::green);
+    pros::Motor intake(2, pros::v5::MotorGears::green);
+    pros::Motor claw(-7,pros::v5::MotorGears::green);
     pros::MotorGroup lift({-3,9}, pros::v5::MotorGears::green);
 
   //Drivetrain
-    pros::MotorGroup intakeRight({12,11}, pros::v5::MotorGears::green);
-    pros::MotorGroup intakeLeft({-20,-19}, pros::v5::MotorGears::green);
+    pros::MotorGroup intakeRight({20,19}, pros::v5::MotorGears::green);
+    pros::MotorGroup intakeLeft({-12,-11}, pros::v5::MotorGears::green);
 
 //Pneumatics
   //Claw - Left/Right is relative to INTAKE
@@ -24,17 +23,16 @@
 
 
 //Sensors
-	pros::Imu imu(13);
+	pros::Imu imu(5);
+    pros::Optical toggleColor(16);
 
 //Rotation sensors
     //Miscellaneous
-        pros::Rotation liftRotatorPosition(-7);
-        pros::Rotation liftPlatePosition(6);
     //Tracking Wheels
-        pros::Rotation verticalEncoder(21);
+        pros::Rotation verticalEncoder(-21);
         lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_2, 0);
 
-        pros::Rotation horizontalEncoder(1);
+        pros::Rotation horizontalEncoder(-1);
         lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_2, 0);
 
 //Odometry Settings
@@ -43,7 +41,7 @@
 	    nullptr, // vertical tracking wheel 2, set to nullptr as we are using IMEs
 	    &horizontalTrackingWheel, // horizontal tracking wheel 1
 	    nullptr, // horizontal tracking wheel 2, set to nullptr as we don't have a second one
-	    nullptr // inertial sensor
+	    &imu // inertial sensor
     );
 
 //Drivetrain
@@ -59,9 +57,9 @@
 //PID - these are the default constants, need to be callibrated
   // angular PID controller
     lemlib::ControllerSettings AngularController(
-        2, // proportional gain (kP)
+        6, // proportional gain (kP)
         0, // integral gain (kI)
-        10, // derivative gain (kD)
+        70, // derivative gain (kD)
         0, // anti windup
         0, // small error range, in degrees
         0, // small error range timeout, in milliseconds
@@ -72,9 +70,9 @@
 
   // lateral PID controller
     lemlib::ControllerSettings LateralController(
-        7, // proportional gain (kP)
+        12, // proportional gain (kP)
         0, // integral gain (kI)
-        15, // derivative gain (kD)
+        70, // derivative gain (kD)
         0, // anti windup
         0, // small error range, in inches
         0, // small error range timeout, in milliseconds

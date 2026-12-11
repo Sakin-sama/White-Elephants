@@ -21,7 +21,10 @@ void initialize() {
 	// works, refer to the fmtlib docs
 
 	//Auton selection
-	  autonSelector();
+	  autonSelector({
+        .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
+        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN
+      });
 
 	// thread to for brain screen and position logging
 	pros::Task screenTask([&]() {
@@ -30,11 +33,9 @@ void initialize() {
 			pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
 			pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
 			pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
-			pros::lcd::print(3, "Lift: %f", lift.get_position()); // lift position
-			pros::lcd::print(4, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
-			pros::lcd::print(5, "ratio: %f", (90-(liftPlatePosition.get_position()/100.0))/(liftRotatorPosition.get_position()/100.0)); // what is the ratio of the lift plate to the lift rotator
-            pros::lcd::print(6, "liftRotator: %f", (liftRotatorPosition.get_position()/100.0)); // what is the position of the lift rotator
-            pros::lcd::print(7, "liftPlate: %f", (liftPlatePosition.get_position()/100.0)); // what is the position of the lift plate
+			pros::lcd::print(3, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
+            pros::lcd::print(4, "claw: %f", claw.get_position()); // what is the position of the claw
+            pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
 			// log position telemetry
 			lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
 			// delay to save resources
@@ -43,19 +44,13 @@ void initialize() {
 	});
 
 	lift.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
-	liftRotator.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
-    liftPlate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
+    claw.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
 	lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	liftRotator.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-    liftPlate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	lift.tare_position();
-	liftRotator.tare_position();
-    liftPlate.tare_position();
+    claw.tare_position();
 	lift.set_zero_position(0);
-    liftRotator.set_zero_position(-15);
-    liftRotatorPosition.set_position(1500);
-    liftPlate.set_zero_position(0);
-    liftPlatePosition.set_position(0);
+    claw.set_zero_position(0);
 	
 	//MVlib logger - straight from documentation example. See https://github.com/lewispinstein-hue/MotionView/blob/main/MVLib/README.md
 	//   auto& logger = mvlib::Logger::getInstance();
@@ -107,56 +102,12 @@ void autonomous() {
  */
 void opcontrol() {
   //Temporary code
-
+    if (autonFunctions[autonSelection + autonSelectionScrollAmount] != nullptr) {
+	    autonFunctions[autonSelection + autonSelectionScrollAmount]();
+    }
+    pros::delay(1000);
   //Permanent code
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
-    pros::Task liftPlateAutomation([=]() {
-        while (true) {
-
-            if ((liftRotatorPosition.get_position()/100.0) < 150) {
-                motorPID(
-                    liftPlate,
-                    -(1*(liftRotatorPosition.get_position()/100.0)/3),
-                    {.rotationSensor = &liftPlatePosition},
-                    {
-                        .kP = 1.25,
-                        .kI = 0,
-                        .kD = 0.1,
-                    },
-                    {
-                        .errorExitCondition = std::nullopt,
-                        .timeoutExitCondition = std::nullopt,
-                        .buttonsExitCondition = {
-                            {pros::E_CONTROLLER_DIGITAL_R1},
-                            {pros::E_CONTROLLER_DIGITAL_R2}
-                        }
-                    });
-            }
-
-            if ((liftRotatorPosition.get_position()/100.0) >= 150) {
-                motorPID(
-                    liftPlate,
-                    90-(3.0*(liftRotatorPosition.get_position()/100.0)/10.0),
-                    {.rotationSensor = &liftPlatePosition},
-                    {
-                        .kP = 1.65,
-                        .kI = 2.5,
-                        .kD = 0.15,
-                        .minSpeed = motorVelocity(5)
-                    },
-                    {
-                        .errorExitCondition = std::nullopt,
-                        .timeoutExitCondition = std::nullopt,
-                        .buttonsExitCondition = {
-                            {pros::E_CONTROLLER_DIGITAL_R1},
-                            {pros::E_CONTROLLER_DIGITAL_R2}
-                        }
-                    }
-                );
-            }
-            pros::delay(50);
-        }
-    });
 	//All of the robot controls
 	pros::Task robotControl([&] {
 	  while (true) {
@@ -166,15 +117,17 @@ void opcontrol() {
                 //remove entire line for no control of said motor
                 .intakeForward = pros::E_CONTROLLER_DIGITAL_B,
                 .intakeBackward = pros::E_CONTROLLER_DIGITAL_A,
-                .liftUp = pros::E_CONTROLLER_DIGITAL_L1,
-                .liftDown = pros::E_CONTROLLER_DIGITAL_L2,
-                .liftRotatorUp = pros::E_CONTROLLER_DIGITAL_R1,
-                .liftRotatorDown = pros::E_CONTROLLER_DIGITAL_R2
+                .liftUp = pros::E_CONTROLLER_DIGITAL_R1,
+                .liftDown = pros::E_CONTROLLER_DIGITAL_R2,
+                .clawUp = pros::E_CONTROLLER_DIGITAL_L1,
+                .clawDown = pros::E_CONTROLLER_DIGITAL_L2
 		    },
         {
                 //Speed options for the motors
                 //remove entire line for default speed of 100% for said motor
-                .intakeSpeed = motorVelocity(85),
+                .intakeSpeed = motorVelocity(100),
+                .liftSpeed = motorVelocity(80),
+                .clawSpeed = motorVelocity(70)
 		    }
         );
 
