@@ -102,13 +102,11 @@ void autonomous() {
  */
 void opcontrol() {
   //Temporary code
-    if (autonFunctions != nullptr && (*autonFunctions)[autonSelection + autonSelectionScrollAmount] != nullptr) {
-	    (*autonFunctions)[autonSelection + autonSelectionScrollAmount]();
-    }
     pros::delay(1000);
   //Permanent code
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls
+    pros::Task macro(macroManager);
 	pros::Task robotControl([&] {
 	  while (true) {
 		motorControls(

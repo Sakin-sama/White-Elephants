@@ -1,5 +1,6 @@
 #include "autonSelector.hpp"
 #include "autons.hpp"
+#include "helpers.hpp"
 
 //Variables
     int autonSelection = 0;
@@ -141,7 +142,7 @@ Prints team selection
 */
     void printTeamSelection () {
         pros::lcd::print(0, "Select team color");
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 5; i++) {
             if (teamSelection == i) {
                 pros::lcd::print(i + 1, ">%s", teamOptions[i].c_str());
             } else {
@@ -173,7 +174,7 @@ Move team selection up
             if (teamSelection > 0) {
                 teamSelection--;
             } else {
-                teamSelection = 3;
+                teamSelection = 4;
             }
         }
     }
@@ -183,7 +184,7 @@ Move team selection down
 */
     void teamSelectionDown(bool button) {
         if (button) {
-            if (teamSelection < 3) {
+            if (teamSelection < 4) {
                 teamSelection++;
             } else {
                 teamSelection = 0;
@@ -274,6 +275,7 @@ make sure names match with function placement in arrays
                 autonFunctionNames = nullptr;
             break;
         }
+        while (buttonStatus(options.select)) {}
 		while (true) {
             if (autonFunctions == nullptr || autonFunctionNames == nullptr) {
                 for (int i = 0; i < 8; i++) {

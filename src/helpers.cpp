@@ -2,6 +2,7 @@
 #include "liblvgl/llemu.hpp"
 #include "pros/llemu.hpp"
 #include "pros/misc.h"
+#include "pros/misc.hpp"
 #include "pros/rtos.hpp"
 #include <cmath>
 #include <memory>
@@ -9,6 +10,9 @@
 
 //Variables
     bool isIntaking = false;
+    bool macroOverrides = false;
+    bool macroRunning = false;
+    bool stopMacro = false;
     float drivetrainSpeedConstant = 0.85;
     float currentDriveSpeedMultiplier = 1.0;
     int clawStage = 0;
@@ -208,6 +212,7 @@ then asks which type of button press we want
 
         if (backward) {
 			intake.move(-speed);
+            stopMacro = true;
             return;
 		}
 
@@ -216,17 +221,20 @@ then asks which type of button press we want
             return;
         }
 
-        intake.brake();
+        if (!macroRunning) {
+            intake.brake();
+        }
 	}
 
 //Function for your lift
 	void liftControl(bool up, bool down, double liftSpeed) {
         if (up) {
             lift.move_absolute(3800,liftSpeed);
+            stopMacro = true;
             return;
         }
 
-        if (clawStage == 0 && lift.get_position() < 50) {
+        if (clawStage == 0 && lift.get_position() < 50 && !macroRunning) {
             lift.move_absolute(50, liftSpeed);
             return;
         }
@@ -236,10 +244,13 @@ then asks which type of button press we want
                 clawToggle.retract();
             }
             lift.move_absolute(0, -(0.8 * liftSpeed));
+            stopMacro = true;
             return;
         }
 
-        lift.brake();
+        if (!macroRunning) {
+            lift.brake();
+        }
 	}
 
 // Function for claw
@@ -255,6 +266,7 @@ then asks which type of button press we want
                     claw.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
             }
+            stopMacro = true;
             return;
         }
 
@@ -272,12 +284,9 @@ then asks which type of button press we want
                     claw.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
             }
-            
+            stopMacro = true;
         }
-
-        return;
     }
-
 /*
 Motor controls
 gives on main area where all motor functions go
@@ -310,6 +319,7 @@ Claw toggle function
     void clawStateControl(bool toggle) {
         if (toggle) {
             clawToggle.toggle();
+            stopMacro = true;
         }
     }
 /*
@@ -323,3 +333,49 @@ assign controls in main.cpp
         );
 	}
 
+/*
+
+*/
+    void macroManager() {
+        while (true) {
+            if (buttonStatus(pros::E_CONTROLLER_DIGITAL_LEFT, buttonPressTypes::NEW_PRESS) && !macroRunning) {
+                while (buttonStatus(pros::E_CONTROLLER_DIGITAL_LEFT)) {}
+                macroRunning = true;
+                stopMacro = false;
+                pros::Task macroRunner(macro);
+            }
+            stopMacro = false;
+        }
+    }
+
+/*
+
+*/
+    void macro() {
+        clawStage = 0;
+        lift.move_absolute(0, motorVelocity(80));
+        claw.move_absolute(0, motorVelocity(100));
+        clawToggle.retract();
+        //Lwk broken as FUCKKK but we ball
+        while (lift.get_position() > 32) {
+            if (stopMacro) {
+                macroRunning = false;
+                return;
+            }
+        }
+        intake.move(motorVelocity(-100));
+        //Should be the whole position thing
+        while (!buttonStatus(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+            if (stopMacro) {
+                macroRunning = false;
+                return;
+            }
+        }
+        macroOverrides = true;
+        lift.move_absolute(125, 127);
+        claw.move_absolute(clawPositions[1], 127);
+        intake.brake();
+        while (std::abs(lift.get_position() - 125.0) > 10 || std::abs(claw.get_position() - clawPositions[1]) > 10) {}
+        macroRunning = false;
+        macroOverrides = false;
+    }

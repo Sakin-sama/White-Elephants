@@ -90,3 +90,6 @@
     //Related to pneumatics (use pneumaticControls, do not remove it)
         void pneumaticControls(const struct pneumaticControlOptions& options = {});
         void clawStateControl(bool toggle);
+    //Macro
+        void macroManager();
+        void macro();
