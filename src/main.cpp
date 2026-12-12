@@ -21,10 +21,10 @@ void initialize() {
 	// works, refer to the fmtlib docs
 
 	//Auton selection
-	  autonSelector({
-        .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
-        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN
-      });
+	//   autonSelector({
+    //     .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
+    //     .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN
+    //   });
 
 	// thread to for brain screen and position logging
 	pros::Task screenTask([&]() {
