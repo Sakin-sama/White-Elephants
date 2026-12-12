@@ -1,6 +1,7 @@
 #pragma once
 #include "globals.hpp"
 #include "pros/misc.h"
+#include "pros/motor_group.hpp"
 #include <sys/_intsup.h>
 
 //Classes
@@ -15,6 +16,8 @@
     extern float currentDriveSpeedMultiplier;
     extern const std::array<int, 3> clawPositions;
     extern int clawStage;
+    extern const std::array<int, 2> blueColorRange;
+    extern const std::array<int, 2> redColorRange;
 //Structs
     struct motorControlOptions {
         /*
@@ -69,7 +72,7 @@
 
     struct motorGroupPIDSensor {
         pros::Rotation *rotationSensor = nullptr;
-        std::optional<int> motorGroupSensor = std::nullopt;
+        pros::MotorGroup *motorGroupSensor = nullptr;
     };
 //Functions (can make own, ask for help as needed)
     //Miscellaneous helpers
