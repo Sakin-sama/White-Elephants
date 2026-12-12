@@ -8,13 +8,13 @@
 #include <unordered_map>
 
 //Variables
-    bool isIntaking = false;
-    float drivetrainSpeedConstant = 0.85;
+    const float drivetrainSpeedConstant = 0.85;
     float currentDriveSpeedMultiplier = 1.0;
+    bool isIntaking = false;
     int clawStage = 0;
     const std::array<int, 3> clawPositions = {-25, 200, 300};
     const std::array<int, 2> blueColorRange = {220, 150};
-    const std::array<int, 2> redColorRange = {150, 220};
+    const std::array<int, 2> redColorRange = {340, 10};
 /*
 Motor velocity conversion
 mostly for my own simplification

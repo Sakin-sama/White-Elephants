@@ -12,7 +12,7 @@
     };
 //Variables
     extern bool isIntaking;
-    extern float drivetrainSpeedConstant;
+    extern const float drivetrainSpeedConstant;
     extern float currentDriveSpeedMultiplier;
     extern const std::array<int, 3> clawPositions;
     extern int clawStage;
