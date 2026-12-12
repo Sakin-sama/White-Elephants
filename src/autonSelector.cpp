@@ -211,7 +211,7 @@ make sure names match with function placement in arrays
         selectedTeamColor = teamColors[teamSelection];
         switch (selectedTeamColor) {
             case teamColor::RED:
-                autonFunctions = std::variant<autonRedFunctions>;
+                autonFunctions = &autonRedFunctions;
                 autonFunctionNames = &redAutonNames;
             break;
 
@@ -221,7 +221,7 @@ make sure names match with function placement in arrays
             break;
 
             case teamColor::SKILLS:
-                autonFunctions = &autonSkillsFunctions;
+                autonFunctions.emplace<2>(&autonSkillsFunctions);
                 autonFunctionNames = &skillsAutonNames;
             break;
 
