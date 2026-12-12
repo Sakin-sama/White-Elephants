@@ -239,14 +239,10 @@ make sure names match with function placement in arrays
 */
 	void autonSelector(const struct autonSelectorOptions& options) {
         //Selects the auton category
-        while (true) {
+        while (!buttonStatus(options.select)) {
             printTeamSelection();
             teamSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS));
             teamSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS));
-            //Breaks function when auton is selected
-            if (buttonStatus(options.select)) {
-                break;
-            }
             pros::delay(50);
         }
         //Assigns pointers to display auton category
@@ -277,19 +273,17 @@ make sure names match with function placement in arrays
                 autonFunctionNames = nullptr;
             break;
         }
-        while (buttonStatus(options.select))
+        pros::delay(500);
+        while (buttonStatus(options.select)) {}
+        pros::delay(1000);
         //Selects the auton
-		while (true) {
+		while (!buttonStatus(options.select)) {
             if (autonFunctions == nullptr || autonFunctionNames == nullptr) {
                 break;
             }
             printAutons(*autonFunctionNames);
             autonSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
             autonSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
-			//Breaks function when auton is selected
-				if (buttonStatus(options.select)) {
-					break;
-				}
 			pros::delay(50);
 		}
         //Clears the screen
