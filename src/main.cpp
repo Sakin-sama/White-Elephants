@@ -92,9 +92,25 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
  * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
-    if (autonFunctions != nullptr && (*autonFunctions)[autonSelection + autonSelectionScrollAmount] != nullptr) {
-	    (*autonFunctions)[autonSelection + autonSelectionScrollAmount]();
-    }
+    //Needs to be removed ASAP
+    chassis.setPose(0,64.5, 180);
+    claw.move_absolute(clawPositions[1]-10, motorVelocity(80));
+    clawStage = 1;
+    intake.move(motorVelocity(-100));
+    lift.move_absolute(600, motorVelocity(75));
+    pros::delay(900);
+    intake.brake();
+    chassis.moveToPoint(0, 48, 1250);
+    chassis.turnToHeading(270, 750, {}, false);
+    chassis.setPose(0, 48, 90);
+    chassis.moveToPoint(15, 48, 1500, {}, true);
+    pros::delay(1000);
+    lift.move_absolute(-10, motorVelocity(100));
+    pros::delay(750);
+    clawToggle.toggle();
+    // if (autonFunctions != nullptr && (*autonFunctions)[autonSelection + autonSelectionScrollAmount] != nullptr) {
+	//     (*autonFunctions)[autonSelection + autonSelectionScrollAmount]();
+    // }
 }
 
 /**
