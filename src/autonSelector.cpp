@@ -8,19 +8,8 @@
     int autonSelectionScrollAmount = 0;
     int teamSelection = 0;
     teamColor selectedTeamColor = teamColor::NONE;
-//Variant pointers
-    std::variant<std::array<std::string, givenAutonCategoryAmount.redAutonAmount>*,
-                 std::array<std::string, givenAutonCategoryAmount.blueAutonAmount>*,
-                 std::array<std::string, givenAutonCategoryAmount.skillsAutonAmount>*,
-                 std::array<std::string, givenAutonCategoryAmount.testingAutonAmount>*,
-                 std::monostate
-                 > autonFunctionNames = std::monostate{};
-    std::variant<std::array<functionPointer, givenAutonCategoryAmount.redAutonAmount>*,
-                 std::array<functionPointer, givenAutonCategoryAmount.blueAutonAmount>*,
-                 std::array<functionPointer, givenAutonCategoryAmount.skillsAutonAmount>*,
-                 std::array<functionPointer, givenAutonCategoryAmount.testingAutonAmount>*,
-                 std::monostate
-                 > autonFunctions = std::monostate{};
+    std::array<std::string, 10>* autonFunctionNames = nullptr;
+    void (*(*autonFunctions)[])() = nullptr;
 //Arrays
     std::array<std::string, 5> teamOptions = {
         "Red",
@@ -38,63 +27,113 @@
         teamColor::NONE
     };
 
-    std::array<std::string, givenAutonCategoryAmount.redAutonAmount> redAutonNames = {
+    std::array<std::string, 10> redAutons = {
         "Go right red",
         "N/A 1",
         "N/A 2",
         "N/A 3",
-        "N/A 4"
+        "N/A 4",
+        "N/A 5",
+        "N/A 6",
+        "N/A 7",
+        "N/A 8",
+        "N/A 9"
     };
 
-    std::array<std::string, givenAutonCategoryAmount.blueAutonAmount> blueAutonNames = {
+    std::array<std::string, 10> blueAutons = {
         //Set to name of corresponding function
         "Go right blue",
         "N/A 1",
         "N/A 2",
         "N/A 3",
-        "N/A 4"
+        "N/A 4",
+        "N/A 5",
+        "N/A 6",
+        "N/A 7",
+        "N/A 8",
+        "N/A 9"
     };
 
-    std::array<std::string, givenAutonCategoryAmount.skillsAutonAmount> skillsAutonNames = {
+    std::array<std::string, 10> skillsAutons = {
         //Set to name of corresponding function
         "Skills full",
-        "Skills park"
+        "Skills park",
+        "N/A 1",
+        "N/A 2",
+        "N/A 3",
+        "N/A 4",
+        "N/A 5",
+        "N/A 6",
+        "N/A 7",
+        "N/A 8"
     };
 
-    std::array<std::string, givenAutonCategoryAmount.testingAutonAmount> testingAutonNames = {
+    std::array<std::string, 10> testingAutons = {
         //Set to name of corresponding function
         "Testing PID",
         "N/A 1",
-        "N/A 2"
+        "N/A 2",
+        "N/A 3",
+        "N/A 4",
+        "N/A 5",
+        "N/A 6",
+        "N/A 7",
+        "N/A 8",
+        "N/A 9"
     };
 
-    std::array<functionPointer, givenAutonCategoryAmount.redAutonAmount> autonRedFunctions = {
+    void (*autonRedFunctions[])() = {
         //Set to name of corresponding function
         goRightRed,
         nullptr,
         nullptr,
         nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
         nullptr
     };
 
-    std::array<functionPointer, givenAutonCategoryAmount.blueAutonAmount> autonBlueFunctions = {
+    void (*autonBlueFunctions[])() = {
         //Set to name of corresponding function
         goRightBlue,
         nullptr,
         nullptr,
         nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
         nullptr
     };
 
-    std::array<functionPointer, givenAutonCategoryAmount.skillsAutonAmount> autonSkillsFunctions = {
+    void (*autonSkillsFunctions[])() = {
         //Set to name of corresponding function
         skillsAuton,
-        skillsParkAuton
+        skillsParkAuton,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr
     };
 
-    std::array<functionPointer, givenAutonCategoryAmount.testingAutonAmount> autonTestingFunctions = {
+    void (*autonTestingFunctions[])() = {
         //Set to name of corresponding function
         testingPID,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
+        nullptr,
         nullptr,
         nullptr
     };
@@ -207,27 +246,26 @@ make sure names match with function placement in arrays
             //Breaks function when auton is selected
             pros::delay(50);
         }
-        //Assigns pointers
         selectedTeamColor = teamColors[teamSelection];
         switch (selectedTeamColor) {
             case teamColor::RED:
                 autonFunctions = &autonRedFunctions;
-                autonFunctionNames = &redAutonNames;
+                autonFunctionNames = &redAutons;
             break;
 
             case teamColor::BLUE:
-                const std::array<functionPointer, givenAutonCategoryAmount.blueAutonAmount>* autonFunctions = &autonRedFunctions;
-                const std::array<std::string, givenAutonCategoryAmount.blueAutonAmount>* autonFunctionNames = &redAutonNames;
+                autonFunctions = &autonBlueFunctions;
+                autonFunctionNames = &blueAutons;
             break;
 
             case teamColor::SKILLS:
-                autonFunctions.emplace<2>(&autonSkillsFunctions);
-                autonFunctionNames = &skillsAutonNames;
+                autonFunctions = &autonSkillsFunctions;
+                autonFunctionNames = &skillsAutons;
             break;
 
             case teamColor::TESTING:
                 autonFunctions = &autonTestingFunctions;
-                autonFunctionNames = &testingAutonNames;
+                autonFunctionNames = &testingAutons;
             break;
 
             default:
