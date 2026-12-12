@@ -100,10 +100,10 @@ void autonomous() {
     lift.move_absolute(600, motorVelocity(75));
     pros::delay(700);
     intake.brake();
-    chassis.moveToPoint(0, 46, 1250);
+    chassis.moveToPoint(0, 50, 1250);
     chassis.turnToHeading(270, 750, {}, false);
     chassis.setPose(0, 48, 90);
-    chassis.moveToPoint(15, 48, 1500, {}, true);
+    chassis.moveToPoint(17, 48, 1500, {}, true);
     pros::delay(1000);
     lift.move_absolute(-10, motorVelocity(100));
     pros::delay(750);
