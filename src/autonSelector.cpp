@@ -1,5 +1,6 @@
 #include "autonSelector.hpp"
 #include "autons.hpp"
+#include "helpers.hpp"
 
 //Variables
     int autonSelection = 0;
@@ -237,6 +238,7 @@ put auton names and functions in arrays at top of file
 make sure names match with function placement in arrays
 */
 	void autonSelector(const struct autonSelectorOptions& options) {
+        //Selects the auton category
         while (true) {
             printTeamSelection();
             teamSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS));
@@ -247,6 +249,7 @@ make sure names match with function placement in arrays
             }
             pros::delay(50);
         }
+        //Assigns pointers to display auton category
         selectedTeamColor = teamColors[teamSelection];
         switch (selectedTeamColor) {
             case teamColor::RED:
@@ -274,6 +277,8 @@ make sure names match with function placement in arrays
                 autonFunctionNames = nullptr;
             break;
         }
+        while (buttonStatus(options.select))
+        //Selects the auton
 		while (true) {
             if (autonFunctions == nullptr || autonFunctionNames == nullptr) {
                 for (int i = 0; i < 8; i++) {
@@ -286,11 +291,12 @@ make sure names match with function placement in arrays
             autonSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
 			//Breaks function when auton is selected
 				if (buttonStatus(options.select)) {
-                    for (int i = 0; i < 8; i++) {
-                        pros::lcd::clear_line(i);
-                    }
 					break;
 				}
 			pros::delay(50);
 		}
+        //Clears the screen
+        for (int i = 0; i < 8; i++) {
+            pros::lcd::clear_line(i);
+        }
 	}
