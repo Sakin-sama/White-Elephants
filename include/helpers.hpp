@@ -93,3 +93,4 @@
     //Macro
         void macroManager();
         void macro();
+        bool checkMacroStatus();

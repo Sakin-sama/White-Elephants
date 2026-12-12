@@ -153,7 +153,7 @@ then asks which type of button press we want
             motor.brake();
     }
 
-//PID function, motor group version
+//PID function, motor group version [BROKEN]
     void motorPID(pros::MotorGroup& motors, const double desiredPosition, motorGroupPIDSensor sensor, const struct motorPIDValues PID, const struct motorPIDConditions exitConditions) {
         //Defaults sensor to given motor if no sensor given
             if (!sensor.rotationSensor && !sensor.motorGroupSensor) {
@@ -351,36 +351,37 @@ assign controls in main.cpp
 
 */
     void macro() {
-        lift.move_absolute(0, motorVelocity(80));
-        //Lwk broken as FUCKKK but we ball
-        while (std::abs(lift.get_position() - 32) > 10) {
-            if (stopMacro) {
-                macroRunning = false;
-                return;
-            }
-        }
+        // Gets lift to initial position for claw
+        lift.move_absolute(75, motorVelocity(100));
+        while (std::abs(lift.get_position() - 75) > 10) if (checkMacroStatus()) return;
+        // Gets claw positioned properly
         clawStage = 0;
-        claw.move_absolute(0, motorVelocity(100));
+        claw.move_absolute(clawPositions[0], motorVelocity(100));
         clawToggle.retract();
-        while (std::abs(claw.get_position()) > 10) {
-            if (stopMacro) {
-                macroRunning = false;
-                return;
-            }
-        }
+        while (std::abs(claw.get_position() + 25) > 10) if (checkMacroStatus()) return;
+        // Lift moves back down
+        lift.move_absolute(0, motorVelocity(100));
+        while (std::abs(lift.get_position()) > 10) if (checkMacroStatus()) return;
+        // Intake starts spinning for pin
         intake.move(motorVelocity(-100));
-        //Should be the whole position thing
-        while (!buttonStatus(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
-            if (stopMacro) {
-                macroRunning = false;
-                return;
-            }
-        }
+        // Should be the whole position thing
+        while (!buttonStatus(pros::E_CONTROLLER_DIGITAL_RIGHT)) if (checkMacroStatus()) return;
+        // Quickly pulls pin out
         macroOverrides = true;
         lift.move_absolute(125, 127);
+        clawStage = 1;
         claw.move_absolute(clawPositions[1], 127);
         intake.brake();
-        while (std::abs(lift.get_position() - 125.0) > 10 || std::abs(claw.get_position() - clawPositions[1]) > 10) {}
+        while (std::abs(lift.get_position() - 125.0) > 10 || std::abs(claw.get_position() - clawPositions[1]) > 10);
+        // Resets values and terminates macro
         macroOverrides = false;
         macroRunning = false;
+    }
+
+    bool checkMacroStatus() {
+        if (stopMacro) {
+            macroRunning = false;
+            return true;
+        }
+        return false;
     }
