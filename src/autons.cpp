@@ -16,8 +16,9 @@
             clawStage = 1;
             intake.move(motorVelocity(-100));
             lift.move_absolute(600, motorVelocity(75));
-            // while (toggleColor.get_hue() < 150 || toggleColor.get_hue() > 220) {}
-            while (!(blueColorRange[0] < toggleColor.get_hue() || toggleColor.get_hue() < blueColorRange[1])) {}
+            pros::delay(1000);
+            while (toggleColor.get_hue() < 190 || toggleColor.get_hue() > 220) {}
+            // while (!(blueColorRange[0] < toggleColor.get_hue() || toggleColor.get_hue() < blueColorRange[1])) {}
             intake.brake();
             chassis.moveToPoint(0, 48, 1250);
             chassis.turnToHeading(270, 750, {}, false);
@@ -27,14 +28,14 @@
             lift.move_absolute(-10, motorVelocity(100));
             pros::delay(750);
             clawToggle.toggle();
-            // pros::delay(500);
-            // lift.move_absolute(500, motorVelocity(100));
-            // chassis.setPose(14.5, 48, chassis.getPose().theta);
-            // chassis.moveToPoint(6, 48, 1250, {.forwards = false});
-            // chassis.turnToHeading(31, 1000);
-            // chassis.moveToPose(19.9, 63.1, 39, 1500, {.minSpeed = 100}, false);
-            // chassis.moveToPose(20.1, 63.2, 39, 1000, {}, false);
-            // lift.move_absolute(70, motorVelocity(75));
+            pros::delay(500);
+            lift.move_absolute(500, motorVelocity(100));
+            chassis.setPose(14.5, 48, chassis.getPose().theta);
+            chassis.moveToPoint(6, 48, 1250, {.forwards = false});
+            chassis.turnToHeading(31, 1000);
+            chassis.moveToPose(19.9, 63.1, 39, 1500, {.minSpeed = 100}, false);
+            chassis.moveToPose(20.1, 63.2, 39, 1000, {}, false);
+            lift.move_absolute(70, motorVelocity(75));
             // pros::delay(1000);
         }
 

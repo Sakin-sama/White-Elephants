@@ -11,8 +11,9 @@
     const float drivetrainSpeedConstant = 0.85;
     float currentDriveSpeedMultiplier = 1.0;
     int clawStage = 0;
+    bool liftFixing = false;
     const std::array<int, 3> clawPositions = {-25, 200, 300};
-    const std::array<int, 2> blueColorRange = {220, 150};
+    const std::array<int, 2> blueColorRange = {0, 0};
     const std::array<int, 2> redColorRange = {340, 10};
 /*
 Motor velocity conversion
@@ -244,10 +245,10 @@ then asks which type of button press we want
             switch (clawStage) {
                 case 0:
                     clawStage++;
-                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
-                break;
-                case 1:
-                    clawStage++;
+                    liftFixing = true;
+                    lift.move_absolute(190, motorVelocity(100));
+                    pros::delay(400);
+                    liftFixing = false;
                     claw.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
             }
@@ -256,10 +257,6 @@ then asks which type of button press we want
 
         if (down) {
             switch(clawStage) {
-                case 2:
-                    clawStage--;
-                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
-                break;
                 case 1:
                     if (lift.get_position() < 100) {
                         clawToggle.retract();
@@ -281,7 +278,7 @@ assign controls in main.cpp
 */
 	void motorControls(const struct motorControlOptions& options, const struct motorSpeedOptions& speedOptions) {
 		intakeControl(
-			buttonStatus(options.intakeForward, buttonPressTypes::NEW_PRESS),
+			buttonStatus(options.intakeForward),
 		    buttonStatus(options.intakeBackward),
 			motorVelocity(speedOptions.intakeSpeed)
 		);

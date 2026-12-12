@@ -273,9 +273,7 @@ make sure names match with function placement in arrays
                 autonFunctionNames = nullptr;
             break;
         }
-        pros::delay(500);
         while (buttonStatus(options.select)) {}
-        pros::delay(1000);
         //Selects the auton
 		while (!buttonStatus(options.select)) {
             if (autonFunctions == nullptr || autonFunctionNames == nullptr) {
