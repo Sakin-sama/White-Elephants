@@ -205,7 +205,7 @@ then asks which type of button press we want
 //Function for intaking
 	void intakeControl(bool forward, bool backward, double speed) {
 		if (forward) {
-			isIntaking = !isIntaking;
+            intake.move(speed);
             return;
 		}
 
@@ -214,11 +214,6 @@ then asks which type of button press we want
             stopMacro = true;
             return;
 		}
-
-        if (isIntaking) {
-            intake.move(speed);
-            return;
-        }
 
         if (!macroRunning) {
             intake.brake();
