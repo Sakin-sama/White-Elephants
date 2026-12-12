@@ -238,14 +238,11 @@ put auton names and functions in arrays at top of file
 make sure names match with function placement in arrays
 */
 	void autonSelector(const struct autonSelectorOptions& options) {
-        while (true) {
+        while (!buttonStatus(options.select)) {
             printTeamSelection();
             teamSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS));
             teamSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS));
             //Breaks function when auton is selected
-            if (buttonStatus(options.select)) {
-                break;
-            }
             pros::delay(50);
         }
         selectedTeamColor = teamColors[teamSelection];
@@ -276,23 +273,16 @@ make sure names match with function placement in arrays
             break;
         }
         while (buttonStatus(options.select)) {}
-		while (true) {
+		while (!buttonStatus(options.select)) {
             if (autonFunctions == nullptr || autonFunctionNames == nullptr) {
-                for (int i = 0; i < 8; i++) {
-                    pros::lcd::clear_line(i);
-                }
                 break;
             }
             printAutons(*autonFunctionNames);
             autonSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
             autonSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
-			//Breaks function when auton is selected
-				if (buttonStatus(options.select)) {
-                    for (int i = 0; i < 8; i++) {
-                        pros::lcd::clear_line(i);
-                    }
-					break;
-				}
 			pros::delay(50);
 		}
+        for (int i = 0; i < 8; i++) {
+            pros::lcd::clear_line(i);
+        }
 	}

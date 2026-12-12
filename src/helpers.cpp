@@ -9,7 +9,6 @@
 #include <unordered_map>
 
 //Variables
-    bool isIntaking = false;
     bool macroOverrides = false;
     bool macroRunning = false;
     bool stopMacro = false;
