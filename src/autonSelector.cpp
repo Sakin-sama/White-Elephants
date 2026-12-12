@@ -281,9 +281,6 @@ make sure names match with function placement in arrays
         //Selects the auton
 		while (true) {
             if (autonFunctions == nullptr || autonFunctionNames == nullptr) {
-                for (int i = 0; i < 8; i++) {
-                    pros::lcd::clear_line(i);
-                }
                 break;
             }
             printAutons(*autonFunctionNames);
