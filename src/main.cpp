@@ -117,8 +117,8 @@ void opcontrol() {
                 .intakeBackward = pros::E_CONTROLLER_DIGITAL_A,
                 .liftUp = pros::E_CONTROLLER_DIGITAL_R1,
                 .liftDown = pros::E_CONTROLLER_DIGITAL_R2,
-                .clawUp = pros::E_CONTROLLER_DIGITAL_L1,
-                .clawDown = pros::E_CONTROLLER_DIGITAL_L2
+                .clawUp = pros::E_CONTROLLER_DIGITAL_UP,
+                .clawDown = pros::E_CONTROLLER_DIGITAL_DOWN
 		    },
         {
                 //Speed options for the motors

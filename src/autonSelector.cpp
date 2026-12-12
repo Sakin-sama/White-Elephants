@@ -1,12 +1,26 @@
 #include "autonSelector.hpp"
 #include "autons.hpp"
 #include "helpers.hpp"
+#include <variant>
 
 //Variables
     int autonSelection = 0;
     int autonSelectionScrollAmount = 0;
     int teamSelection = 0;
     teamColor selectedTeamColor = teamColor::NONE;
+//Variant pointers
+    std::variant<std::array<std::string, givenAutonCategoryAmount.redAutonAmount>*,
+                 std::array<std::string, givenAutonCategoryAmount.blueAutonAmount>*,
+                 std::array<std::string, givenAutonCategoryAmount.skillsAutonAmount>*,
+                 std::array<std::string, givenAutonCategoryAmount.testingAutonAmount>*,
+                 std::monostate
+                 > autonFunctionNames = std::monostate{};
+    std::variant<std::array<functionPointer, givenAutonCategoryAmount.redAutonAmount>*,
+                 std::array<functionPointer, givenAutonCategoryAmount.blueAutonAmount>*,
+                 std::array<functionPointer, givenAutonCategoryAmount.skillsAutonAmount>*,
+                 std::array<functionPointer, givenAutonCategoryAmount.testingAutonAmount>*,
+                 std::monostate
+                 > autonFunctions = std::monostate{};
 //Arrays
     std::array<std::string, 5> teamOptions = {
         "Red",
@@ -197,8 +211,8 @@ make sure names match with function placement in arrays
         selectedTeamColor = teamColors[teamSelection];
         switch (selectedTeamColor) {
             case teamColor::RED:
-                const std::array<functionPointer, givenAutonCategoryAmount.redAutonAmount>* autonFunctions = &autonRedFunctions;
-                const std::array<std::string, givenAutonCategoryAmount.redAutonAmount>* autonFunctionNames = &redAutonNames;
+                autonFunctions = std::variant<autonRedFunctions>;
+                autonFunctionNames = &redAutonNames;
             break;
 
             case teamColor::BLUE:

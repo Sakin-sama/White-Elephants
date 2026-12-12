@@ -1,6 +1,8 @@
 #include "globals.hpp"
 #include "helpers.hpp"
 #include <array>
+#include <string>
+#include <variant>
 
 using functionPointer = void(*)();
 //Classes
@@ -48,7 +50,18 @@ using functionPointer = void(*)();
     extern std::array<std::string, givenAutonCategoryAmount.testingAutonAmount> testingAutonNames;
     extern std::array<functionPointer, givenAutonCategoryAmount.testingAutonAmount> autonTestingFunctions;
 //Variant pointers
-    extern std::variant
+    extern std::variant<std::array<std::string, givenAutonCategoryAmount.redAutonAmount>*,
+                 std::array<std::string, givenAutonCategoryAmount.blueAutonAmount>*,
+                 std::array<std::string, givenAutonCategoryAmount.skillsAutonAmount>*,
+                 std::array<std::string, givenAutonCategoryAmount.testingAutonAmount>*,
+                 std::monostate
+                 > autonFunctionNames;
+    extern std::variant<std::array<functionPointer, givenAutonCategoryAmount.redAutonAmount>*,
+                 std::array<functionPointer, givenAutonCategoryAmount.blueAutonAmount>*,
+                 std::array<functionPointer, givenAutonCategoryAmount.skillsAutonAmount>*,
+                 std::array<functionPointer, givenAutonCategoryAmount.testingAutonAmount>*,
+                 std::monostate
+                 > autonFunctions;
 //Functions
     void printTeamSelection ();
     void printAutons(std::array<std::string, 10> autons);

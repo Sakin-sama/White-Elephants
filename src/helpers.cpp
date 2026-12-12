@@ -288,7 +288,7 @@ assign controls in main.cpp
 */
 	void motorControls(const struct motorControlOptions& options, const struct motorSpeedOptions& speedOptions) {
 		intakeControl(
-			buttonStatus(options.intakeForward, buttonPressTypes::NEW_PRESS),
+			buttonStatus(options.intakeForward),
 		    buttonStatus(options.intakeBackward),
 			motorVelocity(speedOptions.intakeSpeed)
 		);
