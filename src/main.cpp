@@ -98,7 +98,7 @@ void autonomous() {
     clawStage = 1;
     intake.move(motorVelocity(-100));
     lift.move_absolute(600, motorVelocity(75));
-    pros::delay(900);
+    pros::delay(700);
     intake.brake();
     chassis.moveToPoint(0, 48, 1250);
     chassis.turnToHeading(270, 750, {}, false);
