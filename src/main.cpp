@@ -102,7 +102,9 @@ void autonomous() {
  */
 void opcontrol() {
   //Temporary code
-    //   (*autonFunctions)[autonSelection + autonSelectionScrollAmount]();
+    // if (autonFunctions != nullptr && (*autonFunctions)[autonSelection + autonSelectionScrollAmount] != nullptr) {
+	//     (*autonFunctions)[autonSelection + autonSelectionScrollAmount]();
+    // }
   //Permanent code
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls
