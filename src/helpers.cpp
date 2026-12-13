@@ -156,7 +156,7 @@ then asks which type of button press we want
     void motorPID(pros::MotorGroup& motors, const double desiredPosition, motorGroupPIDSensor sensor, const struct motorPIDValues PID, const struct motorPIDConditions exitConditions) {
         //Defaults sensor to given motor if no sensor given
             if (!sensor.rotationSensor && !sensor.motorGroupSensor) {
-                sensor.motorGroupSensor = 0;
+                sensor.motorGroupSensor = &motors;
             }
         
         //Declares PID and gives starting values
@@ -165,7 +165,7 @@ then asks which type of button press we want
             if (sensor.rotationSensor) {
                 currentPosition = (sensor.rotationSensor->get_position()/100.0);
             } else {
-                currentPosition = motors.get_position(*sensor.motorGroupSensor);
+                currentPosition = motors.get_position();
             }
             previousPosition = currentPosition;
             double P = 0;
@@ -180,7 +180,7 @@ then asks which type of button press we want
                     if (sensor.rotationSensor) {
                         currentPosition = sensor.rotationSensor->get_position()/100.0;
                     } else {
-                        currentPosition = motors.get_position(*sensor.motorGroupSensor);
+                        currentPosition = motors.get_position();
                     }
                     P = returnP(desiredPosition, currentPosition);
                     I = returnI(I, previousPosition, currentPosition, desiredPosition);

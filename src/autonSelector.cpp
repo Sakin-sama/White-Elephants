@@ -1,5 +1,4 @@
 #include "autonSelector.hpp"
-#include "autons.hpp"
 #include "helpers.hpp"
 #include <variant>
 
@@ -7,9 +6,8 @@
     int autonSelection = 0;
     int autonSelectionScrollAmount = 0;
     int teamSelection = 0;
+    bool autonSelected = false;
     teamColor selectedTeamColor = teamColor::NONE;
-    std::array<std::string, 10>* autonFunctionNames = nullptr;
-    void (*(*autonFunctions)[])() = nullptr;
 //Arrays
     std::array<std::string, 5> teamOptions = {
         "Red",
@@ -25,117 +23,6 @@
         teamColor::SKILLS,
         teamColor::TESTING,
         teamColor::NONE
-    };
-
-    std::array<std::string, 10> redAutons = {
-        "Go right red",
-        "N/A 1",
-        "N/A 2",
-        "N/A 3",
-        "N/A 4",
-        "N/A 5",
-        "N/A 6",
-        "N/A 7",
-        "N/A 8",
-        "N/A 9"
-    };
-
-    std::array<std::string, 10> blueAutons = {
-        //Set to name of corresponding function
-        "Go right blue",
-        "N/A 1",
-        "N/A 2",
-        "N/A 3",
-        "N/A 4",
-        "N/A 5",
-        "N/A 6",
-        "N/A 7",
-        "N/A 8",
-        "N/A 9"
-    };
-
-    std::array<std::string, 10> skillsAutons = {
-        //Set to name of corresponding function
-        "Skills full",
-        "Skills park",
-        "N/A 1",
-        "N/A 2",
-        "N/A 3",
-        "N/A 4",
-        "N/A 5",
-        "N/A 6",
-        "N/A 7",
-        "N/A 8"
-    };
-
-    std::array<std::string, 10> testingAutons = {
-        //Set to name of corresponding function
-        "Testing PID",
-        "N/A 1",
-        "N/A 2",
-        "N/A 3",
-        "N/A 4",
-        "N/A 5",
-        "N/A 6",
-        "N/A 7",
-        "N/A 8",
-        "N/A 9"
-    };
-
-    void (*autonRedFunctions[])() = {
-        //Set to name of corresponding function
-        goRightRed,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr
-    };
-
-    void (*autonBlueFunctions[])() = {
-        //Set to name of corresponding function
-        goRightBlue,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr
-    };
-
-    void (*autonSkillsFunctions[])() = {
-        //Set to name of corresponding function
-        skillsAuton,
-        skillsParkAuton,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr
-    };
-
-    void (*autonTestingFunctions[])() = {
-        //Set to name of corresponding function
-        testingPID,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr
     };
 
 /*
@@ -155,7 +42,7 @@ Prints team selection
 /*
 Print available autons
 */
-	void printAutons(std::array<std::string, 10> autons) {
+	void printAutons(std::vector<std::string> autons) {
 		pros::lcd::print(0, "Auton programs!");
 		pros::lcd::print(1,":D");
 		for (int i = 0; i < std::min(autons.size(), size_t(5)); i++) {
@@ -196,7 +83,7 @@ Move team selection down
 /*
 Move auton selection up
 */
-	void autonSelectionUp(bool button, std::array<std::string, 10> autons) {
+	void autonSelectionUp(bool button, std::vector<std::string> autons) {
 		if (button) {
 			if (autonSelection > 0) {
 				autonSelection--;
@@ -216,7 +103,7 @@ Move auton selection up
 /*
 Move auton selection down
 */
-	void autonSelectionDown(bool button, std::array<std::string, 10> autons) {
+	void autonSelectionDown(bool button, std::vector<std::string> autons) {
 		if (button) {
 			if (autonSelection < std::min(autons.size(), size_t(5)) - 1) {
 				autonSelection++;
@@ -239,33 +126,58 @@ put auton names and functions in arrays at top of file
 make sure names match with function placement in arrays
 */
 	void autonSelector(const struct autonSelectorOptions& options) {
-        while (!buttonStatus(options.select)) {
-            printTeamSelection();
-            teamSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS));
-            teamSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS));
-            //Breaks function when auton is selected
-            pros::delay(50);
+        while (!autonSelected) {
+            while (!buttonStatus(options.select)) {
+                printTeamSelection();
+                teamSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS));
+                teamSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS));
+                //Breaks function when auton is selected
+                pros::delay(50);
+            }
+            assignAutonSelectionPointers();
+            while (buttonStatus(options.select)) {
+                pros::delay(25);
+            }
+            while (!buttonStatus(options.select) && autonFunctions != nullptr && autonFunctionNames != nullptr) {
+                printAutons(*autonFunctionNames);
+                autonSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
+                autonSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
+                if (buttonStatus(options.backOut)) {
+                    autonSelected = true;
+                    break;
+                }
+                pros::delay(50);
+            }
+            for (int i = 0; i < 8; i++) {
+                pros::lcd::clear_line(i);
+            }
         }
+	}
+
+/*
+Assigns pointer values
+*/
+    void assignAutonSelectionPointers() {
         selectedTeamColor = teamColors[teamSelection];
         switch (selectedTeamColor) {
             case teamColor::RED:
-                autonFunctions = &autonRedFunctions;
-                autonFunctionNames = &redAutons;
+                autonFunctions = new std::vector<functionPointer>(redAutonFunctions.begin(), redAutonFunctions.end());
+                autonFunctionNames = new std::vector<std::string>(redAutonNames.begin(), redAutonNames.end());
             break;
 
             case teamColor::BLUE:
-                autonFunctions = &autonBlueFunctions;
-                autonFunctionNames = &blueAutons;
+                autonFunctions = new std::vector<functionPointer>(blueAutonFunctions.begin(), blueAutonFunctions.end());
+                autonFunctionNames = new std::vector<std::string>(blueAutonNames.begin(), blueAutonNames.end());
             break;
 
             case teamColor::SKILLS:
-                autonFunctions = &autonSkillsFunctions;
-                autonFunctionNames = &skillsAutons;
+                autonFunctions = new std::vector<functionPointer>(skillsAutonFunctions.begin(), skillsAutonFunctions.end());
+                autonFunctionNames = new std::vector<std::string>(skillsAutonNames.begin(), skillsAutonNames.end());
             break;
 
             case teamColor::TESTING:
-                autonFunctions = &autonTestingFunctions;
-                autonFunctionNames = &testingAutons;
+                autonFunctions = new std::vector<functionPointer>(testingAutonFunctions.begin(), testingAutonFunctions.end());
+                autonFunctionNames = new std::vector<std::string>(testingAutonNames.begin(), testingAutonNames.end());
             break;
 
             default:
@@ -273,17 +185,4 @@ make sure names match with function placement in arrays
                 autonFunctionNames = nullptr;
             break;
         }
-        while (buttonStatus(options.select)) {}
-		while (!buttonStatus(options.select)) {
-            if (autonFunctions == nullptr || autonFunctionNames == nullptr) {
-                break;
-            }
-            printAutons(*autonFunctionNames);
-            autonSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
-            autonSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
-			pros::delay(50);
-		}
-        for (int i = 0; i < 8; i++) {
-            pros::lcd::clear_line(i);
-        }
-	}
+    }

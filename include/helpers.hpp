@@ -68,7 +68,7 @@
 
     struct motorGroupPIDSensor {
         pros::Rotation *rotationSensor = nullptr;
-        std::optional<int> motorGroupSensor = std::nullopt;
+        pros::MotorGroup *motorGroupSensor = nullptr;
     };
 //Functions (can make own, ask for help as needed)
     //Miscellaneous helpers
