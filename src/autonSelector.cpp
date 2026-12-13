@@ -8,6 +8,8 @@
     int teamSelection = 0;
     bool autonSelected = false;
     teamColor selectedTeamColor = teamColor::NONE;
+    std::unique_ptr<std::vector<std::string>> autonFunctionNames = nullptr;
+    std::unique_ptr<std::vector<functionPointer>> autonFunctions = nullptr;
 //Arrays
     std::array<std::string, 5> teamOptions = {
         "Red",
@@ -161,23 +163,23 @@ Assigns pointer values
         selectedTeamColor = teamColors[teamSelection];
         switch (selectedTeamColor) {
             case teamColor::RED:
-                autonFunctions = new std::vector<functionPointer>(redAutonFunctions.begin(), redAutonFunctions.end());
-                autonFunctionNames = new std::vector<std::string>(redAutonNames.begin(), redAutonNames.end());
+                autonFunctions = std::make_unique<std::vector<functionPointer>>(redAutonFunctions.begin(), redAutonFunctions.end());
+                autonFunctionNames = std::make_unique<std::vector<std::string>>(redAutonNames.begin(), redAutonNames.end());
             break;
 
             case teamColor::BLUE:
-                autonFunctions = new std::vector<functionPointer>(blueAutonFunctions.begin(), blueAutonFunctions.end());
-                autonFunctionNames = new std::vector<std::string>(blueAutonNames.begin(), blueAutonNames.end());
+                autonFunctions = std::make_unique<std::vector<functionPointer>>(blueAutonFunctions.begin(), blueAutonFunctions.end());
+                autonFunctionNames = std::make_unique<std::vector<std::string>>(blueAutonNames.begin(), blueAutonNames.end());
             break;
 
             case teamColor::SKILLS:
-                autonFunctions = new std::vector<functionPointer>(skillsAutonFunctions.begin(), skillsAutonFunctions.end());
-                autonFunctionNames = new std::vector<std::string>(skillsAutonNames.begin(), skillsAutonNames.end());
+                autonFunctions = std::make_unique<std::vector<functionPointer>>(skillsAutonFunctions.begin(), skillsAutonFunctions.end());
+                autonFunctionNames = std::make_unique<std::vector<std::string>>(skillsAutonNames.begin(), skillsAutonNames.end());
             break;
 
             case teamColor::TESTING:
-                autonFunctions = new std::vector<functionPointer>(testingAutonFunctions.begin(), testingAutonFunctions.end());
-                autonFunctionNames = new std::vector<std::string>(testingAutonNames.begin(), testingAutonNames.end());
+                autonFunctions = std::make_unique<std::vector<functionPointer>>(testingAutonFunctions.begin(), testingAutonFunctions.end());
+                autonFunctionNames = std::make_unique<std::vector<std::string>>(testingAutonNames.begin(), testingAutonNames.end());
             break;
 
             default:

@@ -16,8 +16,8 @@
     extern int teamSelection;
     extern bool autonSelected;
     extern teamColor selectedTeamColor;
-    extern std::vector<std::string>* autonFunctionNames;
-    extern std::vector<functionPointer>* autonFunctions;
+    extern std::unique_ptr<std::vector<std::string>> autonFunctionNames;
+    extern std::unique_ptr<std::vector<functionPointer>> autonFunctions;
 //Arrays
     extern std::array<std::string, 5> teamOptions;
     extern std::array<teamColor, 5> teamColors;
