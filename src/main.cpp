@@ -92,8 +92,8 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
  * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
-    if (autonFunctions != nullptr && (*autonFunctions)[autonSelection + autonSelectionScrollAmount] != nullptr) {
-	    (*autonFunctions)[autonSelection + autonSelectionScrollAmount]();
+    if (autonSelected && autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount] != nullptr) {
+	    autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount]();
     }
 }
 
@@ -153,3 +153,50 @@ void opcontrol() {
 		pros::delay(10);
 	}
 }
+
+/*
+ * ==============================
+ * C++ NAMING CONVENTIONS
+ * ==============================
+ *
+ * Variables:          camelCase
+ *                     Example: autonSelection
+ *
+ * Functions:          camelCase
+ *                     Example: autonSelector()
+ *
+ * Classes:             PascalCase
+ *                     Example: AutonSelector
+ *
+ * Structs:             PascalCase
+ *                     Example: AutonCategory
+ *
+ * Enums:               PascalCase
+ *                     Example: TeamColor
+ *
+ * Enum values:         UPPER_SNAKE_CASE
+ *                     Example: TeamColor::RED
+ *
+ * Constants:           UPPER_SNAKE_CASE
+ *                     Example: MAX_AUTONS
+ *
+ * Macros:              UPPER_SNAKE_CASE
+ *                     Example: MOTOR_PORT
+ *
+ * Namespaces:          lowercase
+ *                     Example: robot
+ *
+ * Member variables:    camelCase_
+ *                     Example: autonSelection_
+ *
+ * Template parameters: PascalCase
+ *                     Example: typename T
+ *
+ * Header files:        camelCase.hpp
+ *                     Example: autonSelector.hpp
+ *
+ * Source files:        camelCase.cpp
+ *                     Example: autonSelector.cpp
+ *
+ * ==============================
+ */

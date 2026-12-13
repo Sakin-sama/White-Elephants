@@ -16,11 +16,6 @@
     extern int teamSelection;
     extern bool autonSelected;
     extern teamColor selectedTeamColor;
-    extern std::unique_ptr<std::vector<std::string>> autonFunctionNames;
-    extern std::unique_ptr<std::vector<functionPointer>> autonFunctions;
-//Arrays
-    extern std::array<std::string, 5> teamOptions;
-    extern std::array<teamColor, 5> teamColors;
 //Structs
     struct autonSelectorOptions {
         /*
@@ -32,12 +27,21 @@
         std::optional<pros::controller_digital_e_t> select = pros::E_CONTROLLER_DIGITAL_A;
         std::optional<pros::controller_digital_e_t> backOut = std::nullopt;
     };
+    struct autonCategoryStruct {
+        std::string name;
+        teamColor color;
+        int amount;
+        std::vector<std::string> autonCategoryNames;
+        std::vector<functionPointer> autonCategoryFunctions;
+    };
+//Vectors
+    extern std::vector<autonCategoryStruct> autonCategoryOptions;
 //Functions
+    void clear0AutonCategories ();
     void printTeamSelection ();
-    void printAutons(std::vector<std::string> autons);
     void teamSelectionUp(bool button);
     void teamSelectionDown(bool button);
-    void autonSelectionUp(bool button, std::vector<std::string> autons);
-    void autonSelectionDown(bool button, std::vector<std::string> autons);
+    void printAutons(std::vector<std::string>& autons);
+    void autonSelectionUp(bool button, std::vector<std::string>& autons);
+    void autonSelectionDown(bool button, std::vector<std::string>& autons);
     void autonSelector(const struct autonSelectorOptions& options = {});
-    void assignAutonSelectionPointers();

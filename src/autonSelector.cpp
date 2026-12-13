@@ -1,6 +1,5 @@
 #include "autonSelector.hpp"
 #include "helpers.hpp"
-#include <variant>
 
 //Variables
     int autonSelection = 0;
@@ -8,35 +7,62 @@
     int teamSelection = 0;
     bool autonSelected = false;
     teamColor selectedTeamColor = teamColor::NONE;
-    std::unique_ptr<std::vector<std::string>> autonFunctionNames = nullptr;
-    std::unique_ptr<std::vector<functionPointer>> autonFunctions = nullptr;
-//Arrays
-    std::array<std::string, 5> teamOptions = {
-        "Red",
-        "Blue",
-        "Skills",
-        "Testing",
-        "None"
+    std::vector<autonCategoryStruct> autonCategoryOptions = {
+        {"Red", teamColor::RED, autonCategoryAmounts::redAutonRouteAmount, {redAutonNames.begin(), redAutonNames.end()}, {redAutonFunctions.begin(), redAutonFunctions.end()}},
+        {"Blue", teamColor::BLUE, autonCategoryAmounts::blueAutonRouteAmount, {blueAutonNames.begin(), blueAutonNames.end()}, {blueAutonFunctions.begin(), blueAutonFunctions.end()}},
+        {"Skills", teamColor::SKILLS, autonCategoryAmounts::skillsAutonRouteAmount, {skillsAutonNames.begin(), skillsAutonNames.end()}, {skillsAutonFunctions.begin(), skillsAutonFunctions.end()}},
+        {"Testing", teamColor::TESTING, autonCategoryAmounts::testingAutonRouteAmount, {testingAutonNames.begin(), testingAutonNames.end()}, {testingAutonFunctions.begin(), testingAutonFunctions.end()}},
+        {"None", teamColor::NONE, 0, {}, {}}
     };
 
-    std::array<teamColor, 5> teamColors = {
-        teamColor::RED,
-        teamColor::BLUE,
-        teamColor::SKILLS,
-        teamColor::TESTING,
-        teamColor::NONE
-    };
-
+/*
+Clears out any options with no 
+*/
+    void clear0AutonCategories () {
+        for (int i = 0; i < autonCategoryOptions.size();) {
+            if (autonCategoryOptions[i].amount == 0 && autonCategoryOptions[i].color != teamColor::NONE) {
+                autonCategoryOptions.erase(autonCategoryOptions.begin() + i);
+            } else {
+                i++;
+            }
+        }
+    }
 /*
 Prints team selection
 */
     void printTeamSelection () {
         pros::lcd::print(0, "Select team color");
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < autonCategoryOptions.size(); i++) {
             if (teamSelection == i) {
-                pros::lcd::print(i + 1, ">%s", teamOptions[i].c_str());
+                pros::lcd::print(i + 1, ">%s", autonCategoryOptions[i].name.c_str());
             } else {
-                pros::lcd::print(i + 1, " %s", teamOptions[i].c_str());
+                pros::lcd::print(i + 1, " %s", autonCategoryOptions[i].name.c_str());
+            }
+        }
+    }
+
+/*
+Move team selection up
+*/
+    void teamSelectionUp(bool button) {
+        if (button) {
+            if (teamSelection > 0) {
+                teamSelection--;
+            } else {
+                teamSelection = autonCategoryOptions.size() - 1;
+            }
+        }
+    }
+
+/*
+Move team selection down
+*/
+    void teamSelectionDown(bool button) {
+        if (button) {
+            if (teamSelection < autonCategoryOptions.size() - 1) {
+                teamSelection++;
+            } else {
+                teamSelection = 0;
             }
         }
     }
@@ -44,7 +70,7 @@ Prints team selection
 /*
 Print available autons
 */
-	void printAutons(std::vector<std::string> autons) {
+	void printAutons(std::vector<std::string>& autons) {
 		pros::lcd::print(0, "Auton programs!");
 		pros::lcd::print(1,":D");
 		for (int i = 0; i < std::min(autons.size(), size_t(5)); i++) {
@@ -57,35 +83,9 @@ Print available autons
 	}
 
 /*
-Move team selection up
-*/
-    void teamSelectionUp(bool button) {
-        if (button) {
-            if (teamSelection > 0) {
-                teamSelection--;
-            } else {
-                teamSelection = 4;
-            }
-        }
-    }
-
-/*
-Move team selection down
-*/
-    void teamSelectionDown(bool button) {
-        if (button) {
-            if (teamSelection < 4) {
-                teamSelection++;
-            } else {
-                teamSelection = 0;
-            }
-        }
-    }
-
-/*
 Move auton selection up
 */
-	void autonSelectionUp(bool button, std::vector<std::string> autons) {
+	void autonSelectionUp(bool button, std::vector<std::string>& autons) {
 		if (button) {
 			if (autonSelection > 0) {
 				autonSelection--;
@@ -105,7 +105,7 @@ Move auton selection up
 /*
 Move auton selection down
 */
-	void autonSelectionDown(bool button, std::vector<std::string> autons) {
+	void autonSelectionDown(bool button, std::vector<std::string>& autons) {
 		if (button) {
 			if (autonSelection < std::min(autons.size(), size_t(5)) - 1) {
 				autonSelection++;
@@ -128,6 +128,8 @@ put auton names and functions in arrays at top of file
 make sure names match with function placement in arrays
 */
 	void autonSelector(const struct autonSelectorOptions& options) {
+        teamSelection = 0;
+        clear0AutonCategories();
         while (!autonSelected) {
             while (!buttonStatus(options.select)) {
                 printTeamSelection();
@@ -136,55 +138,25 @@ make sure names match with function placement in arrays
                 //Breaks function when auton is selected
                 pros::delay(50);
             }
-            assignAutonSelectionPointers();
             while (buttonStatus(options.select)) {
                 pros::delay(25);
             }
-            while (!buttonStatus(options.select) && autonFunctions != nullptr && autonFunctionNames != nullptr) {
-                printAutons(*autonFunctionNames);
-                autonSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
-                autonSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS), *autonFunctionNames);
-                if (buttonStatus(options.backOut)) {
-                    autonSelected = true;
-                    break;
+            if (autonCategoryOptions[teamSelection].color != teamColor::NONE) {
+                while (!buttonStatus(options.backOut)) {
+                    printAutons(autonCategoryOptions[teamSelection].autonCategoryNames);
+                    autonSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS), autonCategoryOptions[teamSelection].autonCategoryNames);
+                    autonSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS), autonCategoryOptions[teamSelection].autonCategoryNames);
+                    if (buttonStatus(options.select)) {
+                        autonSelected = true;
+                        break;
+                    }
+                    pros::delay(50);
                 }
-                pros::delay(50);
+            } else {
+                break;
             }
             for (int i = 0; i < 8; i++) {
                 pros::lcd::clear_line(i);
             }
         }
 	}
-
-/*
-Assigns pointer values
-*/
-    void assignAutonSelectionPointers() {
-        selectedTeamColor = teamColors[teamSelection];
-        switch (selectedTeamColor) {
-            case teamColor::RED:
-                autonFunctions = std::make_unique<std::vector<functionPointer>>(redAutonFunctions.begin(), redAutonFunctions.end());
-                autonFunctionNames = std::make_unique<std::vector<std::string>>(redAutonNames.begin(), redAutonNames.end());
-            break;
-
-            case teamColor::BLUE:
-                autonFunctions = std::make_unique<std::vector<functionPointer>>(blueAutonFunctions.begin(), blueAutonFunctions.end());
-                autonFunctionNames = std::make_unique<std::vector<std::string>>(blueAutonNames.begin(), blueAutonNames.end());
-            break;
-
-            case teamColor::SKILLS:
-                autonFunctions = std::make_unique<std::vector<functionPointer>>(skillsAutonFunctions.begin(), skillsAutonFunctions.end());
-                autonFunctionNames = std::make_unique<std::vector<std::string>>(skillsAutonNames.begin(), skillsAutonNames.end());
-            break;
-
-            case teamColor::TESTING:
-                autonFunctions = std::make_unique<std::vector<functionPointer>>(testingAutonFunctions.begin(), testingAutonFunctions.end());
-                autonFunctionNames = std::make_unique<std::vector<std::string>>(testingAutonNames.begin(), testingAutonNames.end());
-            break;
-
-            default:
-                autonFunctions = nullptr;
-                autonFunctionNames = nullptr;
-            break;
-        }
-    }
