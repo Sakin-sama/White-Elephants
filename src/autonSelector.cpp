@@ -128,9 +128,11 @@ put auton names and functions in arrays at top of file
 make sure names match with function placement in arrays
 */
 	void autonSelector(const struct autonSelectorOptions& options) {
-        teamSelection = 0;
         clear0AutonCategories();
         while (!autonSelected) {
+            teamSelection = 0;
+            autonSelection = 0;
+            autonSelectionScrollAmount = 0;
             while (!buttonStatus(options.select)) {
                 printTeamSelection();
                 teamSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS));

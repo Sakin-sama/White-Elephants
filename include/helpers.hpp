@@ -1,7 +1,4 @@
-#pragma once
 #include "globals.hpp"
-#include "pros/misc.h"
-#include <sys/_intsup.h>
 
 //Classes
     enum class buttonPressTypes {

@@ -1,12 +1,4 @@
 #include "helpers.hpp"
-#include "liblvgl/llemu.hpp"
-#include "pros/llemu.hpp"
-#include "pros/misc.h"
-#include "pros/misc.hpp"
-#include "pros/rtos.hpp"
-#include <cmath>
-#include <memory>
-#include <unordered_map>
 
 //Variables
     bool macroOverrides = false;
@@ -16,6 +8,7 @@
     float currentDriveSpeedMultiplier = 1.0;
     int clawStage = 0;
     const std::array<int, 3> clawPositions = {-25, 200, 300};
+    
 /*
 Motor velocity conversion
 mostly for my own simplification
@@ -152,7 +145,7 @@ then asks which type of button press we want
             motor.brake();
     }
 
-//PID function, motor group version [BROKEN]
+//PID function, motor group version
     void motorPID(pros::MotorGroup& motors, const double desiredPosition, motorGroupPIDSensor sensor, const struct motorPIDValues PID, const struct motorPIDConditions exitConditions) {
         //Defaults sensor to given motor if no sensor given
             if (!sensor.rotationSensor && !sensor.motorGroupSensor) {
@@ -333,7 +326,7 @@ assign controls in main.cpp
     void macroManager() {
         while (true) {
             if (buttonStatus(pros::E_CONTROLLER_DIGITAL_LEFT, buttonPressTypes::NEW_PRESS) && !macroRunning) {
-                while (buttonStatus(pros::E_CONTROLLER_DIGITAL_LEFT)) {}
+                while (buttonStatus(pros::E_CONTROLLER_DIGITAL_LEFT)) {pros::delay(50);}
                 macroRunning = true;
                 stopMacro = false;
                 pros::Task macroRunner(macro);
