@@ -33,6 +33,7 @@
   extern pros::Distance left;
   extern pros::Distance right;
   extern pros::Optical toggleColor;
+  extern pros::Rotation liftRotation;
 
 //Tracking Wheel
   extern pros::Rotation verticalEncoder;

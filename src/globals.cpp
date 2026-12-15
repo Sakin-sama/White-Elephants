@@ -28,6 +28,7 @@
 
 //Rotation sensors
     //Miscellaneous
+        pros::Rotation liftRotation(-6); //1.7 rotations brings to 50in
     //Tracking Wheels
         pros::Rotation verticalEncoder(-21);
         lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_2, 0);
