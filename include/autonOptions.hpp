@@ -1,4 +1,3 @@
-#include "globals.hpp"
 #include "autons.hpp"
 
 // Auton selection amount

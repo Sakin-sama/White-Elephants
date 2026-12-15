@@ -1,5 +1,3 @@
-#include "globals.hpp"
-#include "helpers.hpp"
 #include "autonOptions.hpp"
 
 //Classes

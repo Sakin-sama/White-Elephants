@@ -1,4 +1,5 @@
 #include "helpers.hpp"
+#include <unordered_map>
 
 //Variables
     bool macroOverrides = false;
@@ -97,6 +98,12 @@ then asks which type of button press we want
 
 //PID function, single motor version
     void motorPID(pros::Motor& motor, const double desiredPosition, motorPIDSensor sensor, const struct motorPIDValues PID, const struct motorPIDConditions exitConditions) {
+        //Handles threading of motor
+            if (motorPIDThreadTracker[motor.get_port()] && *motorPIDThreadTracker[motor.get_port()]) {
+                motorPIDThreadTracker[motor.get_port()] = false;
+                while (motorPIDThreadTracker[motor.get_port()] != std::nullopt) {pros::delay(10);}
+            }
+            //Create task and make pointer to it in another list...?
         //Defaults sensor to given motor if no sensor given
             if (!sensor.rotationSensor && !sensor.motorSensor) {
                 sensor.motorSensor = &motor;

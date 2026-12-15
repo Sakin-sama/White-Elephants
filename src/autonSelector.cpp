@@ -1,5 +1,4 @@
 #include "autonSelector.hpp"
-#include "helpers.hpp"
 
 //Variables
     int autonSelection = 0;
@@ -16,7 +15,7 @@
     };
 
 /*
-Clears out any options with no 
+Clears out any options with no autons
 */
     void clear0AutonCategories () {
         for (int i = 0; i < autonCategoryOptions.size();) {

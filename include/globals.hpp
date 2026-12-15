@@ -1,7 +1,6 @@
 
 #include "api.h"
 #include "lemlib/api.hpp"
-#include "main.h"
 #include "mvlib/Optional/lemlib.hpp"
 #include "pros/colors.hpp"
 #include "pros/optical.hpp"
@@ -9,10 +8,11 @@
 #include <string>
 #include <algorithm>
 #include <optional>
+#include <unordered_map>
 
 //Variables
   extern float currentDriveSpeedMultiplier;
-  
+
 //Controllers
   extern pros::Controller master;
 

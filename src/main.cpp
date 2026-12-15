@@ -1,7 +1,4 @@
 #include "main.h"
-#include "helpers.hpp"
-#include "autonSelector.hpp"
-#include "pros/misc.h"
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
