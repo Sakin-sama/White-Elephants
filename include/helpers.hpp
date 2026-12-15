@@ -46,19 +46,23 @@
             }
     };
 
-    enum class buttonPressTypes {
+    enum class ButtonPressTypes {
         HELD,
         NEW_PRESS,
         NEW_RELEASE
+    };
+
+    enum class ThreadStatus {
+        RUNNING,
+        STOPPING,
+        NOT_RUNNING
     };
 //Variables
     extern float drivetrainSpeedConstant;
     extern float currentDriveSpeedMultiplier;
     extern const std::array<int, 3> clawPositions;
     extern int clawStage;
-    //Change this to use a 3-state enum class that is std::atomic
-    //Overall, this sucks but can be done with a few edge cases handled
-    extern std::unordered_map<int, std::optional<bool>> motorPIDThreadTracker;
+    extern std::array<std::atomic<ThreadStatus>, 22> motorPIDThreadTracker;
 //Structs
     struct motorControlOptions {
         /*
@@ -96,7 +100,7 @@
 
     struct buttonInput {
         pros::controller_digital_e_t button;
-        buttonPressTypes pressType = buttonPressTypes::HELD;
+        ButtonPressTypes pressType = ButtonPressTypes::HELD;
     };
 
     struct motorPIDConditions {
@@ -119,7 +123,7 @@
     //Miscellaneous helpers
         double motorVelocity(double givenVelocity);
         float drivetrainSpeedModifier(const std::optional<pros::controller_digital_e_t>& button = std::nullopt);
-        bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum buttonPressTypes& pressType = buttonPressTypes::HELD);
+        bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum ButtonPressTypes& pressType = ButtonPressTypes::HELD);
         bool exitConditionPID(const double currentPosition, const double desiredPosition, const int time, const motorPIDConditions exitConditions);
         double returnP(const double desiredPosition, const double currentPosition);
         double returnI(const double previousI, const double previousPosition, const double currentPosition, const double desiredPosition);

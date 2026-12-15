@@ -1,5 +1,4 @@
 #include "helpers.hpp"
-#include <unordered_map>
 
 //Variables
     bool macroOverrides = false;
@@ -38,13 +37,13 @@ ideal for better control when desired
 Checks if a button is pressed or even exists
 then asks which type of button press we want
 */
-    bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum buttonPressTypes& pressType) {
+    bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum ButtonPressTypes& pressType) {
         if (button) {
-            if (pressType == buttonPressTypes::NEW_PRESS) {
+            if (pressType == ButtonPressTypes::NEW_PRESS) {
                 return master.get_digital_new_press(*button);
             }
 
-            if (pressType == buttonPressTypes::NEW_RELEASE) {
+            if (pressType == ButtonPressTypes::NEW_RELEASE) {
                 return master.get_digital_new_release(*button);
             }
 
@@ -98,108 +97,118 @@ then asks which type of button press we want
 
 //PID function, single motor version
     void motorPID(pros::Motor& motor, const double desiredPosition, motorPIDSensor sensor, const struct motorPIDValues PID, const struct motorPIDConditions exitConditions) {
-        //Handles threading of motor
-            if (motorPIDThreadTracker[motor.get_port()] && *motorPIDThreadTracker[motor.get_port()]) {
-                motorPIDThreadTracker[motor.get_port()] = false;
-                while (motorPIDThreadTracker[motor.get_port()] != std::nullopt) {pros::delay(10);}
-            }
-            //Create task and make pointer to it in another list...?
+        //Handles thread resetting of motor
+            motorPIDThreadTracker[motor.get_port()].store(ThreadStatus::STOPPING);
+            while (motorPIDThreadTracker[motor.get_port()].load() != ThreadStatus::NOT_RUNNING) {pros::delay(10);}
         //Defaults sensor to given motor if no sensor given
             if (!sensor.rotationSensor && !sensor.motorSensor) {
                 sensor.motorSensor = &motor;
             }
-        
-        //Declares PID and gives starting values
-            double previousPosition = 0;
-            double currentPosition = 0;
-            if (sensor.rotationSensor) {
-                currentPosition = (sensor.rotationSensor->get_position()/100.0);
-            } else {
-                currentPosition = sensor.motorSensor->get_position();
-            }
-            previousPosition = currentPosition;
-            double P = 0;
-            double I = 0;
-            double D = 0;
-            int time = 0;
-            double velocity = 0;
-    
-        //Runs PID program
-            do {
-                //Runs PID calculations
+        //Flags new thread running
+            motorPIDThreadTracker[motor.get_port()].store(ThreadStatus::RUNNING);
+        //Makes thread
+            pros::Task ([&motor, desiredPosition, sensor, PID, exitConditions] {   
+                //Declares PID and gives starting values
+                    double previousPosition = 0;
+                    double currentPosition = 0;
                     if (sensor.rotationSensor) {
-                        currentPosition = sensor.rotationSensor->get_position()/100.0;
+                        currentPosition = (sensor.rotationSensor->get_position()/100.0);
                     } else {
                         currentPosition = sensor.motorSensor->get_position();
                     }
-                    P = returnP(desiredPosition, currentPosition);
-                    I = returnI(I, previousPosition, currentPosition, desiredPosition);
-                    D = returnD(currentPosition, previousPosition);
                     previousPosition = currentPosition;
-                
-                //Uses PID on motor and gives small delay
-                    velocity = std::clamp((P * PID.kP) + (I * PID.kI) + (D * PID.kD), -PID.maxSpeed, PID.maxSpeed);
-                    if (0 < velocity && velocity < PID.minSpeed) {
-                        velocity = PID.minSpeed;
-                    }
-                    if (-PID.minSpeed < velocity && velocity < 0) {
-                        velocity = -PID.minSpeed;
-                    }
-                    motor.move(velocity);
-                    pros::delay(25);
-                    time += 25;
-            } while (exitConditionPID(currentPosition, desiredPosition, time, exitConditions));
-            motor.brake();
+                    double P = 0;
+                    double I = 0;
+                    double D = 0;
+                    int time = 0;
+                    double velocity = 0;
+            
+                //Runs PID program
+                    do {
+                        //Runs PID calculations
+                            if (sensor.rotationSensor) {
+                                currentPosition = sensor.rotationSensor->get_position()/100.0;
+                            } else {
+                                currentPosition = sensor.motorSensor->get_position();
+                            }
+                            P = returnP(desiredPosition, currentPosition);
+                            I = returnI(I, previousPosition, currentPosition, desiredPosition);
+                            D = returnD(currentPosition, previousPosition);
+                            previousPosition = currentPosition;
+                        
+                        //Uses PID on motor and gives small delay
+                            velocity = std::clamp((P * PID.kP) + (I * PID.kI) + (D * PID.kD), -PID.maxSpeed, PID.maxSpeed);
+                            if (0 < velocity && velocity < PID.minSpeed) {
+                                velocity = PID.minSpeed;
+                            }
+                            if (-PID.minSpeed < velocity && velocity < 0) {
+                                velocity = -PID.minSpeed;
+                            }
+                            motor.move(velocity);
+                            pros::delay(25);
+                            time += 25;
+                    } while (motorPIDThreadTracker[motor.get_port()].load() != ThreadStatus::STOPPING && exitConditionPID(currentPosition, desiredPosition, time, exitConditions));
+                    motorPIDThreadTracker[motor.get_port()].store(ThreadStatus::NOT_RUNNING);
+                    motor.brake();
+            });
     }
 
 //PID function, motor group version
     void motorPID(pros::MotorGroup& motors, const double desiredPosition, motorGroupPIDSensor sensor, const struct motorPIDValues PID, const struct motorPIDConditions exitConditions) {
+        //Handles thread resetting of motor
+            motorPIDThreadTracker[motors.get_port()].store(ThreadStatus::STOPPING);
+            while (motorPIDThreadTracker[motors.get_port()].load() != ThreadStatus::NOT_RUNNING) {pros::delay(10);}
         //Defaults sensor to given motor if no sensor given
             if (!sensor.rotationSensor && !sensor.motorGroupSensor) {
                 sensor.motorGroupSensor = &motors;
             }
+        //Flags new thread running
+            motorPIDThreadTracker[motors.get_port()].store(ThreadStatus::RUNNING);
+            //Makes thread
+                pros::Task ([&motors, desiredPosition, sensor, PID, exitConditions] {   
+            //Declares PID and gives starting values
+                double previousPosition = 0;
+                double currentPosition = 0;
+                if (sensor.rotationSensor) {
+                    currentPosition = (sensor.rotationSensor->get_position()/100.0);
+                } else {
+                    currentPosition = motors.get_position();
+                }
+                previousPosition = currentPosition;
+                double P = 0;
+                double I = 0;
+                double D = 0;
+                int time = 0;
+                double velocity = 0;
         
-        //Declares PID and gives starting values
-            double previousPosition = 0;
-            double currentPosition = 0;
-            if (sensor.rotationSensor) {
-                currentPosition = (sensor.rotationSensor->get_position()/100.0);
-            } else {
-                currentPosition = motors.get_position();
-            }
-            previousPosition = currentPosition;
-            double P = 0;
-            double I = 0;
-            double D = 0;
-            int time = 0;
-            double velocity = 0;
-    
-        //Runs PID program
-            do {
-                //Runs PID calculations
-                    if (sensor.rotationSensor) {
-                        currentPosition = sensor.rotationSensor->get_position()/100.0;
-                    } else {
-                        currentPosition = motors.get_position();
-                    }
-                    P = returnP(desiredPosition, currentPosition);
-                    I = returnI(I, previousPosition, currentPosition, desiredPosition);
-                    D = returnD(currentPosition, previousPosition);
-                    previousPosition = currentPosition;
-                
-                //Uses PID on motor and gives small delay
-                    velocity = std::clamp((P * PID.kP) + (I * PID.kI) + (D * PID.kD), -PID.maxSpeed, PID.maxSpeed);
-                    if (0 < velocity && velocity < PID.minSpeed) {
-                        velocity = PID.minSpeed;
-                    }
-                    if (-PID.minSpeed < velocity && velocity < 0) {
-                        velocity = -PID.minSpeed;
-                    }
-                    motors.move(velocity);
-                    pros::delay(25);
-                    time += 25;
-            } while (exitConditionPID(currentPosition, desiredPosition, time, exitConditions));
-            motors.brake();
+            //Runs PID program
+                do {
+                    //Runs PID calculations
+                        if (sensor.rotationSensor) {
+                            currentPosition = sensor.rotationSensor->get_position()/100.0;
+                        } else {
+                            currentPosition = motors.get_position();
+                        }
+                        P = returnP(desiredPosition, currentPosition);
+                        I = returnI(I, previousPosition, currentPosition, desiredPosition);
+                        D = returnD(currentPosition, previousPosition);
+                        previousPosition = currentPosition;
+                    
+                    //Uses PID on motor and gives small delay
+                        velocity = std::clamp((P * PID.kP) + (I * PID.kI) + (D * PID.kD), -PID.maxSpeed, PID.maxSpeed);
+                        if (0 < velocity && velocity < PID.minSpeed) {
+                            velocity = PID.minSpeed;
+                        }
+                        if (-PID.minSpeed < velocity && velocity < 0) {
+                            velocity = -PID.minSpeed;
+                        }
+                        motors.move(velocity);
+                        pros::delay(25);
+                        time += 25;
+                } while (motorPIDThreadTracker[motors.get_port()].load() != ThreadStatus::STOPPING && exitConditionPID(currentPosition, desiredPosition, time, exitConditions));
+                motorPIDThreadTracker[motors.get_port()].store(ThreadStatus::NOT_RUNNING);
+                motors.brake();
+        });
     }
 
 //Function for intaking
@@ -300,8 +309,8 @@ assign controls in main.cpp
 		);
 
         clawControl (
-            buttonStatus(options.clawUp, buttonPressTypes::NEW_PRESS),
-            buttonStatus(options.clawDown, buttonPressTypes::NEW_PRESS),
+            buttonStatus(options.clawUp, ButtonPressTypes::NEW_PRESS),
+            buttonStatus(options.clawDown, ButtonPressTypes::NEW_PRESS),
             motorVelocity(speedOptions.clawSpeed),
             motorVelocity(speedOptions.liftSpeed)
         );
@@ -323,7 +332,7 @@ assign controls in main.cpp
 */
 	void pneumaticControls(const struct pneumaticControlOptions& options) {
         clawStateControl(
-            buttonStatus(options.clawToggle, buttonPressTypes::NEW_PRESS)
+            buttonStatus(options.clawToggle, ButtonPressTypes::NEW_PRESS)
         );
 	}
 
@@ -332,7 +341,7 @@ assign controls in main.cpp
 */
     void macroManager() {
         while (true) {
-            if (buttonStatus(pros::E_CONTROLLER_DIGITAL_LEFT, buttonPressTypes::NEW_PRESS) && !macroRunning) {
+            if (buttonStatus(pros::E_CONTROLLER_DIGITAL_LEFT, ButtonPressTypes::NEW_PRESS) && !macroRunning) {
                 while (buttonStatus(pros::E_CONTROLLER_DIGITAL_LEFT)) {pros::delay(50);}
                 macroRunning = true;
                 stopMacro = false;
