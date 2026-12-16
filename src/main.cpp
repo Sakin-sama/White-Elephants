@@ -120,8 +120,8 @@ void opcontrol() {
                 .liftDown = pros::E_CONTROLLER_DIGITAL_R2,
                 .clawUp = pros::E_CONTROLLER_DIGITAL_UP,
                 .clawDown = pros::E_CONTROLLER_DIGITAL_DOWN,
-								.clawIn = pros::E_CONTROLLER_DIGITAL_X,
-								.clawOut = pros::E_CONTROLLER_DIGITAL_Y
+								.clawIn = pros::E_CONTROLLER_DIGITAL_Y, //Into the claw
+								.clawOut = pros::E_CONTROLLER_DIGITAL_X //Out of the claw
 		    },
         {
                 //Voltage options for the motors
