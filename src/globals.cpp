@@ -10,7 +10,7 @@
 //Motors
   //Miscellaneous motors
     pros::Motor intake(2, pros::v5::MotorGears::green);
-    pros::Motor claw(4, pros::v5::MotorGears::green);
+    pros::Motor clawIntake(4, pros::v5::MotorGears::green);
     pros::Motor clawRotate(-7,pros::v5::MotorGears::green);
     pros::MotorGroup lift({3,-9}, pros::v5::MotorGears::green);
 

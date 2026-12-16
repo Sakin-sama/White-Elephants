@@ -119,15 +119,17 @@ void opcontrol() {
                 .liftUp = pros::E_CONTROLLER_DIGITAL_R1,
                 .liftDown = pros::E_CONTROLLER_DIGITAL_R2,
                 .clawUp = pros::E_CONTROLLER_DIGITAL_UP,
-                .clawDown = pros::E_CONTROLLER_DIGITAL_DOWN
-								.clawIn = pros::E_CONTROLLER_DIGITAL_
+                .clawDown = pros::E_CONTROLLER_DIGITAL_DOWN,
+								.clawIn = pros::E_CONTROLLER_DIGITAL_X,
+								.clawOut = pros::E_CONTROLLER_DIGITAL_Y
 		    },
         {
                 //Speed options for the motors
                 //remove entire line for default speed of 100% for said motor
                 .intakeSpeed = motorVelocity(100),
                 .liftSpeed = motorVelocity(100),
-                .clawSpeed = motorVelocity(70)
+                .clawRotationSpeed = motorVelocity(70),
+								.clawIntakeSpeed = motorVelocity(100)
 		    }
         );
 

@@ -81,7 +81,8 @@
     struct motorSpeedOptions {
         double intakeSpeed = 127;
         double liftSpeed = 127;
-        double clawSpeed = 127;
+        double clawRotationSpeed = 127;
+        double clawIntakeSpeed = 127;
     };
     
 
@@ -129,7 +130,7 @@
         void motorControls(const struct motorControlOptions& options = {}, const struct motorSpeedOptions& speedOptions = {});
         void intakeControl(bool forward, bool backward, double speed);
         void liftControl(bool up, bool down, double liftSpeed);
-        void clawControl(bool up, bool down, double clawSpeed, double liftSpeed);
+        void clawControl(bool up, bool down, bool in, bool out, double clawRotationSpeed, double clawIntakeSpeed, double liftSpeed);
     //Related to pneumatics (use pneumaticControls, do not remove it)
         void clawStateControl(bool toggle);
     //Macro

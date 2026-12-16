@@ -22,7 +22,7 @@
 
 //Motors
   extern pros::Motor intake;
-  extern pros::Motor claw;
+  extern pros::Motor clawIntake;
   extern pros::Motor clawRotate;
   extern pros::MotorGroup lift;
 

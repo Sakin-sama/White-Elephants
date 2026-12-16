@@ -244,7 +244,7 @@ then asks which type of button press we want
 
         if (down && !macroOverrides) {
             if (lift.get_position() < 100 && clawStage == 0) {
-                clawToggle.retract();
+                // clawToggle.retract();
             }
             lift.move_absolute(0, -(0.8 * liftSpeed));
             stopMacro = true;
@@ -257,16 +257,16 @@ then asks which type of button press we want
 	}
 
 // Function for claw
-    void clawControl(bool up, bool down, double clawSpeed, double liftSpeed) {
+    void clawControl(bool up, bool down, bool in, bool out, double clawRotationsSpeed, double clawIntakeSpeed, double liftSpeed) {
         if (up && !macroOverrides) {
             switch (clawStage) {
                 case 0:
                     clawStage++;
-                    clawRotate.move_absolute(clawPositions[clawStage], clawSpeed);
+                    clawRotate.move_absolute(clawPositions[clawStage], clawRotationSpeed);
                 break;
                 case 1:
                     clawStage++;
-                    clawRotate.move_absolute(clawPositions[clawStage], clawSpeed);
+                    clawRotate.move_absolute(clawPositions[clawStage], clawRotationSpeed);
                 break;
             }
             stopMacro = true;
@@ -277,17 +277,25 @@ then asks which type of button press we want
             switch(clawStage) {
                 case 2:
                     clawStage--;
-                    clawRotate.move_absolute(clawPositions[clawStage], clawSpeed);
+                    clawRotate.move_absolute(clawPositions[clawStage], clawRotationSpeed);
                 break;
                 case 1:
                     if (lift.get_position() < 100) {
-                        clawToggle.retract();
+                        // clawToggle.retract();
                     }
                     clawStage--;
-                    clawRotate.move_absolute(clawPositions[clawStage], clawSpeed);
+                    clawRotate.move_absolute(clawPositions[clawStage], clawRotationSpeed);
                 break;
             }
             stopMacro = true;
+        }
+
+        if (in && !macroOverrides) {
+            claw.move(clawIntakeSpeed);
+        } else if (out && !macroOverrides) {
+            claw.move(-clawIntakeSpeed);
+        } else {
+            claw.brake();
         }
     }
 /*
@@ -311,9 +319,10 @@ assign controls in main.cpp
         clawControl (
             buttonStatus(options.clawUp, ButtonPressTypes::NEW_PRESS),
             buttonStatus(options.clawDown, ButtonPressTypes::NEW_PRESS),
-            buttonStatus(options.clawIn, ButtonPressTypes::NEW_PRESS),
-            buttonStatus(options.clawOut, ButtonPressTypes::NEW_PRESS),
-            motorVelocity(speedOptions.clawSpeed),
+            buttonStatus(options.clawIn, ButtonPressTypes::HELD),
+            buttonStatus(options.clawOut, ButtonPressTypes::HELD),
+            motorVelocity(speedOptions.clawRotationSpeed),
+            motorVelocity(speedOptions.clawIntakeSpeed),
             motorVelocity(speedOptions.liftSpeed)
         );
 	}
@@ -323,7 +332,7 @@ Claw toggle function
 */
     void clawStateControl(bool toggle) {
         if (toggle) {
-            clawToggle.toggle();
+            // clawToggle.toggle();
             stopMacro = true;
         }
     }
@@ -349,8 +358,8 @@ Claw toggle function
         while (std::abs(lift.get_position() - 75) > 10) if (checkMacroStatus()) return;
         // Gets claw positioned properly
         clawStage = 0;
-        claw.move_absolute(clawPositions[0], motorVelocity(100));
-        clawToggle.retract();
+        clawRotate.move_absolute(clawPositions[0], motorVelocity(100));
+        // clawToggle.retract();
         while (std::abs(claw.get_position() + 25) > 10) if (checkMacroStatus()) return;
         // Lift moves back down
         lift.move_absolute(0, motorVelocity(100));
@@ -363,7 +372,7 @@ Claw toggle function
         macroOverrides = true;
         lift.move_absolute(125, 127);
         clawStage = 1;
-        claw.move_absolute(clawPositions[1], 127);
+        clawRotate.move_absolute(clawPositions[1], 127);
         intake.brake();
         while (std::abs(lift.get_position() - 125.0) > 10 || std::abs(claw.get_position() - clawPositions[1]) > 10);
         // Resets values and terminates macro
