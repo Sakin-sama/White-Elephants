@@ -30,7 +30,7 @@ void initialize() {
 			pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
 			pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
 			pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
-			pros::lcd::print(3, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
+			pros::lcd::print(3, "driveVelocityMultiplier: %f", currentDriveVelocityMultiplier); // what speed is the drivetrain running at
             pros::lcd::print(4, "claw: %f", clawRotate.get_position()); // what is the position of the claw
             pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
             pros::lcd::print(6, "Lift Rotation: %f", liftRotation.get_position()); //Rotation of lift in centidegrees
@@ -40,18 +40,17 @@ void initialize() {
 			pros::delay(50);
 		}
 	});
-
-	lift.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
+    lift.set_gearing(pros::v5::MotorGears::red, 1);
+    lift.set_gearing(pros::v5::MotorGears::red, 2);
+    lift.set_gearing(pros::v5::MotorGears::green, 3);
     clawRotate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
-	lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     clawRotate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-	lift.tare_position();
     clawRotate.tare_position();
-	lift.set_zero_position(0);
     clawRotate.set_zero_position(0);
+    liftRotation.set_position(0);
 
     //Motors getting into position
-    clawRotate.move_absolute(clawPositions[0], motorVelocity(100));
+    clawRotate.move_absolute(clawPositions[0], motorVoltage(100));
 	
 	//MVlib logger - straight from documentation example. See https://github.com/lewispinstein-hue/MotionView/blob/main/MVLib/README.md
 	//   auto& logger = mvlib::Logger::getInstance();
@@ -124,13 +123,19 @@ void opcontrol() {
 								.clawOut = pros::E_CONTROLLER_DIGITAL_Y
 		    },
         {
-                //Speed options for the motors
-                //remove entire line for default speed of 100% for said motor
-                .intakeSpeed = motorVelocity(100),
-                .liftSpeed = motorVelocity(100),
-                .clawRotationSpeed = motorVelocity(70),
-								.clawIntakeSpeed = motorVelocity(100)
-		    }
+                //Voltage options for the motors
+                //remove entire line for default voltage of 100% for said motor
+                .intakeVoltage = motorVoltage(100),
+                .liftVoltage = motorVoltage(100),
+                .clawRotationVoltage = motorVoltage(70),
+								.clawIntakeVoltage = motorVoltage(100)
+		    },
+        {
+                .intakeVelocity = 200,
+                .liftVelocity = 100,
+                .clawRotationVelocity = 200,
+                .clawIntakeVelocity = 200
+        }
         );
 
 		//Delay for resources
@@ -144,8 +149,8 @@ void opcontrol() {
         Leave button spot blank in this function |
         to null driver slow button               v
         */
-		int leftY = drivetrainSpeedModifier(pros::E_CONTROLLER_DIGITAL_Y) * master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-		int rightX = drivetrainSpeedModifier(pros::E_CONTROLLER_DIGITAL_Y) * master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+		int leftY = drivetrainVelocityModifier(pros::E_CONTROLLER_DIGITAL_Y) * master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+		int rightX = drivetrainVelocityModifier(pros::E_CONTROLLER_DIGITAL_Y) * master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 		// move the chassis with curvature drive
 		chassis.arcade(leftY, rightX);
 		// delay to save resources

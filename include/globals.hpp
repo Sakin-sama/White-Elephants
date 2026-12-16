@@ -11,7 +11,7 @@
 #include <unordered_map>
 
 //Variables
-  extern float currentDriveSpeedMultiplier;
+  extern float currentDriveVelocityMultiplier;
 
 //Controllers
   extern pros::Controller master;

@@ -78,11 +78,17 @@
         std::optional<pros::controller_digital_e_t> clawIn = std::nullopt;
         std::optional<pros::controller_digital_e_t> clawOut = std::nullopt;
     };
-    struct motorSpeedOptions {
-        double intakeSpeed = 127;
-        double liftSpeed = 127;
-        double clawRotationSpeed = 127;
-        double clawIntakeSpeed = 127;
+    struct motorVoltageOptions {
+        double intakeVoltage = 127;
+        double liftVoltage = 127;
+        double clawRotationVoltage = 127;
+        double clawIntakeVoltage = 127;
+    };
+    struct motorVelocityOptions {
+        double intakeVelocity = 0;
+        double liftVelocity = 0;
+        double clawRotationVelocity = 0;
+        double clawIntakeVelocity = 0;
     };
     
 
@@ -90,8 +96,8 @@
         double kP = 1;
         double kI = 0;
         double kD = 0.1;
-        double maxSpeed = 127.0;
-        double minSpeed = 0.0;
+        double maxVelocity = 127.0;
+        double minVelocity = 0.0;
     };
 
     struct buttonInput {
@@ -117,8 +123,8 @@
     };
 //Functions (can make own, ask for help as needed)
     //Miscellaneous helpers
-        double motorVelocity(double givenVelocity);
-        float drivetrainSpeedModifier(const std::optional<pros::controller_digital_e_t>& button = std::nullopt);
+        double motorVoltage(double givenVoltage);
+        float drivetrainVelocityModifier(const std::optional<pros::controller_digital_e_t>& button = std::nullopt);
         bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum ButtonPressTypes& pressType = ButtonPressTypes::HELD);
         bool exitConditionPID(const double currentPosition, const double desiredPosition, const int time, const motorPIDConditions exitConditions);
         double returnP(const double desiredPosition, const double currentPosition);
@@ -127,10 +133,10 @@
         void motorPID(pros::Motor& motor, const double desiredPosition, motorPIDSensor sensor = {}, const struct motorPIDValues PID = {}, const struct motorPIDConditions exitConditions = {});
         void motorPID(pros::MotorGroup& motor, const double desiredPosition, motorGroupPIDSensor sensor = {}, const struct motorPIDValues PID = {}, const struct motorPIDConditions exitConditions = {});
     //Related to motors (use motorControls, do not remove it)
-        void motorControls(const struct motorControlOptions& options = {}, const struct motorSpeedOptions& speedOptions = {});
-        void intakeControl(bool forward, bool backward, double speed);
-        void liftControl(bool up, bool down, double liftSpeed);
-        void clawControl(bool up, bool down, bool in, bool out, double clawRotationSpeed, double clawIntakeSpeed, double liftSpeed);
+        void motorControls(const struct motorControlOptions& options = {}, const struct motorVoltageOptions& voltageOptions = {}, const struct motorVelocityOptions& velocityOptions = {});
+        void intakeControl(bool forward, bool backward, double velocity);
+        void liftControl(bool up, bool down, double liftVelocity);
+        void clawControl(bool up, bool down, bool in, bool out, double clawRotationVelocity, double clawIntakeVelocity, double liftVelocity);
     //Macro
         void macroManager();
         void macro();
