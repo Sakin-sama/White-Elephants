@@ -20,7 +20,8 @@ void initialize() {
 	//Auton selection
 	  autonSelector({
         .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
-        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN
+        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN,
+        .backOut = pros::E_CONTROLLER_DIGITAL_B
       });
 
 	// thread to for brain screen and position logging
@@ -128,7 +129,7 @@ void opcontrol() {
                 .intakeVoltage = motorVoltage(100),
                 .liftVoltage = motorVoltage(100),
                 .clawRotationVoltage = motorVoltage(70),
-								.clawIntakeVoltage = motorVoltage(100)
+				.clawIntakeVoltage = motorVoltage(100)
 		    },
         {
                 .intakeVelocity = 200,

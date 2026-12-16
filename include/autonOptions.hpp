@@ -2,10 +2,10 @@
 
 // Auton selection amount
     struct autonCategoryAmounts {
-        static constexpr int redAutonRouteAmount = 3;
-        static constexpr int blueAutonRouteAmount = 3;
-        static constexpr int skillsAutonRouteAmount = 3;
-        static constexpr int testingAutonRouteAmount = 3;
+        static constexpr int redAutonRouteAmount = 5;
+        static constexpr int blueAutonRouteAmount = 15;
+        static constexpr int skillsAutonRouteAmount = 1;
+        static constexpr int testingAutonRouteAmount = 0;
     };
 // Arrays
     extern std::array<std::string, autonCategoryAmounts::redAutonRouteAmount> redAutonNames;
