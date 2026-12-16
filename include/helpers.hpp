@@ -131,8 +131,6 @@
         void intakeControl(bool forward, bool backward, double speed);
         void liftControl(bool up, bool down, double liftSpeed);
         void clawControl(bool up, bool down, bool in, bool out, double clawRotationSpeed, double clawIntakeSpeed, double liftSpeed);
-    //Related to pneumatics (use pneumaticControls, do not remove it)
-        void clawStateControl(bool toggle);
     //Macro
         void macroManager();
         void macro();

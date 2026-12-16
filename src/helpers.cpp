@@ -327,16 +327,6 @@ assign controls in main.cpp
         );
 	}
 
-/*
-Claw toggle function
-*/
-    void clawStateControl(bool toggle) {
-        if (toggle) {
-            // clawToggle.toggle();
-            stopMacro = true;
-        }
-    }
-
 
     void macroManager() {
         while (true) {
