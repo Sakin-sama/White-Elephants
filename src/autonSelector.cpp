@@ -134,8 +134,8 @@ make sure names match with function placement in arrays
             autonSelectionScrollAmount = 0;
             while (!buttonStatus(options.select)) {
                 printTeamSelection();
-                teamSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS));
-                teamSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS));
+                teamSelectionUp(buttonStatus(options.moveSelectionUp, ButtonPressTypes::NEW_PRESS));
+                teamSelectionDown(buttonStatus(options.moveSelectionDown, ButtonPressTypes::NEW_PRESS));
                 //Breaks function when auton is selected
                 pros::delay(50);
             }
@@ -145,8 +145,8 @@ make sure names match with function placement in arrays
             if (autonCategoryOptions[teamSelection].color != teamColor::NONE) {
                 while (!buttonStatus(options.backOut)) {
                     printAutons(autonCategoryOptions[teamSelection].autonCategoryNames);
-                    autonSelectionUp(buttonStatus(options.moveSelectionUp, buttonPressTypes::NEW_PRESS), autonCategoryOptions[teamSelection].autonCategoryNames);
-                    autonSelectionDown(buttonStatus(options.moveSelectionDown, buttonPressTypes::NEW_PRESS), autonCategoryOptions[teamSelection].autonCategoryNames);
+                    autonSelectionUp(buttonStatus(options.moveSelectionUp, ButtonPressTypes::NEW_PRESS), autonCategoryOptions[teamSelection].autonCategoryNames);
+                    autonSelectionDown(buttonStatus(options.moveSelectionDown, ButtonPressTypes::NEW_PRESS), autonCategoryOptions[teamSelection].autonCategoryNames);
                     if (buttonStatus(options.select)) {
                         autonSelected = true;
                         break;
