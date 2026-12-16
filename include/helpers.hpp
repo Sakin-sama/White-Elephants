@@ -60,7 +60,7 @@
 //Variables
     extern float drivetrainSpeedConstant;
     extern float currentDriveSpeedMultiplier;
-    extern const std::array<int, 3> clawPositions;
+    extern const std::array<int, 2> clawPositions;
     extern int clawStage;
     extern std::array<std::atomic<ThreadStatus>, 22> motorPIDThreadTracker;
 //Structs

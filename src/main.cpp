@@ -31,9 +31,9 @@ void initialize() {
 			pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
 			pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
 			pros::lcd::print(3, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
-            pros::lcd::print(4, "claw: %f", claw.get_position()); // what is the position of the claw
+            pros::lcd::print(4, "claw: %f", clawRotate.get_position()); // what is the position of the claw
             pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
-            // pros::lcd::print(6, "Lift Rotation: %f", liftRotation.get_position)); //Rotation of lift in centidegrees
+            pros::lcd::print(6, "Lift Rotation: %f", liftRotation.get_position()); //Rotation of lift in centidegrees
 			// log position telemetry
 			lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
 			// delay to save resources
@@ -42,16 +42,16 @@ void initialize() {
 	});
 
 	lift.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
-    claw.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
+    clawRotate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
 	lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-    claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    clawRotate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	lift.tare_position();
-    claw.tare_position();
+    clawRotate.tare_position();
 	lift.set_zero_position(0);
-    claw.set_zero_position(0);
+    clawRotate.set_zero_position(0);
 
     //Motors getting into position
-    claw.move_absolute(clawPositions[0], motorVelocity(100));
+    clawRotate.move_absolute(clawPositions[0], motorVelocity(100));
 	
 	//MVlib logger - straight from documentation example. See https://github.com/lewispinstein-hue/MotionView/blob/main/MVLib/README.md
 	//   auto& logger = mvlib::Logger::getInstance();

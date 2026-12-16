@@ -257,7 +257,7 @@ then asks which type of button press we want
 	}
 
 // Function for claw
-    void clawControl(bool up, bool down, bool in, bool out, double clawRotationsSpeed, double clawIntakeSpeed, double liftSpeed) {
+    void clawControl(bool up, bool down, bool in, bool out, double clawRotationSpeed, double clawIntakeSpeed, double liftSpeed) {
         if (up && !macroOverrides) {
             switch (clawStage) {
                 case 0:
@@ -291,11 +291,11 @@ then asks which type of button press we want
         }
 
         if (in && !macroOverrides) {
-            claw.move(clawIntakeSpeed);
+            clawIntake.move(clawIntakeSpeed);
         } else if (out && !macroOverrides) {
-            claw.move(-clawIntakeSpeed);
+            clawIntake.move(-clawIntakeSpeed);
         } else {
-            claw.brake();
+            clawIntake.brake();
         }
     }
 /*
@@ -337,7 +337,7 @@ Claw toggle function
         }
     }
 
-*/
+
     void macroManager() {
         while (true) {
             if (buttonStatus(pros::E_CONTROLLER_DIGITAL_LEFT, ButtonPressTypes::NEW_PRESS) && !macroRunning) {
@@ -360,7 +360,7 @@ Claw toggle function
         clawStage = 0;
         clawRotate.move_absolute(clawPositions[0], motorVelocity(100));
         // clawToggle.retract();
-        while (std::abs(claw.get_position() + 25) > 10) if (checkMacroStatus()) return;
+        while (std::abs(clawRotate.get_position() + 25) > 10) if (checkMacroStatus()) return;
         // Lift moves back down
         lift.move_absolute(0, motorVelocity(100));
         while (std::abs(lift.get_position()) > 10) if (checkMacroStatus()) return;
@@ -374,7 +374,7 @@ Claw toggle function
         clawStage = 1;
         clawRotate.move_absolute(clawPositions[1], 127);
         intake.brake();
-        while (std::abs(lift.get_position() - 125.0) > 10 || std::abs(claw.get_position() - clawPositions[1]) > 10);
+        while (std::abs(lift.get_position() - 125.0) > 10 || std::abs(clawRotate.get_position() - clawPositions[1]) > 10);
         // Resets values and terminates macro
         macroOverrides = false;
         macroRunning = false;
