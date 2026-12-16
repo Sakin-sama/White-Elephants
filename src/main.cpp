@@ -1,4 +1,5 @@
 #include "main.h"
+#include "pros/motors.h"
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -41,14 +42,15 @@ void initialize() {
 			pros::delay(50);
 		}
 	});
+    lift.set_gearing(pros::v5::MotorGears::red, 0);
     lift.set_gearing(pros::v5::MotorGears::red, 1);
-    lift.set_gearing(pros::v5::MotorGears::red, 2);
-    lift.set_gearing(pros::v5::MotorGears::green, 3);
+    lift.set_gearing(pros::v5::MotorGears::green, 2);
     clawRotate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
     clawRotate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     clawRotate.tare_position();
     clawRotate.set_zero_position(0);
     liftRotation.set_position(0);
+    lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
     //Motors getting into position
     clawRotate.move_absolute(clawPositions[0], motorVoltage(100));
