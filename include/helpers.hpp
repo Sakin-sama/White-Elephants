@@ -62,7 +62,6 @@
     extern float currentDriveSpeedMultiplier;
     extern const std::array<int, 2> clawPositions;
     extern int clawStage;
-    extern std::array<std::atomic<ThreadStatus>, 22> motorPIDThreadTracker;
 //Structs
     struct motorControlOptions {
         /*
@@ -126,12 +125,6 @@
         double motorVoltage(double givenVoltage);
         float drivetrainVelocityModifier(const std::optional<pros::controller_digital_e_t>& button = std::nullopt);
         bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum ButtonPressTypes& pressType = ButtonPressTypes::HELD);
-        bool exitConditionPID(const double currentPosition, const double desiredPosition, const int time, const motorPIDConditions exitConditions);
-        double returnP(const double desiredPosition, const double currentPosition);
-        double returnI(const double previousI, const double previousPosition, const double currentPosition, const double desiredPosition);
-        double returnD(const double currentPosition, const double previousPosition);
-        void motorPID(pros::Motor& motor, const double desiredPosition, motorPIDSensor sensor = {}, const struct motorPIDValues PID = {}, const struct motorPIDConditions exitConditions = {});
-        void motorPID(pros::MotorGroup& motor, const double desiredPosition, motorGroupPIDSensor sensor = {}, const struct motorPIDValues PID = {}, const struct motorPIDConditions exitConditions = {});
     //Related to motors (use motorControls, do not remove it)
         void motorControls(const struct motorControlOptions& options = {}, const struct motorVoltageOptions& voltageOptions = {}, const struct motorVelocityOptions& velocityOptions = {});
         void intakeControl(bool forward, bool backward, double velocity);
