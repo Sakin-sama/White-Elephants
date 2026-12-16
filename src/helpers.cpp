@@ -4,6 +4,7 @@
     bool macroOverrides = false;
     bool macroRunning = false;
     bool stopMacro = false;
+    bool manual = true;
     float drivetrainVelocityConstant = 0.85;
     float currentDriveVelocityMultiplier = 1.0;
     int clawStage = 0;
@@ -100,7 +101,7 @@ then asks which type of button press we want
 
 // Function for claw
     void clawControl(bool up, bool down, bool in, bool out, double clawRotationVelocity, double clawIntakeVelocity, double liftVelocity, double clawRotationVoltage, double clawIntakeVoltage, double liftVoltage) {
-        if (up && !macroOverrides) {
+        if (!manual && up && !macroOverrides) {
             switch (clawStage) {
                 case 0:
                     clawStage++;
@@ -115,7 +116,7 @@ then asks which type of button press we want
             return;
         }
 
-        if (down && !macroOverrides) {
+        if (!manual && down && !macroOverrides) {
             switch(clawStage) {
                 case 2:
                     clawStage--;
@@ -131,7 +132,10 @@ then asks which type of button press we want
             }
             stopMacro = true;
         }
-
+        if (manual) {
+            if (down) clawRotate.move(clawRotationVoltage);
+            if (up) clawRotate.move(-clawRotationVoltage);
+        }
         if (in && !macroOverrides) {
             clawIntake.move(clawIntakeVoltage);
         } else if (out && !macroOverrides) {
@@ -161,8 +165,8 @@ assign controls in main.cpp
 		);
 
         clawControl (
-            buttonStatus(options.clawUp, ButtonPressTypes::NEW_PRESS),
-            buttonStatus(options.clawDown, ButtonPressTypes::NEW_PRESS),
+            buttonStatus(options.clawUp, ButtonPressTypes::HELD),
+            buttonStatus(options.clawDown, ButtonPressTypes::HELD), //HELD if manual, NEW_PRESS if using claw stages
             buttonStatus(options.clawIn, ButtonPressTypes::HELD),
             buttonStatus(options.clawOut, ButtonPressTypes::HELD),
             velocityOptions.clawRotationVelocity,
