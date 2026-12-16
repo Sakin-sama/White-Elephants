@@ -33,7 +33,7 @@ void initialize() {
 			pros::lcd::print(3, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
             pros::lcd::print(4, "claw: %f", claw.get_position()); // what is the position of the claw
             pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
-            pros::lcd::print(6, "Lift Rotation: %f", liftRotation.get_position)); //Rotation of lift in centidegrees
+            // pros::lcd::print(6, "Lift Rotation: %f", liftRotation.get_position)); //Rotation of lift in centidegrees
 			// log position telemetry
 			lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
 			// delay to save resources

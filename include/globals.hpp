@@ -22,11 +22,12 @@
 
 //Motors
   extern pros::Motor intake;
+  extern pros::Motor clawToggle;
   extern pros::Motor claw;
   extern pros::MotorGroup lift;
   
 //Pneumatics
-  extern pros::adi::Pneumatics clawToggle;
+  // extern pros::adi::Pneumatics clawToggle;
 
 //Sensors
   extern pros::Imu imu;
