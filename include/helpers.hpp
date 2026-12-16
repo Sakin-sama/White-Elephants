@@ -52,11 +52,6 @@
         NEW_RELEASE
     };
 
-    enum class ThreadStatus {
-        RUNNING,
-        STOPPING,
-        NOT_RUNNING
-    };
 //Variables
     extern float drivetrainSpeedConstant;
     extern float currentDriveSpeedMultiplier;
@@ -90,36 +85,6 @@
         double clawIntakeVelocity = 0;
     };
     
-
-    struct motorPIDValues {
-        double kP = 1;
-        double kI = 0;
-        double kD = 0.1;
-        double maxVelocity = 127.0;
-        double minVelocity = 0.0;
-    };
-
-    struct buttonInput {
-        pros::controller_digital_e_t button;
-        ButtonPressTypes pressType = ButtonPressTypes::HELD;
-    };
-
-    struct motorPIDConditions {
-        bool isAnyExitCondition = true;
-        std::optional<double> errorExitCondition = 5;
-        std::optional<int> timeoutExitCondition = 10000;
-        std::vector<buttonInput> buttonsExitCondition = {};
-    };
-
-    struct motorPIDSensor {
-        pros::Rotation *rotationSensor = nullptr;
-        pros::Motor *motorSensor = nullptr;
-    };
-
-    struct motorGroupPIDSensor {
-        pros::Rotation *rotationSensor = nullptr;
-        pros::MotorGroup *motorGroupSensor = nullptr;
-    };
 //Functions (can make own, ask for help as needed)
     //Miscellaneous helpers
         double motorVoltage(double givenVoltage);
