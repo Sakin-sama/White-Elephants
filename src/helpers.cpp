@@ -7,7 +7,7 @@
     float drivetrainSpeedConstant = 0.85;
     float currentDriveSpeedMultiplier = 1.0;
     int clawStage = 0;
-    const std::array<int, 3> clawPositions = {-25, 200, 300};
+    const std::array<int, 2> clawPositions = {-25, 200};
     
 /*
 Motor velocity conversion
@@ -262,11 +262,11 @@ then asks which type of button press we want
             switch (clawStage) {
                 case 0:
                     clawStage++;
-                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
+                    clawRotate.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
                 case 1:
                     clawStage++;
-                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
+                    clawRotate.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
             }
             stopMacro = true;
@@ -277,14 +277,14 @@ then asks which type of button press we want
             switch(clawStage) {
                 case 2:
                     clawStage--;
-                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
+                    clawRotate.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
                 case 1:
                     if (lift.get_position() < 100) {
                         clawToggle.retract();
                     }
                     clawStage--;
-                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
+                    clawRotate.move_absolute(clawPositions[clawStage], clawSpeed);
                 break;
             }
             stopMacro = true;
@@ -311,6 +311,8 @@ assign controls in main.cpp
         clawControl (
             buttonStatus(options.clawUp, ButtonPressTypes::NEW_PRESS),
             buttonStatus(options.clawDown, ButtonPressTypes::NEW_PRESS),
+            buttonStatus(options.clawIn, ButtonPressTypes::NEW_PRESS),
+            buttonStatus(options.clawOut, ButtonPressTypes::NEW_PRESS),
             motorVelocity(speedOptions.clawSpeed),
             motorVelocity(speedOptions.liftSpeed)
         );
@@ -325,18 +327,6 @@ Claw toggle function
             stopMacro = true;
         }
     }
-/*
-Pneumatic controls
-gives on main area where all pneumatic functions go
-assign controls in main.cpp
-*/
-	void pneumaticControls(const struct pneumaticControlOptions& options) {
-        clawStateControl(
-            buttonStatus(options.clawToggle, ButtonPressTypes::NEW_PRESS)
-        );
-	}
-
-/*
 
 */
     void macroManager() {

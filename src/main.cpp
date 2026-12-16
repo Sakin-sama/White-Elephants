@@ -120,6 +120,7 @@ void opcontrol() {
                 .liftDown = pros::E_CONTROLLER_DIGITAL_R2,
                 .clawUp = pros::E_CONTROLLER_DIGITAL_UP,
                 .clawDown = pros::E_CONTROLLER_DIGITAL_DOWN
+								.clawIn = pros::E_CONTROLLER_DIGITAL_
 		    },
         {
                 //Speed options for the motors
@@ -130,11 +131,6 @@ void opcontrol() {
 		    }
         );
 
-		pneumaticControls( 
-            {
-                .clawToggle = pros::E_CONTROLLER_DIGITAL_X
-            }
-        );
 		//Delay for resources
 		pros::delay(10);
 	  }
@@ -160,10 +156,10 @@ void opcontrol() {
  * C++ NAMING CONVENTIONS
  * ==============================
  *
- * Variables:          camelCase
+ * Variables:           camelCase
  *                     Example: autonSelection
  *
- * Functions:          camelCase
+ * Functions:           camelCase
  *                     Example: autonSelector()
  *
  * Classes:             PascalCase

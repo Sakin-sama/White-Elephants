@@ -18,18 +18,14 @@
     pros::MotorGroup intakeRight({20,19}, pros::v5::MotorGears::green);
     pros::MotorGroup intakeLeft({-12,-11}, pros::v5::MotorGears::green);
 
-//Pneumatics
-  //Claw - Left/Right is relative to INTAKE
-    pros::adi::Pneumatics clawToggle('A', true);
-
-
 //Sensors
-	pros::Imu imu(5);
+	  pros::Imu imu(5);
     pros::Optical toggleColor(16);
 
 //Rotation sensors
     //Miscellaneous
         pros::Rotation liftRotation(-6); //1.7 rotations brings to 50in
+        
     //Tracking Wheels
         pros::Rotation verticalEncoder(-21);
         lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_2, 0);

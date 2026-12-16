@@ -75,6 +75,8 @@
         std::optional<pros::controller_digital_e_t> liftDown = std::nullopt;
         std::optional<pros::controller_digital_e_t> clawUp = std::nullopt;
         std::optional<pros::controller_digital_e_t> clawDown = std::nullopt;
+        std::optional<pros::controller_digital_e_t> clawIn = std::nullopt;
+        std::optional<pros::controller_digital_e_t> clawOut = std::nullopt;
     };
     struct motorSpeedOptions {
         double intakeSpeed = 127;
@@ -82,13 +84,6 @@
         double clawSpeed = 127;
     };
     
-    struct pneumaticControlOptions {
-        /*
-        Do NOT touch the assigned type   |           | change amount and  | do not change
-                                         v           v names as needed    v given value
-        */
-        std::optional<pros::controller_digital_e_t> clawToggle = std::nullopt;
-    };
 
     struct motorPIDValues {
         double kP = 1;
@@ -136,7 +131,6 @@
         void liftControl(bool up, bool down, double liftSpeed);
         void clawControl(bool up, bool down, double clawSpeed, double liftSpeed);
     //Related to pneumatics (use pneumaticControls, do not remove it)
-        void pneumaticControls(const struct pneumaticControlOptions& options = {});
         void clawStateControl(bool toggle);
     //Macro
         void macroManager();
