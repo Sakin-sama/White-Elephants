@@ -10,8 +10,8 @@
 //Motors
   //Miscellaneous motors
     pros::Motor intake(2, pros::v5::MotorGears::green);
-    pros::Motot clawToggle(4, pros::v5::MotorGears::green);
-    pros::Motor claw(-7,pros::v5::MotorGears::green);
+    pros::Motor claw(4, pros::v5::MotorGears::green);
+    pros::Motor clawRotate(-7,pros::v5::MotorGears::green);
     pros::MotorGroup lift({3,-9}, pros::v5::MotorGears::green);
 
   //Drivetrain
@@ -20,7 +20,7 @@
 
 //Pneumatics
   //Claw - Left/Right is relative to INTAKE
-    // pros::adi::Pneumatics clawToggle('A', true);
+    pros::adi::Pneumatics clawToggle('A', true);
 
 
 //Sensors

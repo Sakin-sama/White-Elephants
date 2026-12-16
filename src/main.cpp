@@ -125,7 +125,7 @@ void opcontrol() {
                 //Speed options for the motors
                 //remove entire line for default speed of 100% for said motor
                 .intakeSpeed = motorVelocity(100),
-                .liftSpeed = motorVelocity(80),
+                .liftSpeed = motorVelocity(100),
                 .clawSpeed = motorVelocity(70)
 		    }
         );
