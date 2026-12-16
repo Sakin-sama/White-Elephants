@@ -6,8 +6,6 @@
     bool stopMacro = false;
     float drivetrainSpeedConstant = 0.85;
     float currentDriveSpeedMultiplier = 1.0;
-    int clawStage = 0;
-    const std::array<int, 3> clawPositions = {-25, 200, 300};
     
 /*
 Motor velocity conversion
@@ -101,35 +99,11 @@ then asks which type of button press we want
 // Function for claw
     void clawControl(bool up, bool down, double clawSpeed, double liftSpeed) {
         if (up && !macroOverrides) {
-            switch (clawStage) {
-                case 0:
-                    clawStage++;
-                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
-                break;
-                case 1:
-                    clawStage++;
-                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
-                break;
-            }
-            stopMacro = true;
-            return;
+
         }
 
         if (down && !macroOverrides) {
-            switch(clawStage) {
-                case 2:
-                    clawStage--;
-                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
-                break;
-                case 1:
-                    if (lift.get_position() < 100) {
-                        clawToggle.retract();
-                    }
-                    clawStage--;
-                    claw.move_absolute(clawPositions[clawStage], clawSpeed);
-                break;
-            }
-            stopMacro = true;
+
         }
     }
 /*
