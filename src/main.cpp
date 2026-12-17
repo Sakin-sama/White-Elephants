@@ -42,18 +42,15 @@ void initialize() {
 			pros::delay(50);
 		}
 	});
-    lift.set_gearing(pros::v5::MotorGears::red, 0);
-    lift.set_gearing(pros::v5::MotorGears::red, 1);
+    lift.set_gearing(pros::v5::MotorGears::green, 0);
+    lift.set_gearing(pros::v5::MotorGears::green, 1);
     lift.set_gearing(pros::v5::MotorGears::green, 2);
     clawRotate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
     clawRotate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-    clawRotate.tare_position();
-    clawRotate.set_zero_position(0);
-    liftRotation.set_position(0);
     lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
     //Motors getting into position
-    clawRotate.move_absolute(clawPositions[0], motorVoltage(100));
+    // clawRotate.move_absolute(clawPositions[0], motorVoltage(100));
 	
 	//MVlib logger - straight from documentation example. See https://github.com/lewispinstein-hue/MotionView/blob/main/MVLib/README.md
 	//   auto& logger = mvlib::Logger::getInstance();
@@ -120,22 +117,22 @@ void opcontrol() {
                 .intakeBackward = pros::E_CONTROLLER_DIGITAL_A,
                 .liftUp = pros::E_CONTROLLER_DIGITAL_R1,
                 .liftDown = pros::E_CONTROLLER_DIGITAL_R2,
-                .clawUp = pros::E_CONTROLLER_DIGITAL_UP,
-                .clawDown = pros::E_CONTROLLER_DIGITAL_DOWN,
-								.clawIn = pros::E_CONTROLLER_DIGITAL_Y, //Into the claw
-								.clawOut = pros::E_CONTROLLER_DIGITAL_X //Out of the claw
+                .clawUp = pros::E_CONTROLLER_DIGITAL_L1,
+                .clawDown = pros::E_CONTROLLER_DIGITAL_L2,
+				.clawIn = pros::E_CONTROLLER_DIGITAL_Y, //Into the claw
+				.clawOut = pros::E_CONTROLLER_DIGITAL_X //Out of the claw
 		    },
         {
                 //Voltage options for the motors
                 //remove entire line for default voltage of 100% for said motor
                 .intakeVoltage = motorVoltage(100),
                 .liftVoltage = motorVoltage(100),
-                .clawRotationVoltage = motorVoltage(70),
+                .clawRotationVoltage = motorVoltage(50),
 				.clawIntakeVoltage = motorVoltage(100)
 		    },
         {
                 .intakeVelocity = 200,
-                .liftVelocity = 100,
+                .liftVelocity = 200,
                 .clawRotationVelocity = 200,
                 .clawIntakeVelocity = 200
         }

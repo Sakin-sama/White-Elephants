@@ -4,7 +4,6 @@
     bool macroOverrides = false;
     bool macroRunning = false;
     bool stopMacro = false;
-    bool manual = true;
     float drivetrainVelocityConstant = 0.85;
     float currentDriveVelocityMultiplier = 1.0;
     int clawStage = 0;
@@ -55,37 +54,40 @@ then asks which type of button press we want
     }
 
 //Function for intaking
-	void intakeControl(bool forward, bool backward, double velocity, double voltage) {
+	void intakeControl(bool forward, bool backward, double velocity, double intakeVoltage, double clawIntakeVoltage) {
 		if (forward) {
-            intake.move(voltage);
+            intake.move(intakeVoltage);
+            clawIntake.move(clawIntakeVoltage);
             return;
 		}
 
         if (backward) {
-			intake.move(-voltage);
+			intake.move(-intakeVoltage);
+            clawIntake.move(-clawIntakeVoltage);
             stopMacro = true;
             return;
 		}
 
         if (!macroRunning) {
             intake.brake();
+            clawIntake.brake();
         }
 	}
 
 //Function for your lift
 	void liftControl(bool up, bool down, double liftVelocity, double liftVoltage) {
-        // if (!manual && up && !macroOverrides) {
+        // if (up && !macroOverrides) {
         //     lift.move_absolute(3800,liftVelocity);
         //     stopMacro = true;
         //     return;
         // }
 
-        // if (!manual && clawStage == 0 && lift.get_position() < 50 && !macroRunning) {
+        // if (clawStage == 0 && lift.get_position() < 50 && !macroRunning) {
         //     lift.move_absolute(50, liftVelocity);
         //     return;
         // }
 
-        // if (!manual && down && !macroOverrides) {
+        // if (down && !macroOverrides) {
         //     if (lift.get_position() < 100 && clawStage == 0) {
         //         // clawToggle.retract();
         //     }
@@ -94,63 +96,58 @@ then asks which type of button press we want
         //     return;
         // }
 
-        if (up) { 
-            lift.move_velocity(liftVelocity);
-            return;
-        } else if (down) {
-            lift.move_velocity(-liftVelocity);
-            return;
-        }
-
-        if (!macroRunning) {
-            lift.brake();
-        }
+        if (up) { lift.move_velocity(liftVelocity); return; }
+        if (down) { lift.move_velocity(-liftVelocity); return; }
+        if (!macroRunning) lift.brake();
 	}
 
 // Function for claw
     void clawControl(bool up, bool down, bool in, bool out, double clawRotationVelocity, double clawIntakeVelocity, double liftVelocity, double clawRotationVoltage, double clawIntakeVoltage, double liftVoltage) {
-        if (!manual && up && !macroOverrides) {
-            switch (clawStage) {
-                case 0:
-                    clawStage++;
-                    clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
-                break;
-                case 1:
-                    clawStage++;
-                    clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
-                break;
-            }
-            stopMacro = true;
-            return;
-        }
+        // if (up && !macroOverrides) {
+        //     switch (clawStage) {
+        //         case 0:
+        //             clawStage++;
+        //             clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
+        //         break;
+        //         case 1:
+        //             clawStage++;
+        //             clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
+        //         break;
+        //     }
+        //     stopMacro = true;
+        //     return;
+        // }
 
-        if (!manual && down && !macroOverrides) {
-            switch(clawStage) {
-                case 2:
-                    clawStage--;
-                    clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
-                break;
-                case 1:
-                    if (lift.get_position() < 100) {
-                        // clawToggle.retract();
-                    }
-                    clawStage--;
-                    clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
-                break;
-            }
-            stopMacro = true;
-        }
-        if (manual) {
-            if (down) clawRotate.move(clawRotationVoltage);
-            if (up) clawRotate.move(-clawRotationVoltage);
-        }
-        if (in && !macroOverrides) {
-            clawIntake.move(clawIntakeVoltage);
-        } else if (out && !macroOverrides) {
-            clawIntake.move(-clawIntakeVoltage);
-        } else {
-            clawIntake.brake();
-        }
+        // if (down && !macroOverrides) {
+        //     switch(clawStage) {
+        //         case 2:
+        //             clawStage--;
+        //             clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
+        //         break;
+        //         case 1:
+        //             if (lift.get_position() < 100) {
+        //                 // clawToggle.retract();
+        //             }
+        //             clawStage--;
+        //             clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
+        //         break;
+        //     }
+        //     stopMacro = true;
+        // }
+
+        if (up) { clawRotate.move(clawRotationVoltage); return; }
+        if (down) { clawRotate.move(-clawRotationVoltage); return; }
+        if (in) { clawIntake.move(clawIntakeVoltage); return; }
+        if (out) { clawIntake.move(-clawIntakeVoltage); return; }
+        if (!macroRunning) clawRotate.brake();
+
+        // if (in && !macroOverrides) {
+        //     clawIntake.move(clawIntakeVoltage);
+        // } else if (out && !macroOverrides) {
+        //     clawIntake.move(-clawIntakeVoltage);
+        // } else {
+        //     clawIntake.brake();
+        // }
     }
 /*
 Motor controls
@@ -162,7 +159,8 @@ assign controls in main.cpp
 			buttonStatus(options.intakeForward),
 		    buttonStatus(options.intakeBackward),
 			velocityOptions.intakeVelocity,
-      motorVoltage(voltageOptions.intakeVoltage)
+            motorVoltage(voltageOptions.intakeVoltage),
+            motorVoltage(voltageOptions.clawIntakeVoltage)
 		);
 		
 		liftControl(
