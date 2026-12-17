@@ -120,21 +120,14 @@ void opcontrol() {
                 .clawDown = pros::E_CONTROLLER_DIGITAL_L2,
 				.clawIn = pros::E_CONTROLLER_DIGITAL_Y, //Into the claw
 				.clawOut = pros::E_CONTROLLER_DIGITAL_X //Out of the claw
-		    },
-        {
+		    },{
                 //Voltage options for the motors
                 //remove entire line for default voltage of 100% for said motor
-                .intakeVoltage = motorVoltage(100),
-                .liftVoltage = motorVoltage(100),
-                .clawRotationVoltage = motorVoltage(50),
-								.clawIntakeVoltage = motorVoltage(100)
-		    },
-        {
-                .intakeVelocity = 200,
-                .liftVelocity = 200,
-                .clawRotationVelocity = 200,
-                .clawIntakeVelocity = 200
-        }
+                .intakePowerOptions = {motorVoltage(100), 200},
+                .liftPowerOptions = {motorVoltage(100), 200},
+                .clawRotationPowerOptions = {motorVoltage(100), 200},
+                .clawIntakePowerOptions = {motorVoltage(100), 200}
+            }
         );
 
 		//Delay for resources

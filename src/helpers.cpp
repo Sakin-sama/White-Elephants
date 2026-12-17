@@ -13,8 +13,8 @@
 Motor voltage conversion
 mostly for my own simplification
 */
-	double motorVoltage(double givenVoltage) {
-	    return (std::max(std::min(((givenVoltage * 127.0) / 100.0), 127.0), -127.0));
+	int motorVoltage(int givenVoltage) {
+	    return std::round((std::max(std::min(((givenVoltage * 127.0) / 100.0), 127.0), -127.0)));
 	}
 
 /*
@@ -97,19 +97,19 @@ Motor controls
 gives on main area where all motor functions go
 assign controls in main.cpp
 */
-	void motorControls(const struct motorControlOptions& options, const struct motorVoltageOptions& voltageOptions, const struct motorVelocityOptions& velocityOptions) {
+	void motorControls(const struct motorControlOptions& options, const struct motorPowerOptions& powerOptions) {
 		intakeControl(
 			buttonStatus(options.intakeForward),
 		    buttonStatus(options.intakeBackward),
-            motorVoltage(voltageOptions.intakeVoltage),
-            motorVoltage(voltageOptions.clawIntakeVoltage)
+            motorVoltage(powerOptions.intakePowerOptions.voltage),
+            motorVoltage(powerOptions.clawIntakePowerOptions.voltage)
 		);
 		
 		liftControl(
 			buttonStatus(options.liftUp),
 			buttonStatus(options.liftDown),
-			velocityOptions.liftVelocity,
-      motorVoltage(voltageOptions.liftVoltage)
+			powerOptions.liftPowerOptions.velocity,
+      motorVoltage(powerOptions.liftPowerOptions.voltage)
 		);
 
         clawControl (
@@ -117,12 +117,12 @@ assign controls in main.cpp
             buttonStatus(options.clawDown, ButtonPressTypes::HELD), //HELD if manual, NEW_PRESS if using claw stages
             buttonStatus(options.clawIn, ButtonPressTypes::HELD),
             buttonStatus(options.clawOut, ButtonPressTypes::HELD),
-            velocityOptions.clawRotationVelocity,
-            velocityOptions.clawIntakeVelocity,
-            velocityOptions.liftVelocity,
-            motorVoltage(voltageOptions.clawRotationVoltage),
-            motorVoltage(voltageOptions.clawIntakeVoltage),
-            motorVoltage(voltageOptions.liftVoltage)
+            powerOptions.clawRotationPowerOptions.velocity,
+            powerOptions.clawIntakePowerOptions.velocity,
+            powerOptions.liftPowerOptions.velocity,
+            motorVoltage(powerOptions.clawRotationPowerOptions.voltage),
+            motorVoltage(powerOptions.clawIntakePowerOptions.voltage),
+            motorVoltage(powerOptions.liftPowerOptions.voltage)
         );
 	}
 
