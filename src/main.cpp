@@ -34,9 +34,9 @@ void initialize() {
 			pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
 			pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
 			pros::lcd::print(3, "driveVelocityMultiplier: %f", currentDriveVelocityMultiplier); // what speed is the drivetrain running at
-            pros::lcd::print(4, "claw: %f", clawRotate.get_position()); // what is the position of the claw
-            pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
-            pros::lcd::print(6, "Lift Rotation: %d", liftRotation.get_position()); //Rotation of lift in centidegrees
+      pros::lcd::print(4, "claw: %f", clawRotate.get_position()); // what is the position of the claw
+      pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
+      pros::lcd::print(6, "Lift Rotation: %d", liftRotation.get_position()); //Rotation of lift in centidegrees
       int position = liftRotation.get_position();
       pros::lcd::print(7, "errno=%d", errno);
 			// log position telemetry
