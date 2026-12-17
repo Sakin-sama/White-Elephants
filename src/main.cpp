@@ -45,13 +45,11 @@ void initialize() {
 			pros::delay(50);
 		}
 	});
-    lift.set_gearing(pros::v5::MotorGears::green, 0);
-    lift.set_gearing(pros::v5::MotorGears::green, 1);
-    lift.set_gearing(pros::v5::MotorGears::green, 2);
     clawRotate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
     clawRotate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 		liftRotation.reset_position();
+		clawRotate.tare_position();
 
     //Motors getting into position
     // clawRotate.move_absolute(clawPositions[0], motorVoltage(100));

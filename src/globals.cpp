@@ -11,8 +11,8 @@
   //Miscellaneous motors
     pros::Motor intake(2, pros::v5::MotorGears::green);
     pros::Motor clawIntake(7, pros::v5::MotorGears::green);
-    pros::Motor clawRotate(8,pros::v5::MotorGears::green);
-    pros::MotorGroup lift({3,-9, -4});
+    pros::Motor clawRotate(8 ,pros::v5::MotorGears::green);
+    pros::MotorGroup lift({3,-9, -4}, pros::v5::MotorGears::green);
 
   //Drivetrain
     pros::MotorGroup intakeRight({20,19}, pros::v5::MotorGears::green);

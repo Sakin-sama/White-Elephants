@@ -78,58 +78,20 @@ then asks which type of button press we want
 	void liftControl(bool up, bool down, double liftVelocity, double liftVoltage) {
 
         if (up && liftRotation.get_position() < 86000) { lift.move_velocity(liftVelocity); return; } // Max position is 86000 centidegrees
-        if (down && liftRotation.get_position() > 0) { lift.move_velocity(-liftVelocity); return; } // Min 0 centidegrees
+        if (down && liftRotation.get_position() > 500) { lift.move_velocity(-liftVelocity); return; } // Min 0 centidegrees
         if (!macroRunning) lift.brake();
 	}
 
 // Function for claw
     void clawControl(bool up, bool down, bool in, bool out, double clawRotationVelocity, double clawIntakeVelocity, double liftVelocity, double clawRotationVoltage, double clawIntakeVoltage, double liftVoltage) {
-        // if (up && !macroOverrides) {
-        //     switch (clawStage) {
-        //         case 0:
-        //             clawStage++;
-        //             clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
-        //         break;
-        //         case 1:
-        //             clawStage++;
-        //             clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
-        //         break;
-        //     }
-        //     stopMacro = true;
-        //     return;
-        // }
 
-        // if (down && !macroOverrides) {
-        //     switch(clawStage) {
-        //         case 2:
-        //             clawStage--;
-        //             clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
-        //         break;
-        //         case 1:
-        //             if (lift.get_position() < 100) {
-        //                 // clawToggle.retract();
-        //             }
-        //             clawStage--;
-        //             clawRotate.move_absolute(clawPositions[clawStage], clawRotationVelocity);
-        //         break;
-        //     }
-        //     stopMacro = true;
-        // }
-
-        if (up) { clawRotate.move(clawRotationVoltage); return; }
-        if (down) { clawRotate.move(-clawRotationVoltage); return; }
+        if (up && clawRotate.get_position() < 450) { clawRotate.move(clawRotationVoltage); return; }
+        if (down && clawRotate.get_position() > 10) { clawRotate.move(-clawRotationVoltage); return; }
         if (in) { clawIntake.move(clawIntakeVoltage); return; }
         if (out) { clawIntake.move(-clawIntakeVoltage); return; }
         if (!macroRunning) clawRotate.brake();
 
-        // if (in && !macroOverrides) {
-        //     clawIntake.move(clawIntakeVoltage);
-        // } else if (out && !macroOverrides) {
-        //     clawIntake.move(-clawIntakeVoltage);
-        // } else {
-        //     clawIntake.brake();
-        // }
-    }
+        }
 /*
 Motor controls
 gives on main area where all motor functions go
