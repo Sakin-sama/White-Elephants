@@ -72,26 +72,24 @@
         std::optional<pros::controller_digital_e_t> clawIn = std::nullopt;
         std::optional<pros::controller_digital_e_t> clawOut = std::nullopt;
     };
-    struct motorVoltageOptions {
-        double intakeVoltage = 100;
-        double liftVoltage = 100;
-        double clawRotationVoltage = 100;
-        double clawIntakeVoltage = 100;
+    struct voltageAndVelocity {
+        int voltage;
+        int velocity;
     };
-    struct motorVelocityOptions {
-        double intakeVelocity = 200;
-        double liftVelocity = 200;
-        double clawRotationVelocity = 200;
-        double clawIntakeVelocity = 200;
+    struct motorPowerOptions {
+        voltageAndVelocity intakePowerOptions = {127, 200};
+        voltageAndVelocity liftPowerOptions = {127, 200};
+        voltageAndVelocity clawRotationPowerOptions = {127, 200};
+        voltageAndVelocity clawIntakePowerOptions = {127, 200};
     };
     
 //Functions (can make own, ask for help as needed)
     //Miscellaneous helpers
-        double motorVoltage(double givenVoltage);
+        int motorVoltage(int givenVoltage);
         float drivetrainVelocityModifier(const std::optional<pros::controller_digital_e_t>& button = std::nullopt);
         bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum ButtonPressTypes& pressType = ButtonPressTypes::HELD);
     //Related to motors (use motorControls, do not remove it)
-        void motorControls(const struct motorControlOptions& options = {}, const struct motorVoltageOptions& voltageOptions = {}, const struct motorVelocityOptions& velocityOptions = {});
+        void motorControls(const struct motorControlOptions& options = {}, const struct motorPowerOptions& powerOptions = {});
         void intakeControl(bool forward, bool backward, double intakeVoltage, double clawIntakeVoltage);
         void liftControl(bool up, bool down, double liftVelocity, double liftVoltage);
         void clawControl(bool up, bool down, bool in, bool out, double clawRotationVelocity, double clawIntakeVelocity, double liftVelocity, double clawRotationVoltage, double clawIntakeVoltage, double liftVoltage);
