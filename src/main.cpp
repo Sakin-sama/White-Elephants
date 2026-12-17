@@ -48,9 +48,6 @@ void initialize() {
     claw.tare_position();
 	lift.set_zero_position(0);
     claw.set_zero_position(0);
-
-    //Motors getting into position
-    claw.move_absolute(clawPositions[0], motorVelocity(100));
 	
 	//MVlib logger - straight from documentation example. See https://github.com/lewispinstein-hue/MotionView/blob/main/MVLib/README.md
 	//   auto& logger = mvlib::Logger::getInstance();

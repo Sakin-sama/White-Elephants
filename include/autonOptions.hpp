@@ -1,19 +1,12 @@
 #include "autons.hpp"
 
-// Auton selection amount
-    struct autonCategoryAmounts {
-        static constexpr int redAutonRouteAmount = 3;
-        static constexpr int blueAutonRouteAmount = 3;
-        static constexpr int skillsAutonRouteAmount = 3;
-        static constexpr int testingAutonRouteAmount = 3;
-    };
-// Arrays
-    extern std::array<std::string, autonCategoryAmounts::redAutonRouteAmount> redAutonNames;
-    extern std::array<std::string, autonCategoryAmounts::blueAutonRouteAmount> blueAutonNames;
-    extern std::array<std::string, autonCategoryAmounts::skillsAutonRouteAmount> skillsAutonNames;
-    extern std::array<std::string, autonCategoryAmounts::testingAutonRouteAmount> testingAutonNames;
+// Vectors
+    extern std::vector<std::string> redAutonNames;
+    extern std::vector<std::string> blueAutonNames;
+    extern std::vector<std::string> skillsAutonNames;
+    extern std::vector<std::string> testingAutonNames;
     using functionPointer = void(*)();
-    extern std::array<functionPointer, autonCategoryAmounts::redAutonRouteAmount> redAutonFunctions;
-    extern std::array<functionPointer, autonCategoryAmounts::blueAutonRouteAmount> blueAutonFunctions;
-    extern std::array<functionPointer, autonCategoryAmounts::skillsAutonRouteAmount> skillsAutonFunctions;
-    extern std::array<functionPointer, autonCategoryAmounts::testingAutonRouteAmount> testingAutonFunctions;
+    extern std::vector<functionPointer> redAutonFunctions;
+    extern std::vector<functionPointer> blueAutonFunctions;
+    extern std::vector<functionPointer> skillsAutonFunctions;
+    extern std::vector<functionPointer> testingAutonFunctions;

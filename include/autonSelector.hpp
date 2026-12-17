@@ -22,13 +22,12 @@
         */
         std::optional<pros::controller_digital_e_t> moveSelectionUp = std::nullopt;
         std::optional<pros::controller_digital_e_t> moveSelectionDown = std::nullopt;
-        std::optional<pros::controller_digital_e_t> select = pros::E_CONTROLLER_DIGITAL_A;
+        pros::controller_digital_e_t select = pros::E_CONTROLLER_DIGITAL_A;
         std::optional<pros::controller_digital_e_t> backOut = std::nullopt;
     };
     struct autonCategoryStruct {
         std::string name;
         teamColor color;
-        int amount;
         std::vector<std::string> autonCategoryNames;
         std::vector<functionPointer> autonCategoryFunctions;
     };

@@ -51,6 +51,29 @@ then asks which type of button press we want
         return false;
     }
 
+    bool buttonStatus(const pros::controller_digital_e_t& button, const enum ButtonPressTypes& pressType) {
+            if (pressType == ButtonPressTypes::NEW_PRESS) {
+                return master.get_digital_new_press(button);
+            }
+
+            if (pressType == ButtonPressTypes::NEW_RELEASE) {
+                return master.get_digital_new_release(button);
+            }
+
+            return master.get_digital(button);
+
+        return false;
+    }
+    
+/*
+Clears lcd lines between given domain
+*/
+    void clearlcdLines (int start, int end) {
+            for (int i = std::max(start,0); i < std::min(end,8); i++) {
+                pros::lcd::clear_line(i);
+            }
+    }
+
 //Function for intaking
 	void intakeControl(bool forward, bool backward, double speed) {
 		if (forward) {
@@ -77,15 +100,7 @@ then asks which type of button press we want
             return;
         }
 
-        if (clawStage == 0 && lift.get_position() < 50 && !macroRunning) {
-            lift.move_absolute(50, liftSpeed);
-            return;
-        }
-
         if (down && !macroOverrides) {
-            if (lift.get_position() < 100 && clawStage == 0) {
-                clawToggle.retract();
-            }
             lift.move_absolute(0, -(0.8 * liftSpeed));
             stopMacro = true;
             return;
@@ -174,7 +189,6 @@ assign controls in main.cpp
         lift.move_absolute(75, motorVelocity(100));
         while (std::abs(lift.get_position() - 75) > 10) if (checkMacroStatus()) return;
         // Gets claw positioned properly
-        clawStage = 0;
         claw.move_absolute(clawPositions[0], motorVelocity(100));
         clawToggle.retract();
         while (std::abs(claw.get_position() + 25) > 10) if (checkMacroStatus()) return;
@@ -188,7 +202,6 @@ assign controls in main.cpp
         // Quickly pulls pin out
         macroOverrides = true;
         lift.move_absolute(125, 127);
-        clawStage = 1;
         claw.move_absolute(clawPositions[1], 127);
         intake.brake();
         while (std::abs(lift.get_position() - 125.0) > 10 || std::abs(claw.get_position() - clawPositions[1]) > 10);

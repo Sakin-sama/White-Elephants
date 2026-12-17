@@ -1,4 +1,5 @@
 #include "autonSelector.hpp"
+#include "pros/misc.h"
 
 //Variables
     int autonSelection = 0;
@@ -7,29 +8,61 @@
     bool autonSelected = false;
     teamColor selectedTeamColor = teamColor::NONE;
     std::vector<autonCategoryStruct> autonCategoryOptions = {
-        {"Red", teamColor::RED, autonCategoryAmounts::redAutonRouteAmount, {redAutonNames.begin(), redAutonNames.end()}, {redAutonFunctions.begin(), redAutonFunctions.end()}},
-        {"Blue", teamColor::BLUE, autonCategoryAmounts::blueAutonRouteAmount, {blueAutonNames.begin(), blueAutonNames.end()}, {blueAutonFunctions.begin(), blueAutonFunctions.end()}},
-        {"Skills", teamColor::SKILLS, autonCategoryAmounts::skillsAutonRouteAmount, {skillsAutonNames.begin(), skillsAutonNames.end()}, {skillsAutonFunctions.begin(), skillsAutonFunctions.end()}},
-        {"Testing", teamColor::TESTING, autonCategoryAmounts::testingAutonRouteAmount, {testingAutonNames.begin(), testingAutonNames.end()}, {testingAutonFunctions.begin(), testingAutonFunctions.end()}},
-        {"None", teamColor::NONE, 0, {}, {}}
+        {"Red", teamColor::RED, redAutonNames, redAutonFunctions},
+        {"Blue", teamColor::BLUE, blueAutonNames, blueAutonFunctions},
+        {"Skills", teamColor::SKILLS, skillsAutonNames, skillsAutonFunctions},
+        {"Testing", teamColor::TESTING, testingAutonNames, testingAutonFunctions},
+        {"None", teamColor::NONE, {}, {}}
     };
+
+/*
+Removes elements as needed to fit autonSelector
+*/
+    void fitAutonCategoriesToTemplate(pros::controller_digital_e_t button) {
+        for (int autonCategoryNumber = 0; autonCategoryNumber < autonCategoryOptions.size() - 1; autonCategoryNumber++) {
+            clearlcdLines();
+            std::vector<std::string>& name = autonCategoryOptions[autonCategoryNumber].autonCategoryNames;
+            std::vector<functionPointer>& function = autonCategoryOptions[autonCategoryNumber].autonCategoryFunctions;
+            if (name.size() > function.size()) {
+                name.resize(function.size());
+                pros::lcd::print(0, "WARNING:");
+                pros::lcd::print(1, "Too many names provided within:");
+                pros::lcd::print(2, "%s", autonCategoryOptions[autonCategoryNumber].name.c_str());
+                pros::lcd::print(6, "Names have been cut to match function pointer amount");
+                pros::lcd::print(7, "press select button to continue");
+                while (!buttonStatus(button)) {pros::delay(25);}
+                while (buttonStatus(button)) {pros::delay(25);}
+            }
+            if (function.size() > name.size()) {
+                function.resize(name.size());
+                pros::lcd::print(0, "WARNING:");
+                pros::lcd::print(1, "Too many functions provided within:");
+                pros::lcd::print(2, "%s", autonCategoryOptions[autonCategoryNumber].name.c_str());
+                pros::lcd::print(6, "Functions have been cut to match name amount");
+                pros::lcd::print(7, "press select button to continue");
+                while (!buttonStatus(button)) {pros::delay(25);}
+                while (buttonStatus(button)) {pros::delay(25);}
+            }
+        }
+    }
 
 /*
 Clears out any options with no autons
 */
-    void clear0AutonCategories () {
+    void clear0AutonCategories() {
         for (int i = 0; i < autonCategoryOptions.size();) {
-            if (autonCategoryOptions[i].amount == 0 && autonCategoryOptions[i].color != teamColor::NONE) {
+            if (autonCategoryOptions[i].autonCategoryFunctions.size() == 0 && autonCategoryOptions[i].color != teamColor::NONE) {
                 autonCategoryOptions.erase(autonCategoryOptions.begin() + i);
             } else {
                 i++;
             }
         }
     }
+
 /*
 Prints team selection
 */
-    void printTeamSelection () {
+    void printTeamSelection() {
         pros::lcd::print(0, "Select team color");
         for (int i = 0; i < autonCategoryOptions.size(); i++) {
             if (teamSelection == i) {
@@ -127,7 +160,9 @@ put auton names and functions in arrays at top of file
 make sure names match with function placement in arrays
 */
 	void autonSelector(const struct autonSelectorOptions& options) {
+        fitAutonCategoriesToTemplate(options.select);
         clear0AutonCategories();
+        while (!buttonStatus(options.select)) {pros::delay(25);}
         while (!autonSelected) {
             teamSelection = 0;
             autonSelection = 0;
@@ -139,9 +174,8 @@ make sure names match with function placement in arrays
                 //Breaks function when auton is selected
                 pros::delay(50);
             }
-            while (buttonStatus(options.select)) {
-                pros::delay(25);
-            }
+            clearlcdLines();
+            while (buttonStatus(options.select)) {pros::delay(25);}
             if (autonCategoryOptions[teamSelection].color != teamColor::NONE) {
                 while (!buttonStatus(options.backOut)) {
                     printAutons(autonCategoryOptions[teamSelection].autonCategoryNames);
@@ -156,8 +190,6 @@ make sure names match with function placement in arrays
             } else {
                 break;
             }
-            for (int i = 0; i < 8; i++) {
-                pros::lcd::clear_line(i);
-            }
+            clearlcdLines();
         }
 	}
