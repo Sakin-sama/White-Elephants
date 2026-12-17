@@ -92,6 +92,7 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
  * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
+		chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
     if (autonSelected && autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount] != nullptr) {
 	    autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount]();
     }
@@ -102,8 +103,11 @@ void autonomous() {
  */
 void opcontrol() {
   //Temporary code
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
+	chassis.setPose({0, 0, 0});
+	chassis.moveToPoint(0, 48, 100000000);
   //Permanent code
-	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+	// chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls
     // pros::Task macro(macroManager);
 	pros::Task robotControl([&] {
@@ -121,8 +125,8 @@ void opcontrol() {
 				.clawIn = pros::E_CONTROLLER_DIGITAL_Y, //Into the claw
 				.clawOut = pros::E_CONTROLLER_DIGITAL_X //Out of the claw
 		    },{
-                //Voltage options for the motors
-                //remove entire line for default voltage of 100% for said motor
+                //Voltage and max velocity options for the motors
+                //remove entire line for default voltage of 100% and default max velocity of 200rpm
                 .intakePowerOptions = {motorVoltage(100), 200},
                 .liftPowerOptions = {motorVoltage(100), 200},
                 .clawRotationPowerOptions = {motorVoltage(100), 200},

@@ -28,10 +28,10 @@
         
     //Tracking Wheels
         pros::Rotation verticalEncoder(-21);
-        lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_2, 0);
+        lemlib::TrackingWheel verticalTrackingWheel(&verticalEncoder, lemlib::Omniwheel::NEW_2, -0.5);
 
         pros::Rotation horizontalEncoder(-1);
-        lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_2, 0);
+        lemlib::TrackingWheel horizontalTrackingWheel(&horizontalEncoder, lemlib::Omniwheel::NEW_2, -2);
 
 //Odometry Settings
   	lemlib::OdomSensors Sensors(
@@ -55,9 +55,9 @@
 //PID - these are the default constants, need to be callibrated
   // angular PID controller
     lemlib::ControllerSettings AngularController(
-        11, // proportional gain (kP)
+        10, // proportional gain (kP)
         0, // integral gain (kI)
-        67, // derivative gain (kD)
+        55, // derivative gain (kD)
         3, // anti windup
         1, // small error range, in inches
         100, // small error range timeout, in milliseconds
@@ -68,9 +68,9 @@
 
   // lateral PID controller
     lemlib::ControllerSettings LateralController(
-        7, // proportional gain (kP)
+        6, // proportional gain (kP)
         0, // integral gain (kI)
-        12, // derivative gain (kD)
+        10, // derivative gain (kD)
         3, // anti windup
         1, // small error range, in inches
         100, // small error range timeout, in milliseconds
