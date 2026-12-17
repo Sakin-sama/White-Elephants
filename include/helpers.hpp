@@ -53,8 +53,8 @@
     };
 
 //Variables
-    extern float drivetrainSpeedConstant;
-    extern float currentDriveSpeedMultiplier;
+    extern float drivetrainVelocityConstant;
+    extern float currentDriveVelocityMultiplier;
     extern const std::array<int, 2> clawPositions;
     extern int clawStage;
 //Structs
@@ -94,7 +94,7 @@
         void motorControls(const struct motorControlOptions& options = {}, const struct motorVoltageOptions& voltageOptions = {}, const struct motorVelocityOptions& velocityOptions = {});
         void intakeControl(bool forward, bool backward, double intakeVoltage, double clawIntakeVoltage);
         void liftControl(bool up, bool down, double liftVelocity, double liftVoltage);
-        void clawControl(bool up, bool down, bool in, bool out, double clawRotationVelocity, double clawIntakeVelocity, double liftVelocity);
+        void clawControl(bool up, bool down, bool in, bool out, double clawRotationVelocity, double clawIntakeVelocity, double liftVelocity, double clawRotationVoltage, double clawIntakeVoltage, double liftVoltage);
     //Macro
         void macroManager();
         void macro();

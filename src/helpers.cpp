@@ -54,7 +54,7 @@ then asks which type of button press we want
     }
 
 //Function for intaking
-	void intakeControl(bool forward, bool backward, double velocity, double intakeVoltage, double clawIntakeVoltage) {
+	void intakeControl(bool forward, bool backward, double intakeVoltage, double clawIntakeVoltage) {
 		if (forward) {
             intake.move(intakeVoltage);
             clawIntake.move(clawIntakeVoltage);

@@ -24,7 +24,7 @@
 
 //Rotation sensors
     //Miscellaneous
-        pros::Rotation liftRotation(-6); //1.7 rotations brings to 50in
+        pros::Rotation liftRotation(6); //1.7 rotations brings to 50in
         
     //Tracking Wheels
         pros::Rotation verticalEncoder(-21);
