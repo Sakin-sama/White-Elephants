@@ -1,6 +1,6 @@
 #include "main.h"
 #include "pros/motors.h"
-#inclue "<cerrno>"
+#include <cerrno>
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.

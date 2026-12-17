@@ -158,7 +158,6 @@ assign controls in main.cpp
 		intakeControl(
 			buttonStatus(options.intakeForward),
 		    buttonStatus(options.intakeBackward),
-			velocityOptions.intakeVelocity,
             motorVoltage(voltageOptions.intakeVoltage),
             motorVoltage(voltageOptions.clawIntakeVoltage)
 		);
