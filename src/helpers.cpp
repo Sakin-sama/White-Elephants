@@ -76,28 +76,9 @@ then asks which type of button press we want
 
 //Function for your lift
 	void liftControl(bool up, bool down, double liftVelocity, double liftVoltage) {
-        // if (up && !macroOverrides) {
-        //     lift.move_absolute(3800,liftVelocity);
-        //     stopMacro = true;
-        //     return;
-        // }
 
-        // if (clawStage == 0 && lift.get_position() < 50 && !macroRunning) {
-        //     lift.move_absolute(50, liftVelocity);
-        //     return;
-        // }
-
-        // if (down && !macroOverrides) {
-        //     if (lift.get_position() < 100 && clawStage == 0) {
-        //         // clawToggle.retract();
-        //     }
-        //     lift.move_absolute(0, -(0.8 * liftVelocity));
-        //     stopMacro = true;
-        //     return;
-        // }
-
-        if (up) { lift.move_velocity(liftVelocity); return; }
-        if (down) { lift.move_velocity(-liftVelocity); return; }
+        if (up && liftRotation.get_position() < 86000) { lift.move_velocity(liftVelocity); return; } // Max position is 86000 centidegrees
+        if (down && liftRotation.get_position() > 0) { lift.move_velocity(-liftVelocity); return; } // Min 0 centidegrees
         if (!macroRunning) lift.brake();
 	}
 

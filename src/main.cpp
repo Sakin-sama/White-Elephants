@@ -51,6 +51,7 @@ void initialize() {
     clawRotate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
     clawRotate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+		liftRotation.reset_position();
 
     //Motors getting into position
     // clawRotate.move_absolute(clawPositions[0], motorVoltage(100));
@@ -131,7 +132,7 @@ void opcontrol() {
                 .intakeVoltage = motorVoltage(100),
                 .liftVoltage = motorVoltage(100),
                 .clawRotationVoltage = motorVoltage(50),
-				.clawIntakeVoltage = motorVoltage(100)
+								.clawIntakeVoltage = motorVoltage(100)
 		    },
         {
                 .intakeVelocity = 200,
@@ -147,11 +148,6 @@ void opcontrol() {
 	});
 	//All of the driving code and pros/lemlib stuff
 	while (true) {
-		// gets joystick positions
-        /*
-        Leave button spot blank in this function |
-        to null driver slow button               v
-        */
 		int leftY = drivetrainVelocityModifier(pros::E_CONTROLLER_DIGITAL_Y) * master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
 		int rightX = drivetrainVelocityModifier(pros::E_CONTROLLER_DIGITAL_Y) * master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 		// move the chassis with curvature drive
@@ -160,50 +156,3 @@ void opcontrol() {
 		pros::delay(10);
 	}
 }
-
-/*
- * ==============================
- * C++ NAMING CONVENTIONS
- * ==============================
- *
- * Variables:           camelCase
- *                     Example: autonSelection
- *
- * Functions:           camelCase
- *                     Example: autonSelector()
- *
- * Classes:             PascalCase
- *                     Example: AutonSelector
- *
- * Structs:             PascalCase
- *                     Example: AutonCategory
- *
- * Enums:               PascalCase
- *                     Example: TeamColor
- *
- * Enum values:         UPPER_SNAKE_CASE
- *                     Example: TeamColor::RED
- *
- * Constants:           UPPER_SNAKE_CASE
- *                     Example: MAX_AUTONS
- *
- * Macros:              UPPER_SNAKE_CASE
- *                     Example: MOTOR_PORT
- *
- * Namespaces:          lowercase
- *                     Example: robot
- *
- * Member variables:    camelCase_
- *                     Example: autonSelection_
- *
- * Template parameters: PascalCase
- *                     Example: typename T
- *
- * Header files:        camelCase.hpp
- *                     Example: autonSelector.hpp
- *
- * Source files:        camelCase.cpp
- *                     Example: autonSelector.cpp
- *
- * ==============================
- */
