@@ -37,8 +37,6 @@ void initialize() {
       pros::lcd::print(4, "claw: %f", clawRotate.get_position()); // what is the position of the claw
       pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
       pros::lcd::print(6, "Lift Rotation: %d", liftRotation.get_position()); //Rotation of lift in centidegrees
-      int position = liftRotation.get_position();
-      pros::lcd::print(7, "errno=%d", errno);
 			// log position telemetry
 			lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
 			// delay to save resources
@@ -104,7 +102,6 @@ void autonomous() {
  */
 void opcontrol() {
   //Temporary code
-
   //Permanent code
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls
