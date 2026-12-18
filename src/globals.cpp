@@ -23,6 +23,12 @@ bool doNOTPrint = true;
 	  pros::Imu imu(5);
     pros::Optical toggleColor(16);
 
+//Distance
+    pros::Distance back(18);
+    pros::Distance front(13);
+    pros::Distance left(14);
+    pros::Distance right(17);
+  
 //Rotation sensors
     //Miscellaneous
         pros::Rotation liftRotation(6); //1.7 rotations brings to 50in
