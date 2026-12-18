@@ -1,3 +1,4 @@
+#pragma once
 #include "globals.hpp"
 
     enum class ButtonPressTypes {
@@ -43,7 +44,7 @@
         float drivetrainSpeedModifier(const std::optional<pros::controller_digital_e_t>& button = std::nullopt);
         bool buttonStatus(const std::optional<pros::controller_digital_e_t>& button, const enum ButtonPressTypes& pressType = ButtonPressTypes::HELD);
         bool buttonStatus(const pros::controller_digital_e_t& button, const enum ButtonPressTypes& pressType = ButtonPressTypes::HELD);
-        void clearlcdLines (int start = 0, int end = 8);
+        void clearlcdLines (int start = 0, int end = 7);
     //Related to motors (use motorControls, do not remove it)
         void motorControls(const struct motorControlOptions& options = {}, const struct motorSpeedOptions& speedOptions = {});
         void intakeControl(bool forward, bool backward, double speed);

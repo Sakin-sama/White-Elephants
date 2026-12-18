@@ -1,4 +1,5 @@
 #include "autonOptions.hpp"
+#include "/games/gameOptions.hpp"
 
 //Classes
     enum class teamColor {
@@ -6,7 +7,8 @@
         BLUE,
         SKILLS,
         TESTING,
-        NONE
+        NONE,
+        GAMES
     };
 //Variables
     extern int autonSelection;

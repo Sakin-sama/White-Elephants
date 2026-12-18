@@ -12,7 +12,8 @@
         {"Blue", teamColor::BLUE, blueAutonNames, blueAutonFunctions},
         {"Skills", teamColor::SKILLS, skillsAutonNames, skillsAutonFunctions},
         {"Testing", teamColor::TESTING, testingAutonNames, testingAutonFunctions},
-        {"None", teamColor::NONE, {}, {}}
+        {"None", teamColor::NONE, {}, {}},
+        {"Games", teamColor::GAMES, gameNames, gameFunctions}
     };
 
 /*
@@ -30,8 +31,7 @@ Removes elements as needed to fit autonSelector
                 pros::lcd::print(2, "%s", autonCategoryOptions[autonCategoryNumber].name.c_str());
                 pros::lcd::print(6, "Names have been cut to match function pointer amount");
                 pros::lcd::print(7, "press select button to continue");
-                while (!buttonStatus(button)) {pros::delay(25);}
-                while (buttonStatus(button)) {pros::delay(25);}
+                while (!buttonStatus(button, ButtonPressTypes::NEW_RELEASE)) {pros::delay(25);}
             }
             if (function.size() > name.size()) {
                 function.resize(name.size());
@@ -40,8 +40,7 @@ Removes elements as needed to fit autonSelector
                 pros::lcd::print(2, "%s", autonCategoryOptions[autonCategoryNumber].name.c_str());
                 pros::lcd::print(6, "Functions have been cut to match name amount");
                 pros::lcd::print(7, "press select button to continue");
-                while (!buttonStatus(button)) {pros::delay(25);}
-                while (buttonStatus(button)) {pros::delay(25);}
+                while (!buttonStatus(button, ButtonPressTypes::NEW_RELEASE)) {pros::delay(25);}
             }
         }
     }
@@ -162,12 +161,11 @@ make sure names match with function placement in arrays
 	void autonSelector(const struct autonSelectorOptions& options) {
         fitAutonCategoriesToTemplate(options.select);
         clear0AutonCategories();
-        while (!buttonStatus(options.select)) {pros::delay(25);}
         while (!autonSelected) {
             teamSelection = 0;
             autonSelection = 0;
             autonSelectionScrollAmount = 0;
-            while (!buttonStatus(options.select)) {
+            while (!buttonStatus(options.select, ButtonPressTypes::NEW_RELEASE)) {
                 printTeamSelection();
                 teamSelectionUp(buttonStatus(options.moveSelectionUp, ButtonPressTypes::NEW_PRESS));
                 teamSelectionDown(buttonStatus(options.moveSelectionDown, ButtonPressTypes::NEW_PRESS));
@@ -175,7 +173,6 @@ make sure names match with function placement in arrays
                 pros::delay(50);
             }
             clearlcdLines();
-            while (buttonStatus(options.select)) {pros::delay(25);}
             if (autonCategoryOptions[teamSelection].color != teamColor::NONE) {
                 while (!buttonStatus(options.backOut)) {
                     printAutons(autonCategoryOptions[teamSelection].autonCategoryNames);

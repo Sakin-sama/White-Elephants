@@ -69,7 +69,7 @@ then asks which type of button press we want
 Clears lcd lines between given domain
 */
     void clearlcdLines (int start, int end) {
-            for (int i = std::max(start,0); i < std::min(end,8); i++) {
+            for (int i = std::max(start,0); i <= std::min(end,7); i++) {
                 pros::lcd::clear_line(i);
             }
     }
