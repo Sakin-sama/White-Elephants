@@ -12,6 +12,7 @@
 
 //Variables
   extern float currentDriveSpeedMultiplier;
+  extern bool doNOTPrint;
 
 //Controllers
   extern pros::Controller master;

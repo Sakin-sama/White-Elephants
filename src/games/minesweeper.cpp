@@ -1,4 +1,4 @@
-#include "/games/minesweeper.hpp"
+#include "games/minesweeper.hpp"
 
 namespace minesweeper {
 

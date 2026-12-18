@@ -1,4 +1,4 @@
-#include "/games/gamesHelpers.hpp"
+#include "games/gamesHelpers.hpp"
 
 namespace minesweeper {
     struct minesweeperControls {

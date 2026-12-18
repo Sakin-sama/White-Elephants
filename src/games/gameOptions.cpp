@@ -1,4 +1,4 @@
-#include "/games/gameOptions.hpp"
+#include "games/gameOptions.hpp"
 
 std::vector<std::string> gameNames = {
     "minesweeper",

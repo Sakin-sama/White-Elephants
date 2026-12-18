@@ -1,5 +1,6 @@
-#include "/games/snake.hpp"
+#include "games/snake.hpp"
 #include "games/gamesHelpers.hpp"
+#include "globals.hpp"
 #include "pros/llemu.hpp"
 
 namespace snake {
@@ -44,6 +45,7 @@ namespace snake {
                         return;
                 }
             }
+            pros::delay(50);
         }
     }
 

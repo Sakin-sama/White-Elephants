@@ -1,6 +1,6 @@
 #include "helpers.hpp"
-#include "/games/minesweeper.hpp"
-#include "/games/snake.hpp"
+#include "games/minesweeper.hpp"
+#include "games/snake.hpp"
 
 //Vectors
 extern std::vector<std::string> gameNames;

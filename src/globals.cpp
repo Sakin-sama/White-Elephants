@@ -3,6 +3,7 @@
 #include <algorithm>
 
 // INTAKE IS THE FRONT
+bool doNOTPrint = true;
 
 //Controller
 	pros::Controller master(pros::E_CONTROLLER_MASTER);
