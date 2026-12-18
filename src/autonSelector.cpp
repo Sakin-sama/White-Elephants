@@ -1,4 +1,5 @@
 #include "autonSelector.hpp"
+#include "helpers.hpp"
 #include "pros/misc.h"
 
 //Variables
@@ -6,14 +7,13 @@
     int autonSelectionScrollAmount = 0;
     int teamSelection = 0;
     bool autonSelected = false;
-    teamColor selectedTeamColor = teamColor::NONE;
+    const int GAMES_SELECTED = -1;
     std::vector<autonCategoryStruct> autonCategoryOptions = {
         {"Red", teamColor::RED, redAutonNames, redAutonFunctions},
         {"Blue", teamColor::BLUE, blueAutonNames, blueAutonFunctions},
         {"Skills", teamColor::SKILLS, skillsAutonNames, skillsAutonFunctions},
         {"Testing", teamColor::TESTING, testingAutonNames, testingAutonFunctions},
         {"None", teamColor::NONE, {}, {}},
-        {"Games", teamColor::GAMES, gameNames, gameFunctions}
     };
 
 /*
@@ -169,20 +169,29 @@ make sure names match with function placement in arrays
                 printTeamSelection();
                 teamSelectionUp(buttonStatus(options.moveSelectionUp, ButtonPressTypes::NEW_PRESS));
                 teamSelectionDown(buttonStatus(options.moveSelectionDown, ButtonPressTypes::NEW_PRESS));
+                if (buttonStatus(options.gamesButton)) {
+                    teamSelection = GAMES_SELECTED;
+                    break;
+                }
                 //Breaks function when auton is selected
                 pros::delay(50);
             }
             clearlcdLines();
-            if (autonCategoryOptions[teamSelection].color != teamColor::NONE) {
+            if (teamSelection == GAMES_SELECTED) {
                 while (!buttonStatus(options.backOut)) {
-                    printAutons(autonCategoryOptions[teamSelection].autonCategoryNames);
-                    autonSelectionUp(buttonStatus(options.moveSelectionUp, ButtonPressTypes::NEW_PRESS), autonCategoryOptions[teamSelection].autonCategoryNames);
-                    autonSelectionDown(buttonStatus(options.moveSelectionDown, ButtonPressTypes::NEW_PRESS), autonCategoryOptions[teamSelection].autonCategoryNames);
+                    autonCategorySelectionMenu(options, gameNames);
                     if (buttonStatus(options.select)) {
                         autonSelected = true;
                         break;
                     }
-                    pros::delay(50);
+                }
+            } else if (autonCategoryOptions[teamSelection].color != teamColor::NONE) {
+                while (!buttonStatus(options.backOut)) {
+                    autonCategorySelectionMenu(options, autonCategoryOptions[teamSelection].autonCategoryNames);
+                    if (buttonStatus(options.select)) {
+                        autonSelected = true;
+                        break;
+                    }
                 }
             } else {
                 break;
@@ -190,3 +199,10 @@ make sure names match with function placement in arrays
             clearlcdLines();
         }
 	}
+
+    void autonCategorySelectionMenu(const struct autonSelectorOptions& options, std::vector<std::string>& names) {
+        printAutons(names);
+        autonSelectionUp(buttonStatus(options.moveSelectionUp, ButtonPressTypes::NEW_PRESS), names);
+        autonSelectionDown(buttonStatus(options.moveSelectionDown, ButtonPressTypes::NEW_PRESS), names);
+        pros::delay(50);
+    }

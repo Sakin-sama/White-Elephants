@@ -89,7 +89,7 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
  * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
-    if (autonCategoryOptions[teamSelection].color != teamColor::GAMES && autonSelected && autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection + autonSelectionScrollAmount] != nullptr) {
+    if (teamSelection != GAMES_SELECTED && autonSelected && autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection + autonSelectionScrollAmount] != nullptr) {
 	    autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection + autonSelectionScrollAmount]();
     }
 }
@@ -101,8 +101,8 @@ void opcontrol() {
   //Temporary code
 
   //Permanent code
-    if (autonCategoryOptions[teamSelection].color == teamColor::GAMES) {
-        autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection + autonSelectionScrollAmount]();
+    if (teamSelection == GAMES_SELECTED) {
+        gameFunctions[autonSelection + autonSelectionScrollAmount]();
     } else {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls

@@ -15,7 +15,7 @@
     extern int autonSelectionScrollAmount;
     extern int teamSelection;
     extern bool autonSelected;
-    extern teamColor selectedTeamColor;
+    extern const int GAMES_SELECTED;
 //Structs
     struct autonSelectorOptions {
         /*
@@ -26,6 +26,7 @@
         std::optional<pros::controller_digital_e_t> moveSelectionDown = std::nullopt;
         pros::controller_digital_e_t select = pros::E_CONTROLLER_DIGITAL_A;
         std::optional<pros::controller_digital_e_t> backOut = std::nullopt;
+        std::optional<pros::controller_digital_e_t> gamesButton = std::nullopt;
     };
     struct autonCategoryStruct {
         std::string name;
@@ -44,3 +45,4 @@
     void autonSelectionUp(bool button, std::vector<std::string>& autons);
     void autonSelectionDown(bool button, std::vector<std::string>& autons);
     void autonSelector(const struct autonSelectorOptions& options = {});
+    void autonCategorySelectionMenu(const struct autonSelectorOptions& options, std::vector<std::string>& names);
