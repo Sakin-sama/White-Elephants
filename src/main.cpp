@@ -20,11 +20,11 @@ void initialize() {
 	// works, refer to the fmtlib docs
 
 	//Auton selection
-	  autonSelector({
-        .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
-        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN,
-        .backOut = pros::E_CONTROLLER_DIGITAL_B
-      });
+	//   autonSelector({
+    //     .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
+    //     .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN,
+    //     .backOut = pros::E_CONTROLLER_DIGITAL_B
+    //   });
 
 	// thread to for brain screen and position logging
 	pros::Task screenTask([&]() {
@@ -34,9 +34,9 @@ void initialize() {
 			pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
 			pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
 			pros::lcd::print(3, "driveVelocityMultiplier: %f", currentDriveVelocityMultiplier); // what speed is the drivetrain running at
-      pros::lcd::print(4, "claw: %f", clawRotate.get_position()); // what is the position of the claw
-      pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
-      pros::lcd::print(6, "Lift Rotation: %d", liftRotation.get_position()); //Rotation of lift in centidegrees
+      		pros::lcd::print(4, "claw: %f", clawRotate.get_position()); // what is the position of the claw
+      		pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
+      		pros::lcd::print(6, "Lift Rotation: %d", liftRotation.get_position()); //Rotation of lift in centidegrees
 			// log position telemetry
 			lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
 			// delay to save resources
@@ -93,65 +93,64 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
  * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
+	chassis.setPose(10, -61, 45);
+	clawRotate.move_absolute(260, 200);
 	intake.move(-127);
 	pros::delay(550);
 	intake.brake();
-	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
-	chassis.setPose(3,-63,0);
-	chassis.moveToPoint(3, -43, 1000);
-	clawRotate.move_absolute(260, 200);
-	chassis.turnToHeading(90, 2000);
-	chassis.moveToPoint(15, -46, 1000);
+	chassis.moveToPoint(18, -53, 1000);
+	clawIntake.move(127);
 	chassis.waitUntilDone();
 	clawIntake.move(-127);
-	pros::delay(1000);
+	pros::delay(150);
 	clawIntake.brake();
 	clawRotate.move_absolute(400, 200);
-	chassis.moveToPoint(0,-46,1000, { .forwards = false });
-	chassis.turnToHeading(45, 1000);
-	chassis.moveToPoint(16, -29, 2000);
-	chassis.turnToHeading(45, 1000);
+	chassis.moveToPoint(9, -60, 1000, { .forwards = false });
+	chassis.waitUntilDone();
+	chassis.turnToHeading(10, 1000);
+	chassis.moveToPoint(15, -32, 2000);
+	chassis.turnToHeading(42, 1000);
+	pros::delay(200);
 	clawIntake.move(127);
-	pros::delay(150);
 	clawRotate.move_absolute(200, 100);
-	pros::delay(1000);
+	pros::delay(500);
 	clawIntake.brake();
-	clawRotate.move_absolute(265, 100);
-	chassis.moveToPoint(24, -21, 2000);
+	clawRotate.move_absolute(260, 100);
+	chassis.turnToHeading(150, 1000);
+	lift.move_absolute(600, 100);
+	chassis.moveToPoint(20, -40, 1000);
 	chassis.waitUntilDone();
-	chassis.turnToHeading(180, 1000);
-	lift.move_absolute(640, 100);
-	chassis.moveToPoint(23.5, -38, 1000);
-	chassis.waitUntilDone();
-	lift.move_absolute(500, 100);
+	lift.move_absolute(450, 100);
 	pros::delay(100);
 	clawIntake.move(-127);
 	pros::delay(150);
 	clawIntake.brake();
 	clawRotate.move_absolute(400, 200);
-	chassis.moveToPoint(23.5, -23, 1000, { .forwards = false });
-	chassis.turnToHeading(120, 1000);
-	chassis.moveToPoint(39, -39, 1000);
+	chassis.moveToPoint(10, -27, 1000, { .forwards = false });
+	chassis.turnToHeading(115, 1000);
+	chassis.moveToPoint(38.5, -38.5, 1000);
 	chassis.waitUntilDone();
 	chassis.turnToHeading(117, 1000);
 	chassis.waitUntilDone();
 	clawRotate.move_absolute(200, 200);
 	clawIntake.move(127);
 	lift.move_absolute(0, 150);
-	pros::delay(1000);
+	pros::delay(500);
 	chassis.moveToPoint(44, -44, 1000);
-	clawRotate.move_absolute(280, 100);
+	clawRotate.move_absolute(270, 100);
 	lift.move_absolute(1000, 150);
 	clawIntake.brake();
-	chassis.turnToHeading(270, 1000);
-	chassis.moveToPoint(35, -45, 1000);
+	chassis.turnToHeading(260, 1000);
+	chassis.moveToPoint(33, -45, 1000);
 	chassis.waitUntilDone();
-	lift.move_absolute(850, 100);
+	lift.move_absolute(825, 100);
 	pros::delay(100);
 	clawIntake.move(-127);
-	pros::delay(150);
+	pros::delay(200);
 	lift.move_absolute(900, 200);
 	clawRotate.move_absolute(400, 200);
+	chassis.moveToPoint(50, -50, 1000, { .forwards = false });
 
 
     // if (autonSelected && autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount] != nullptr) {
