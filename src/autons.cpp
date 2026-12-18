@@ -12,7 +12,7 @@
         //Sets up everything
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
         chassis.setPose(10, -61, 45);
-        clawRotate.move_absolute(260, 200);
+        clawRotate.move_absolute(265, 200);
         //Toggles
         intake.move(-127);
         pros::delay(550);
@@ -22,13 +22,12 @@
         clawIntake.move(127);
         chassis.waitUntilDone();
         clawIntake.move(-127);
-        pros::delay(150);
-        clawIntake.brake();
+        pros::delay(200);
         clawRotate.move_absolute(400, 200);
         //Moves back and goes to second cone
-        chassis.moveToPoint(9, -60, 1000, { .forwards = false });
+        chassis.moveToPoint(7, -61, 1000, { .forwards = false });
         chassis.waitUntilDone();
-        chassis.turnToHeading(10, 1000);
+        chassis.turnToHeading(7, 1000);
         chassis.moveToPoint(15, -32, 2000);
         chassis.turnToHeading(42, 1000);
         pros::delay(200);
@@ -36,16 +35,16 @@
         clawRotate.move_absolute(200, 100);
         pros::delay(500);
         clawIntake.brake();
-        clawRotate.move_absolute(260, 100);
+        clawRotate.move_absolute(265, 100);
         //Stacks second cone
         chassis.turnToHeading(150, 1000);
-        lift.move_absolute(600, 100);
+        lift.move_absolute(650, 100);
         chassis.moveToPoint(20, -40, 1000);
         chassis.waitUntilDone();
         lift.move_absolute(450, 100);
         pros::delay(100);
         clawIntake.move(-127);
-        pros::delay(150);
+        pros::delay(200);
         clawIntake.brake();
         clawRotate.move_absolute(400, 200);
         //Moves back and goes to third cone
