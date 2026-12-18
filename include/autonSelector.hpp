@@ -1,4 +1,5 @@
 #include "autonOptions.hpp"
+#include "games/gameOptions.hpp"
 
 //Classes
     enum class teamColor {
@@ -6,14 +7,15 @@
         BLUE,
         SKILLS,
         TESTING,
-        NONE
+        NONE,
+        GAMES
     };
 //Variables
     extern int autonSelection;
     extern int autonSelectionScrollAmount;
     extern int teamSelection;
     extern bool autonSelected;
-    extern teamColor selectedTeamColor;
+    extern const int GAMES_SELECTED;
 //Structs
     struct autonSelectorOptions {
         /*
@@ -22,13 +24,13 @@
         */
         std::optional<pros::controller_digital_e_t> moveSelectionUp = std::nullopt;
         std::optional<pros::controller_digital_e_t> moveSelectionDown = std::nullopt;
-        std::optional<pros::controller_digital_e_t> select = pros::E_CONTROLLER_DIGITAL_A;
+        pros::controller_digital_e_t select = pros::E_CONTROLLER_DIGITAL_A;
         std::optional<pros::controller_digital_e_t> backOut = std::nullopt;
+        std::optional<pros::controller_digital_e_t> gamesButton = std::nullopt;
     };
     struct autonCategoryStruct {
         std::string name;
         teamColor color;
-        int amount;
         std::vector<std::string> autonCategoryNames;
         std::vector<functionPointer> autonCategoryFunctions;
     };
@@ -43,3 +45,4 @@
     void autonSelectionUp(bool button, std::vector<std::string>& autons);
     void autonSelectionDown(bool button, std::vector<std::string>& autons);
     void autonSelector(const struct autonSelectorOptions& options = {});
+    void autonCategorySelectionMenu(const struct autonSelectorOptions& options, std::vector<std::string>& names);

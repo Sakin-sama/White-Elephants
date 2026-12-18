@@ -1,6 +1,6 @@
 #include "main.h"
-#include "pros/motors.h"
-#include <cerrno>
+#include "globals.hpp"
+#include "pros/misc.h"
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -29,6 +29,7 @@ void initialize() {
 	// thread to for brain screen and position logging
 	pros::Task screenTask([&]() {
 		while (true) {
+            if (!doNOTPrint) {
 			// print robot location to the brain screen
 			pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
 			pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
@@ -106,6 +107,11 @@ void opcontrol() {
   //Temporary code
     goRightBlue();
   //Permanent code
+    if (teamSelection == GAMES_SELECTED) {
+        doNOTPrint = true;
+        snake::snakeCode();
+        doNOTPrint = false;
+    } else {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls
     // pros::Task macro(macroManager);
@@ -147,3 +153,50 @@ void opcontrol() {
 		pros::delay(10);
 	}
 }
+
+/*
+ * ==============================
+ * C++ NAMING CONVENTIONS
+ * ==============================
+ *
+ * Variables:          camelCase
+ *                     Example: autonSelection
+ *
+ * Functions:          camelCase
+ *                     Example: autonSelector()
+ *
+ * Classes:             PascalCase
+ *                     Example: AutonSelector
+ *
+ * Structs:             PascalCase
+ *                     Example: AutonCategory
+ *
+ * Enums:               PascalCase
+ *                     Example: TeamColor
+ *
+ * Enum values:         UPPER_SNAKE_CASE
+ *                     Example: TeamColor::RED
+ *
+ * Constants:           UPPER_SNAKE_CASE
+ *                     Example: MAX_AUTONS
+ *
+ * Macros:              UPPER_SNAKE_CASE
+ *                     Example: MOTOR_PORT
+ *
+ * Namespaces:          lowercase
+ *                     Example: robot
+ *
+ * Member variables:    camelCase_
+ *                     Example: autonSelection_
+ *
+ * Template parameters: PascalCase
+ *                     Example: typename T
+ *
+ * Header files:        camelCase.hpp
+ *                     Example: autonSelector.hpp
+ *
+ * Source files:        camelCase.cpp
+ *                     Example: autonSelector.cpp
+ *
+ * ==============================
+ */

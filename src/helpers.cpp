@@ -53,6 +53,29 @@ then asks which type of button press we want
         return false;
     }
 
+    bool buttonStatus(const pros::controller_digital_e_t& button, const enum ButtonPressTypes& pressType) {
+            if (pressType == ButtonPressTypes::NEW_PRESS) {
+                return master.get_digital_new_press(button);
+            }
+
+            if (pressType == ButtonPressTypes::NEW_RELEASE) {
+                return master.get_digital_new_release(button);
+            }
+
+            return master.get_digital(button);
+
+        return false;
+    }
+    
+/*
+Clears lcd lines between given domain
+*/
+    void clearlcdLines (int start, int end) {
+            for (int i = std::max(start,0); i <= std::min(end,7); i++) {
+                pros::lcd::clear_line(i);
+            }
+    }
+
 //Function for intaking
 	void intakeControl(bool forward, bool backward, double intakeVoltage, double clawIntakeVoltage) {
 		if (forward) {
