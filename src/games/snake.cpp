@@ -50,6 +50,7 @@ namespace snake {
     void runSnake() {
         snake::snakeMap.setValue(4, 6, 1);
         snake::snakeMap.setValue(4, 7, 1);
+        snake::snakeMap.setValue(4, 12, 2);
         snake::snakeBodyLocations = {{6,4},{7,4}};
         snake::snakeDirection = {1,0};
         for (int row = 0; row < 8; row++) {
