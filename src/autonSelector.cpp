@@ -175,9 +175,7 @@ make sure names match with function placement in arrays
             while (buttonStatus(options.select)) {
                 pros::delay(25);
             }
-            for (int i = 0; i < 8; i++) {
-                pros::lcd::clear_line(i);
-            }
+            clearlcdLines();
             if (autonCategoryOptions[teamSelection].color != teamColor::NONE) {
                 while (!buttonStatus(options.backOut)) {
                     autonCategorySelectionMenu(options, autonCategoryOptions[teamSelection].autonCategoryNames);

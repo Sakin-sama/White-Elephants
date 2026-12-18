@@ -1,5 +1,5 @@
 #include "autonOptions.hpp"
-#include "games/gameOptions.hpp"
+
 
 //Classes
     enum class teamColor {

@@ -29,7 +29,6 @@ void initialize() {
 	// thread to for brain screen and position logging
 	pros::Task screenTask([&]() {
 		while (true) {
-            if (!doNOTPrint) {
 			// print robot location to the brain screen
 			pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
 			pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
@@ -42,7 +41,7 @@ void initialize() {
 			lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
 			// delay to save resources
 			pros::delay(50);
-		}
+        }
 	});
     clawRotate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
     clawRotate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
@@ -107,11 +106,6 @@ void opcontrol() {
   //Temporary code
     goRightBlue();
   //Permanent code
-    if (teamSelection == GAMES_SELECTED) {
-        doNOTPrint = true;
-        snake::snakeCode();
-        doNOTPrint = false;
-    } else {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls
     // pros::Task macro(macroManager);
