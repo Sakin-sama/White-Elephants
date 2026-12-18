@@ -20,11 +20,11 @@ void initialize() {
 	// works, refer to the fmtlib docs
 
 	//Auton selection
-	  autonSelector({
-        .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
-        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN,
-        .backOut = pros::E_CONTROLLER_DIGITAL_B
-      });
+	//   autonSelector({
+    //     .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
+    //     .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN,
+    //     .backOut = pros::E_CONTROLLER_DIGITAL_B
+    //   });
 
 	// thread to for brain screen and position logging
 	pros::Task screenTask([&]() {
@@ -93,7 +93,6 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
  * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
-
     if (autonSelected && autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount] != nullptr) {
 	    autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount]();
     }
@@ -121,8 +120,8 @@ void opcontrol() {
                 .liftDown = pros::E_CONTROLLER_DIGITAL_R2,
                 .clawUp = pros::E_CONTROLLER_DIGITAL_L1,
                 .clawDown = pros::E_CONTROLLER_DIGITAL_L2,
-								.clawIn = pros::E_CONTROLLER_DIGITAL_Y, //Into the claw
-								.clawOut = pros::E_CONTROLLER_DIGITAL_X //Out of the claw
+                .clawIn = pros::E_CONTROLLER_DIGITAL_Y, //Into the claw
+                .clawOut = pros::E_CONTROLLER_DIGITAL_X //Out of the claw
 		    }, {
                 //Voltage and max velocity options for the motors
                 //remove entire line for default voltage of 100% and default max velocity of 200rpm

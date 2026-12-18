@@ -29,7 +29,7 @@ Removes elements as needed to fit autonSelector
                 pros::lcd::print(0, "WARNING:");
                 pros::lcd::print(1, "Too many names provided within:");
                 pros::lcd::print(2, "%s", autonCategoryOptions[autonCategoryNumber].name.c_str());
-                pros::lcd::print(6, "Names have been cut to match function pointer amount");
+                pros::lcd::print(6, "Names cut to match function pointer amount");
                 pros::lcd::print(7, "press select button to continue");
                 while (!buttonStatus(button, ButtonPressTypes::NEW_RELEASE)) {pros::delay(25);}
             }
@@ -38,7 +38,7 @@ Removes elements as needed to fit autonSelector
                 pros::lcd::print(0, "WARNING:");
                 pros::lcd::print(1, "Too many functions provided within:");
                 pros::lcd::print(2, "%s", autonCategoryOptions[autonCategoryNumber].name.c_str());
-                pros::lcd::print(6, "Functions have been cut to match name amount");
+                pros::lcd::print(6, "Functions cut to match name amount");
                 pros::lcd::print(7, "press select button to continue");
                 while (!buttonStatus(button, ButtonPressTypes::NEW_RELEASE)) {pros::delay(25);}
             }
