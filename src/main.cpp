@@ -46,8 +46,9 @@ void initialize() {
     clawRotate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
     clawRotate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-		liftRotation.reset_position();
-		clawRotate.tare_position();
+	intake.tare_position();
+	liftRotation.reset_position();
+	clawRotate.tare_position();
 
     //Motors getting into position
     // clawRotate.move_absolute(clawPositions[0], motorVoltage(100));
@@ -92,10 +93,70 @@ ASSET(example_txt); // '.' replaced with "_" to make c++ happy
  * This is an example autonomous routine which demonstrates a lot of the features LemLib has to offer
  */
 void autonomous() {
-		chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
-    if (autonSelected && autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount] != nullptr) {
-	    autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount]();
-    }
+	intake.move(-127);
+	pros::delay(550);
+	intake.brake();
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
+	chassis.setPose(3,-63,0);
+	chassis.moveToPoint(3, -43, 1000);
+	clawRotate.move_absolute(260, 200);
+	chassis.turnToHeading(90, 2000);
+	chassis.moveToPoint(15, -46, 1000);
+	chassis.waitUntilDone();
+	clawIntake.move(-127);
+	pros::delay(1000);
+	clawIntake.brake();
+	clawRotate.move_absolute(400, 200);
+	chassis.moveToPoint(0,-46,1000, { .forwards = false });
+	chassis.turnToHeading(45, 1000);
+	chassis.moveToPoint(16, -29, 2000);
+	chassis.turnToHeading(45, 1000);
+	clawIntake.move(127);
+	pros::delay(150);
+	clawRotate.move_absolute(200, 100);
+	pros::delay(1000);
+	clawIntake.brake();
+	clawRotate.move_absolute(265, 100);
+	chassis.moveToPoint(24, -21, 2000);
+	chassis.waitUntilDone();
+	chassis.turnToHeading(180, 1000);
+	lift.move_absolute(640, 100);
+	chassis.moveToPoint(23.5, -38, 1000);
+	chassis.waitUntilDone();
+	lift.move_absolute(500, 100);
+	pros::delay(100);
+	clawIntake.move(-127);
+	pros::delay(150);
+	clawIntake.brake();
+	clawRotate.move_absolute(400, 200);
+	chassis.moveToPoint(23.5, -23, 1000, { .forwards = false });
+	chassis.turnToHeading(120, 1000);
+	chassis.moveToPoint(39, -39, 1000);
+	chassis.waitUntilDone();
+	chassis.turnToHeading(117, 1000);
+	chassis.waitUntilDone();
+	clawRotate.move_absolute(200, 200);
+	clawIntake.move(127);
+	lift.move_absolute(0, 150);
+	pros::delay(1000);
+	chassis.moveToPoint(44, -44, 1000);
+	clawRotate.move_absolute(280, 100);
+	lift.move_absolute(1000, 150);
+	clawIntake.brake();
+	chassis.turnToHeading(270, 1000);
+	chassis.moveToPoint(35, -45, 1000);
+	chassis.waitUntilDone();
+	lift.move_absolute(850, 100);
+	pros::delay(100);
+	clawIntake.move(-127);
+	pros::delay(150);
+	lift.move_absolute(900, 200);
+	clawRotate.move_absolute(400, 200);
+
+
+    // if (autonSelected && autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount] != nullptr) {
+	//     autonCategoryOptions[teamSelection].autonCategoryFunctions[autonSelection+autonSelectionScrollAmount]();
+    // }
 }
 
 /**
@@ -103,11 +164,9 @@ void autonomous() {
  */
 void opcontrol() {
   //Temporary code
-	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
-	chassis.setPose({0, 0, 0});
-	chassis.moveToPoint(0, 48, 100000000);
   //Permanent code
-	// chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+
 	//All of the robot controls
     // pros::Task macro(macroManager);
 	pros::Task robotControl([&] {
@@ -122,9 +181,9 @@ void opcontrol() {
                 .liftDown = pros::E_CONTROLLER_DIGITAL_R2,
                 .clawUp = pros::E_CONTROLLER_DIGITAL_L1,
                 .clawDown = pros::E_CONTROLLER_DIGITAL_L2,
-				.clawIn = pros::E_CONTROLLER_DIGITAL_Y, //Into the claw
-				.clawOut = pros::E_CONTROLLER_DIGITAL_X //Out of the claw
-		    },{
+								.clawIn = pros::E_CONTROLLER_DIGITAL_Y, //Into the claw
+								.clawOut = pros::E_CONTROLLER_DIGITAL_X //Out of the claw
+		    }, {
                 //Voltage and max velocity options for the motors
                 //remove entire line for default voltage of 100% and default max velocity of 200rpm
                 .intakePowerOptions = {motorVoltage(100), 200},
