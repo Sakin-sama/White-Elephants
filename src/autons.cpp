@@ -54,7 +54,7 @@
         clawRotate.move_absolute(400, 200);
         //Moves back and goes to third cone
         chassis.moveToPoint(10, -27, 1000, { .forwards = false });
-        chassis.turnToHeading(115, 1000);
+        chassis.turnToHeading(110, 1000);
         chassis.moveToPoint(38.5, -38.5, 1000);
         chassis.waitUntilDone();
         chassis.turnToHeading(117, 1000);
@@ -75,8 +75,9 @@
         pros::delay(100);
         clawIntake.move(-127);
         pros::delay(200);
-        lift.move_absolute(900, 200);
-        clawRotate.move_absolute(400, 200);
+        lift.move_absolute(1000, 200);
+        clawRotate.move_absolute(500, 200);
+        pros::delay(200);
         chassis.moveToPoint(50, -50, 1000, { .forwards = false });
     }
 
