@@ -153,11 +153,48 @@ void motionUpdate(const lemlib::Pose &localOdomDelta) {
 // Calculate expected sensor readings for a particle
 float predictSensorReading(const lemlib::Pose &particlePose,
                            const char direction) {
-  float half_dimension = FIELD_DIMENSIONS / 2.0f; // 72 inches
-  float sensor_x = particlePose.x;
-  float sensor_y = particlePose.y;
-  float theta =
-      particlePose.theta * M_PI / 180.0f; // Robot orientation in radians
+
+  float theta = particlePose.theta * M_PI / 180.0f;
+
+  // Sensor offset in the robot's local coordinate system.
+  float offset_x = 0.0f;
+  float offset_y = 0.0f;
+
+  switch (direction) {
+  case 'N':
+    offset_x = NORTH_SENSOR_X_OFFSET;
+    offset_y = NORTH_SENSOR_Y_OFFSET;
+    break;
+
+  case 'S':
+    offset_x = SOUTH_SENSOR_X_OFFSET;
+    offset_y = SOUTH_SENSOR_Y_OFFSET;
+    break;
+
+  case 'E':
+    offset_x = EAST_SENSOR_X_OFFSET;
+    offset_y = EAST_SENSOR_Y_OFFSET;
+    break;
+
+  case 'W':
+    offset_x = WEST_SENSOR_X_OFFSET;
+    offset_y = WEST_SENSOR_Y_OFFSET;
+    break;
+
+  default:
+    return -1.0f;
+  }
+
+  // Rotate the local sensor offset into field coordinates.
+  float sensor_x =
+      particlePose.x +
+      offset_x * std::cos(theta) -
+      offset_y * std::sin(theta);
+
+  float sensor_y =
+      particlePose.y +
+      offset_x * std::sin(theta) +
+      offset_y * std::cos(theta);
 
   // Define the sensor's FOV (±12° from center)
   const float FOV_HALF_ANGLE = 12.0f * M_PI / 180.0f; // 12° in radians
