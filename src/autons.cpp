@@ -7,6 +7,11 @@
         // chassis.turnToHeading(90, 1500);
         // chassis.moveToPoint(10, 10, 5000);
     }
+    void testing() {
+        chassis.setPose(0, -63, 0);
+        chassis.moveToPose(0, -32, 45, 1500, { .horizontalDrift = 2, .lead = 0.3, .minSpeed = 75, .earlyExitRange = 4 });
+        chassis.moveToPose(24, -24, 90, 5000, { .horizontalDrift = 2, .lead = 0.5 });
+    }
 //Blue side
     void goRightBlue() {
         //Sets up everything

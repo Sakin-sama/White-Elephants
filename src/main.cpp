@@ -103,7 +103,8 @@ void autonomous() {
  */
 void opcontrol() {
   //Temporary code
-    goRightBlue();
+	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
+    // goRightBlue();
   //Permanent code
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls
