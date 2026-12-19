@@ -1,6 +1,7 @@
 #pragma once
 
 #include "globals.hpp"
+#include <random>
 
 // Particle structure definition
 struct Particle {

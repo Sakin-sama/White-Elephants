@@ -1,6 +1,4 @@
-#include "monte.hpp"
-#include "main.h"
-
+#include "monteCarlo.hpp"
 
 // Constants
 const int PARTICLE_QUANTITY = 7500; // tune
@@ -42,9 +40,9 @@ const float WEST_SENSOR_X_OFFSET = 0.0f; // Example offset, adjust as needed
 const float WEST_SENSOR_Y_OFFSET = 0.0f; // Example offset, adjust as needed
 
 // Add boolean flags to control sensor usage
-bool useNorthSensor = false;
-bool useSouthSensor = false;
-bool useEastSensor = false;
+bool useNorthSensor = true;
+bool useSouthSensor = true;
+bool useEastSensor = true;
 bool useWestSensor = true;
 
 // Add sigma values for distance-dependent noise
@@ -257,47 +255,89 @@ float predictSensorReading(const lemlib::Pose &particlePose,
 // Update particle weights based on sensor measurements
 void measurementUpdate(float north_dist, float south_dist, float east_dist,
                        float west_dist) {
-  bool significant_change = false;
-  if (west_dist >= 0 && prev_west_dist >= 0 &&
-      std::abs(west_dist - prev_west_dist) > DISTANCE_CHANGE_THRESHOLD)
-    significant_change = true;
-  if (!significant_change)
-    return;
+    const std::array<float, 4> readings = {
+            north_dist,
+            south_dist,
+            east_dist,
+            west_dist,
+        };
 
-  float total_weight = 0.0f;
-  for (auto &particle : particles) {
-    float particle_weight = 1.0f;
-    int valid_readings = 0;
+    const std::array<char, 4> directions = {'N', 'S', 'E', 'W'};
 
-    auto getSigma = [&](float predicted_distance) {
-      return 10.0f; // Wide sigma to account for FOV uncertainty
+    const std::array<float *, 4> previousReadings = {
+        &prev_north_dist,
+        &prev_south_dist,
+        &prev_east_dist,
+        &prev_west_dist,
     };
 
-    if (west_dist >= 0) {
-      float predicted_west_dist = predictSensorReading(particle.pose, 'W');
-      float west_diff = std::abs(predicted_west_dist - west_dist);
-      float sigma = getSigma(predicted_west_dist);
-      float west_likelihood =
-          std::exp(-(west_diff * west_diff) / (2.0f * sigma * sigma));
-      particle_weight *= west_likelihood;
-      valid_readings++;
+    bool hasValidReading = false;
+    bool significantChange = false;
+
+    for (size_t i = 0; i < readings.size(); ++i) {
+      if (readings[i] < 0)
+        continue;
+
+      hasValidReading = true;
+
+      // Accept the first valid reading.
+      if (*previousReadings[i] < 0 ||
+          std::abs(readings[i] - *previousReadings[i]) >
+              DISTANCE_CHANGE_THRESHOLD) {
+        significantChange = true;
+      }
     }
 
-    if (valid_readings > 0) {
-      particle.weight = std::max(particle_weight, 0.1f);
-    } else {
-      particle.weight = 0.1f;
-    }
-    total_weight += particle.weight;
-  }
+    if (!hasValidReading || !significantChange)
+      return;
 
-  if (total_weight > 0) {
+    float totalWeight = 0.0f;
+
     for (auto &particle : particles) {
-      particle.weight /= total_weight;
-    }
-  }
+      float particleWeight = 1.0f;
+      int validReadings = 0;
 
-  prev_west_dist = west_dist;
+      auto getSigma = [](float predictedDistance) {
+        return 10.0f; // Preserve the original wide sigma.
+      };
+
+      for (size_t i = 0; i < readings.size(); ++i) {
+        if (readings[i] < 0)
+          continue;
+
+        float predictedDistance =
+            predictSensorReading(particle.pose, directions[i]);
+
+        float distanceDifference =
+            std::abs(predictedDistance - readings[i]);
+
+        float sigma = getSigma(predictedDistance);
+
+        float likelihood = std::exp(
+            -(distanceDifference * distanceDifference) /
+            (2.0f * sigma * sigma));
+
+        particleWeight *= likelihood;
+        validReadings++;
+      }
+
+      if (validReadings > 0)
+        particle.weight = std::max(particleWeight, 0.1f);
+      else
+        particle.weight = 0.1f;
+
+      totalWeight += particle.weight;
+    }
+
+    if (totalWeight > 0) {
+      for (auto &particle : particles)
+        particle.weight /= totalWeight;
+    }
+
+    for (size_t i = 0; i < readings.size(); ++i) {
+      if (readings[i] >= 0)
+        *previousReadings[i] = readings[i];
+    }
 }
 
 // Perform systematic resampling based on particle weights
@@ -473,21 +513,21 @@ void mclTask(void *param) {
 
   while (mclRunning) {
     // Get distance readings and filter unreliable values
-    float north = useNorthSensor ? dNorth.get() / 25.4 : -1;
-    float south = useSouthSensor ? dNorthW.get() / 25.4 : -1;
-    float east = useEastSensor ? dEast.get() / 25.4 : -1;
-    float west = useWestSensor ? dWest.get() / 25.4 : -1;
+    float north = useNorthSensor ? front.get() / 25.4 : -1;
+    float south = useSouthSensor ? back.get() / 25.4 : -1;
+    float east = useEastSensor ? right.get() / 25.4 : -1;
+    float west = useWestSensor ? left.get() / 25.4 : -1;
 
     // Apply confidence and size filters
-    int north_conf = dNorth.get_confidence();
-    int south_conf = dNorthW.get_confidence();
-    int east_conf = dEast.get_confidence();
-    int west_conf = dWest.get_confidence();
+    int north_conf = front.get_confidence();
+    int south_conf = back.get_confidence();
+    int east_conf = right.get_confidence();
+    int west_conf = left.get_confidence();
 
-    int north_size = dNorth.get_object_size();
-    int south_size = dNorthW.get_object_size();
-    int east_size = dEast.get_object_size();
-    int west_size = dWest.get_object_size();
+    int north_size = front.get_object_size();
+    int south_size = back.get_object_size();
+    int east_size = right.get_object_size();
+    int west_size = left.get_object_size();
 
     const int MIN_CONFIDENCE = 45;
     const int MIN_OBJECT_SIZE = 50;

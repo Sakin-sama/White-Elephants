@@ -103,7 +103,9 @@ void autonomous() {
  */
 void opcontrol() {
   //Temporary code
+    startMCL(chassis);
     goRightBlue();
+    stopMCL();
   //Permanent code
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls
