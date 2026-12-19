@@ -154,6 +154,7 @@ void motionUpdate(const lemlib::Pose &localOdomDelta) {
 float predictSensorReading(const lemlib::Pose &particlePose,
                            const char direction) {
 
+  float half_dimension = FIELD_DIMENSIONS / 2.0f; // 72 inches
   float theta = particlePose.theta * M_PI / 180.0f;
 
   // Sensor offset in the robot's local coordinate system.
