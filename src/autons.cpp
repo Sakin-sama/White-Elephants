@@ -1,4 +1,5 @@
 #include "autons.hpp"
+#include "lemlib/api.hpp"
 
 //Testing
     void testingPID() {
@@ -13,7 +14,7 @@
         chassis.moveToPose(24, -24, 90, 5000, { .horizontalDrift = 2, .lead = 0.5 });
     }
 //Blue side
-    void goRightBlue() {
+    void goRightBlue3Pin() {
         //Sets up everything
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
         chassis.setPose(10, -61, 45);
@@ -81,10 +82,29 @@
         chassis.moveToPoint(50, -50, 1000, { .forwards = false });
     }
 
-    void goRightBlueSafe() {
-        chassis.setPose(6, 60, 45);
+    void goRight2Pin() {
+        //Sets up everything
+        chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
+        chassis.setPose(-6.1, 60.35, 226);
+        clawRotate.move_absolute(255, 200);
+        //Toggles
+        intake.move(-127);
+        pros::delay(550);
+        intake.brake();
+        chassis.moveToPoint(-11.5, 52, 500);
+        // chassis.swingToHeading(270, DriveSide::RIGHT, 1000, {.minSpeed = 100});
+        chassis.turnToHeading(270, 250, {.minSpeed = 80});
+        chassis.moveToPoint(-15, 48, 1000, {.minSpeed = 75});
+        pros::delay(500);
+        clawIntake.move(-127);
+        clawRotate.move_absolute(300, 200);
+        chassis.moveToPoint(-4, 52, 500, {.forwards = false, .minSpeed = 50, .earlyExitRange = 1});
+        chassis.waitUntilDone();
+        lift.move_absolute(500, 127);
+        chassis.turnToPoint(-24, 24, 1000);
+        chassis.moveToPoint(-17.6, 30.3, 500, {.minSpeed = 100});
+        chassis.moveToPose(-17.6, 30.3, 213.3, 1000);
     }
-
 //Red side
     void goRightRed() {
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);

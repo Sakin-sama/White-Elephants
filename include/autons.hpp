@@ -3,8 +3,8 @@
 //Auton functions
     void testingPID();
     void testing();
-    void goRightBlue();
-    void goRightBlueSafe();
+    void goRightBlue3Pin();
+    void goRightBlue1Pin();
     void goRightRed();
     void skillsAuton();
     void skillsParkAuton();
