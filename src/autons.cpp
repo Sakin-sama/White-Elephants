@@ -82,7 +82,7 @@
         chassis.moveToPoint(50, -50, 1000, { .forwards = false });
     }
 
-    void goRight2Pin() {
+    void goRightBlue2Pin() {
         //Sets up everything
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
         chassis.setPose(-6.1, 60.35, 226);
@@ -105,6 +105,27 @@
         chassis.moveToPoint(-17.6, 30.3, 500, {.minSpeed = 100});
         chassis.moveToPose(-17.6, 30.3, 213.3, 1000);
     }
+
+    void goRightBlue1Pin() {
+        //Sets up everything
+        chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
+        chassis.setPose(-6.1, 60.35, 226);
+        clawRotate.move_absolute(255, 200);
+        clawIntake.move(-127);
+        //Toggles
+        intake.move(-127);
+        pros::delay(550);
+        clawIntake.brake();
+        intake.brake();
+        chassis.moveToPoint(-15.3, 52.5, 1250);
+        chassis.turnToHeading(238, 500);
+        clawIntake.move(127);
+        pros::delay(250);
+        // chassis.moveToPoint(0, 0, 0, {}, false); //Needs to move away
+        intake.brake();
+    }
+
+
 //Red side
     void goRightRed() {
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
