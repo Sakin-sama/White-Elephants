@@ -10,7 +10,7 @@
     std::vector<std::string> blueAutonNames = {
         //Set to name of corresponding function
         "Right blue (3-pin)",
-        "Right blue (1-pin)",
+        "Right blue (2-pin)",
         "N/A 2"
     };
 
@@ -39,7 +39,7 @@
     std::vector<functionPointer> blueAutonFunctions = {
         //Set to name of corresponding function
         goRightBlue3Pin,
-        goRightBlue1Pin,
+        goRightBlue2Pin,
         nullptr
     };
 
