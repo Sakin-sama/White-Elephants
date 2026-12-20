@@ -81,6 +81,10 @@
         chassis.moveToPoint(50, -50, 1000, { .forwards = false });
     }
 
+    void goRightBlueSafe() {
+        chassis.setPose(6, 60, 45);
+    }
+
 //Red side
     void goRightRed() {
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);

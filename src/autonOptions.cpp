@@ -2,15 +2,15 @@
 
 // Auton names
     std::vector<std::string> redAutonNames = {
-        "Go right red",
+        "Right red",
         "N/A 1",
         "N/A 2"
     };
 
     std::vector<std::string> blueAutonNames = {
         //Set to name of corresponding function
-        "Go right blue",
-        "N/A 1",
+        "Right blue",
+        "Right blue (safe)",
         "N/A 2"
     };
 
@@ -39,7 +39,7 @@
     std::vector<functionPointer> blueAutonFunctions = {
         //Set to name of corresponding function
         goRightBlue,
-        nullptr,
+        goRightBlueSafe,
         nullptr
     };
 
