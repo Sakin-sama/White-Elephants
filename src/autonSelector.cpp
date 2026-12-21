@@ -1,6 +1,4 @@
 #include "autonSelector.hpp"
-#include "helpers.hpp"
-#include "pros/misc.h"
 
 //Variables    
     int categorySelection = 0;
