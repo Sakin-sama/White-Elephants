@@ -158,7 +158,7 @@ make sure names match with function placement in arrays
 	void autonSelector(const struct autonSelectorOptions& options) {
         fitAutonCategoriesToTemplate(options.select);
         clear0AutonCategories();
-        while (autonCategoryOptions.size() > 0) {
+        while (autonCategoryOptions.size() > 0 && !autonSelected) {
             categorySelection = 0;
             categorySelectionScrollAmount = 0;
             autonSelection = 0;
@@ -167,9 +167,9 @@ make sure names match with function placement in arrays
                 categorySelectionMenu(options);
             }
             clearlcdLines();
-            if (autonCategoryOptions[categorySelection].keepWhenEmpty == false || autonCategoryOptions[categorySelection].autonCategoryFunctions.size() > 0) {
+            if (autonCategoryOptions[categorySelection + categorySelectionScrollAmount].keepWhenEmpty == false || autonCategoryOptions[categorySelection + categorySelectionScrollAmount].autonCategoryFunctions.size() > 0) {
                 while (!buttonStatus(options.backOut)) {
-                    autonSelectionMenu(options, autonCategoryOptions[categorySelection].autonCategoryNames);
+                    autonSelectionMenu(options, autonCategoryOptions[categorySelection + categorySelectionScrollAmount].autonCategoryNames);
                     if (buttonStatus(options.select)) {
                         autonSelected = true;
                         break;
