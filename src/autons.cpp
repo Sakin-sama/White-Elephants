@@ -86,43 +86,36 @@
         //Sets up everything
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
         chassis.setPose(-6.1, 60.35, 226);
-        clawRotate.move_absolute(255, 200);
+        clawRotate.move_absolute(275, 200);
+        clawIntake.move(127);
         //Toggles
         intake.move(-127);
         pros::delay(550);
+        clawIntake.brake();
         intake.brake();
-        chassis.moveToPoint(-11.5, 52, 500);
-        // chassis.swingToHeading(270, DriveSide::RIGHT, 1000, {.minSpeed = 100});
-        chassis.turnToHeading(270, 250, {.minSpeed = 80});
-        chassis.moveToPoint(-15, 48, 1000, {.minSpeed = 75});
-        pros::delay(500);
+        //Score first pin
+        chassis.moveToPoint(-14.8, 53.3, 1250,{.minSpeed = 30}, false);
         clawIntake.move(-127);
-        clawRotate.move_absolute(300, 200);
-        chassis.moveToPoint(-4, 52, 500, {.forwards = false, .minSpeed = 50, .earlyExitRange = 1});
-        chassis.waitUntilDone();
-        lift.move_absolute(500, 127);
-        chassis.turnToPoint(-24, 24, 1000);
-        chassis.moveToPoint(-17.6, 30.3, 500, {.minSpeed = 100});
-        chassis.moveToPose(-17.6, 30.3, 213.3, 1000);
+        pros::delay(250);
     }
 
     void goRightBlue1Pin() {
         //Sets up everything
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
         chassis.setPose(-6.1, 60.35, 226);
-        clawRotate.move_absolute(255, 200);
-        clawIntake.move(-127);
+        clawRotate.move_absolute(275, 200);
+        clawIntake.move(127);
         //Toggles
         intake.move(-127);
         pros::delay(550);
         clawIntake.brake();
         intake.brake();
-        chassis.moveToPoint(-15.3, 52.5, 1250);
-        chassis.turnToHeading(238, 500);
-        clawIntake.move(127);
+        //Score first pin
+        chassis.moveToPoint(-14.8, 53.3, 1250,{.minSpeed = 30}, false);
+        clawIntake.move(-127);
         pros::delay(250);
         // chassis.moveToPoint(0, 0, 0, {}, false); //Needs to move away
-        intake.brake();
+        // clawIntake.brake();
     }
 
 

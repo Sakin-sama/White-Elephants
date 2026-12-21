@@ -4,10 +4,8 @@
 
 //Variables
     int autonSelection = 0;
-    int autonSelectionScrollAmount = 0;
     int teamSelection = 0;
     bool autonSelected = false;
-    const int GAMES_SELECTED = -1;
     std::vector<autonCategoryStruct> autonCategoryOptions = {
         {"Red", teamColor::RED, redAutonNames, redAutonFunctions},
         {"Blue", teamColor::BLUE, blueAutonNames, blueAutonFunctions},
@@ -61,7 +59,7 @@ Clears out any options with no autons
 /*
 Prints team selection
 */
-    void printTeamSelection() {
+    void printCategorySelection() {
         pros::lcd::print(0, "Select team color");
         for (int i = 0; i < autonCategoryOptions.size(); i++) {
             if (teamSelection == i) {
@@ -75,7 +73,7 @@ Prints team selection
 /*
 Move team selection up
 */
-    void teamSelectionUp(bool button) {
+    void categorySelectionUp(bool button) {
         if (button) {
             if (teamSelection > 0) {
                 teamSelection--;
@@ -88,7 +86,7 @@ Move team selection up
 /*
 Move team selection down
 */
-    void teamSelectionDown(bool button) {
+    void categorySelectionDown(bool button) {
         if (button) {
             if (teamSelection < autonCategoryOptions.size() - 1) {
                 teamSelection++;
@@ -106,9 +104,9 @@ Print available autons
 		pros::lcd::print(1,":D");
 		for (int i = 0; i < std::min(autons.size(), size_t(5)); i++) {
 			if (autonSelection == i) {
-				pros::lcd::print(i + 2,">%s",autons[i + autonSelectionScrollAmount].c_str());
+				pros::lcd::print(i + 2,">%s",autons[i % 5].c_str());
 			} else {
-				pros::lcd::print(i + 2," %s",autons[i + autonSelectionScrollAmount].c_str());
+				pros::lcd::print(i + 2," %s",autons[i % 5].c_str());
 			}
 		}
 	}
@@ -122,14 +120,7 @@ Move auton selection up
 				autonSelection--;
                 return;
 			}
-
-            if (autonSelectionScrollAmount > 0) {
-				autonSelectionScrollAmount--;
-                return;
-			}
-
-            autonSelection = std::min(autons.size(), size_t(5)) - 1;
-            autonSelectionScrollAmount = std::max(int(autons.size()) - 5, 0);
+            autonSelection = autons.size() - 1;
 		}
 	}
 
@@ -138,18 +129,11 @@ Move auton selection down
 */
 	void autonSelectionDown(bool button, std::vector<std::string>& autons) {
 		if (button) {
-			if (autonSelection < std::min(autons.size(), size_t(5)) - 1) {
+			if (autonSelection < autons.size() - 1) {
 				autonSelection++;
                 return;
 			}
-
-            if (5 + autonSelectionScrollAmount < autons.size()) {
-				autonSelectionScrollAmount++;
-                return;
-			}
-
             autonSelection = 0;
-            autonSelectionScrollAmount = 0;
 		}
 	}
 
@@ -164,13 +148,8 @@ make sure names match with function placement in arrays
         while (!autonSelected) {
             teamSelection = 0;
             autonSelection = 0;
-            autonSelectionScrollAmount = 0;
             while (!buttonStatus(options.select, ButtonPressTypes::NEW_RELEASE)) {
-                printTeamSelection();
-                teamSelectionUp(buttonStatus(options.moveSelectionUp, ButtonPressTypes::NEW_PRESS));
-                teamSelectionDown(buttonStatus(options.moveSelectionDown, ButtonPressTypes::NEW_PRESS));
-                //Breaks function when auton is selected
-                pros::delay(50);
+                // categorySelectionMenu(options);
             }
             while (buttonStatus(options.select)) {
                 pros::delay(25);
@@ -178,7 +157,7 @@ make sure names match with function placement in arrays
             clearlcdLines();
             if (autonCategoryOptions[teamSelection].color != teamColor::NONE) {
                 while (!buttonStatus(options.backOut)) {
-                    autonCategorySelectionMenu(options, autonCategoryOptions[teamSelection].autonCategoryNames);
+                    autonSelectionMenu(options, autonCategoryOptions[teamSelection].autonCategoryNames);
                     if (buttonStatus(options.select)) {
                         autonSelected = true;
                         break;
@@ -191,7 +170,14 @@ make sure names match with function placement in arrays
         }
 	}
 
-    void autonCategorySelectionMenu(const struct autonSelectorOptions& options, std::vector<std::string>& names) {
+    void categorySelectionMenu(const struct autonSelectorOptions& options, std::vector<std::string>& names) {
+        printCategorySelection();
+        categorySelectionUp(buttonStatus(options.moveSelectionUp, ButtonPressTypes::NEW_PRESS));
+        categorySelectionDown(buttonStatus(options.moveSelectionDown, ButtonPressTypes::NEW_PRESS));
+        pros::delay(50);
+    }
+
+    void autonSelectionMenu(const struct autonSelectorOptions& options, std::vector<std::string>& names) {
         printAutons(names);
         autonSelectionUp(buttonStatus(options.moveSelectionUp, ButtonPressTypes::NEW_PRESS), names);
         autonSelectionDown(buttonStatus(options.moveSelectionDown, ButtonPressTypes::NEW_PRESS), names);

@@ -7,12 +7,10 @@
         BLUE,
         SKILLS,
         TESTING,
-        NONE,
-        GAMES
+        NONE
     };
 //Variables
     extern int autonSelection;
-    extern int autonSelectionScrollAmount;
     extern int teamSelection;
     extern bool autonSelected;
     extern const int GAMES_SELECTED;
@@ -38,11 +36,12 @@
     extern std::vector<autonCategoryStruct> autonCategoryOptions;
 //Functions
     void clear0AutonCategories ();
-    void printTeamSelection ();
-    void teamSelectionUp(bool button);
-    void teamSelectionDown(bool button);
+    void printCategorySelection ();
+    void categorySelectionUp(bool button);
+    void categorySelectionDown(bool button);
+    void categorySelectionMenu(const struct autonSelectorOptions& options, std::vector<std::string>& names);
     void printAutons(std::vector<std::string>& autons);
     void autonSelectionUp(bool button, std::vector<std::string>& autons);
     void autonSelectionDown(bool button, std::vector<std::string>& autons);
     void autonSelector(const struct autonSelectorOptions& options = {});
-    void autonCategorySelectionMenu(const struct autonSelectorOptions& options, std::vector<std::string>& names);
+    void autonSelectionMenu(const struct autonSelectorOptions& options, std::vector<std::string>& names);
