@@ -6,7 +6,6 @@
     extern int autonSelection;
     extern int autonSelectionScrollAmount;
     extern bool autonSelected;
-    extern const int GAMES_SELECTED;
 //Structs
     struct autonSelectorOptions {
         /*
@@ -17,7 +16,6 @@
         std::optional<pros::controller_digital_e_t> moveSelectionDown = std::nullopt;
         pros::controller_digital_e_t select = pros::E_CONTROLLER_DIGITAL_A;
         std::optional<pros::controller_digital_e_t> backOut = std::nullopt;
-        std::optional<pros::controller_digital_e_t> gamesButton = std::nullopt;
     };
     struct autonCategoryStruct {
         std::string name;

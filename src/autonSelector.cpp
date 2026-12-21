@@ -60,8 +60,7 @@ Clears out any options with no autons
 Prints team selection
 */
     void printCategorySelection() {
-        pros::lcd::print(0, "Select auton category!");
-        pros::lcd::print(1, ":D");
+        pros::lcd::print(0, "Select auton category");
         for (int i = 0; i <= std::min(size_t(5), autonCategoryOptions.size() - 1); i++) {
             if (i == categorySelection) {
                 pros::lcd::print(i + 2, ">%s", autonCategoryOptions[i + categorySelectionScrollAmount].name.c_str());
@@ -99,8 +98,8 @@ Move team selection down
 Print available autons
 */
     void printAutons(std::vector<std::string>& autons) {
-        pros::lcd::print(0, "Auton programs!");
-        pros::lcd::print(1, ":D");
+        pros::lcd::print(0, "Programs for following category:");
+        pros::lcd::print(1, "'%s'", autonCategoryOptions[categorySelection + categorySelectionScrollAmount].name.c_str());
         for (int i = 0; i <= std::min(size_t(5), autons.size() - 1); i++) {
             if (i == autonSelection) {
                 pros::lcd::print(i + 2, ">%s", autons[i + autonSelectionScrollAmount].c_str());
@@ -157,8 +156,6 @@ make sure names match with function placement in arrays
         fitAutonCategoriesToTemplate(options.select);
         clear0AutonCategories();
         while (autonCategoryOptions.size() > 0 && !autonSelected) {
-            categorySelection = 0;
-            categorySelectionScrollAmount = 0;
             autonSelection = 0;
             autonSelectionScrollAmount = 0;
             while (!buttonStatus(options.select, ButtonPressTypes::NEW_RELEASE)) {

@@ -2,9 +2,9 @@
 
 // Auton names
     std::vector<std::string> redAutonNames = {
-        "Right red",
-        "N/A 1",
-        "N/A 2"
+        "Right (3-pin)",
+        "Right (2-pin)",
+        "Right (1-pin)"
     };
 
     std::vector<std::string> blueAutonNames = {
