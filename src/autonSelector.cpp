@@ -9,11 +9,11 @@
     bool autonSelected = false;
     const int GAMES_SELECTED = -1;
     std::vector<autonCategoryStruct> autonCategoryOptions = {
-        {"Red", teamColor::RED, redAutonNames, redAutonFunctions},
-        {"Blue", teamColor::BLUE, blueAutonNames, blueAutonFunctions},
-        {"Skills", teamColor::SKILLS, skillsAutonNames, skillsAutonFunctions},
-        {"Testing", teamColor::TESTING, testingAutonNames, testingAutonFunctions},
-        {"None", teamColor::NONE, {}, {}},
+        {"Red", redAutonNames, redAutonFunctions},
+        {"Blue", blueAutonNames, blueAutonFunctions},
+        {"Skills", skillsAutonNames, skillsAutonFunctions},
+        {"Testing", testingAutonNames, testingAutonFunctions},
+        {"None", {}, {}, true},
     };
 
 /*
@@ -50,7 +50,7 @@ Clears out any options with no autons
 */
     void clear0AutonCategories() {
         for (int i = 0; i < autonCategoryOptions.size();) {
-            if (autonCategoryOptions[i].autonCategoryFunctions.size() == 0 && autonCategoryOptions[i].color != teamColor::NONE) {
+            if (autonCategoryOptions[i].autonCategoryFunctions.size() == 0 && autonCategoryOptions[i].keepWhenEmpty == false) {
                 autonCategoryOptions.erase(autonCategoryOptions.begin() + i);
             } else {
                 i++;
@@ -185,7 +185,7 @@ make sure names match with function placement in arrays
                         break;
                     }
                 }
-            } else if (autonCategoryOptions[teamSelection].color != teamColor::NONE) {
+            } else if (autonCategoryOptions[teamSelection].keepWhenEmpty == false) {
                 while (!buttonStatus(options.backOut)) {
                     autonCategorySelectionMenu(options, autonCategoryOptions[teamSelection].autonCategoryNames);
                     if (buttonStatus(options.select)) {

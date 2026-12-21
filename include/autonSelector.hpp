@@ -1,15 +1,6 @@
 #include "autonOptions.hpp"
 #include "/games/gameOptions.hpp"
 
-//Classes
-    enum class teamColor {
-        RED,
-        BLUE,
-        SKILLS,
-        TESTING,
-        NONE,
-        GAMES
-    };
 //Variables
     extern int autonSelection;
     extern int autonSelectionScrollAmount;
@@ -30,9 +21,9 @@
     };
     struct autonCategoryStruct {
         std::string name;
-        teamColor color;
         std::vector<std::string> autonCategoryNames;
         std::vector<functionPointer> autonCategoryFunctions;
+        bool keepWhenEmpty = false;
     };
 //Vectors
     extern std::vector<autonCategoryStruct> autonCategoryOptions;
