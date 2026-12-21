@@ -7,11 +7,11 @@
     int autonSelectionScrollAmount = 0;
     bool autonSelected = false;
     std::vector<autonCategoryStruct> autonCategoryOptions = {
+        {"None", {}, {}, true},
         {"Red", redAutonNames, redAutonFunctions},
         {"Blue", blueAutonNames, blueAutonFunctions},
         {"Skills", skillsAutonNames, skillsAutonFunctions},
-        {"Testing", testingAutonNames, testingAutonFunctions},
-        {"None", {}, {}, true},
+        {"Testing", testingAutonNames, testingAutonFunctions}
     };
 
 /*

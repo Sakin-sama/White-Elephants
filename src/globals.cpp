@@ -1,6 +1,4 @@
 #include "globals.hpp"
-#include "helpers.hpp"
-#include <algorithm>
 
 // INTAKE IS THE FRONT
 bool doNOTPrint = true;
