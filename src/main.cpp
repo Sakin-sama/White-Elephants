@@ -18,11 +18,11 @@ void initialize() {
 	// works, refer to the fmtlib docs
 
 	// Auton selection
-	  autonSelector({
-        .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
-        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN,
-        .backOut = pros::E_CONTROLLER_DIGITAL_B
-      });
+	//   autonSelector({
+    //     .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
+    //     .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN,
+    //     .backOut = pros::E_CONTROLLER_DIGITAL_B
+    //   });
 
 	// thread to for brain screen and position logging
 	pros::Task screenTask([&]() {
@@ -44,6 +44,7 @@ void initialize() {
     clawRotate.set_encoder_units(pros::E_MOTOR_ENCODER_DEGREES);
     clawRotate.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    lift.tare_position();
 	intake.tare_position();
 	liftRotation.reset_position();
 	clawRotate.tare_position();
@@ -101,7 +102,7 @@ void autonomous() {
  */
 void opcontrol() {
   //Temporary code
-    goRightBlue1Pin();
+    goRightBlue2Pin();
   //Permanent code
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls

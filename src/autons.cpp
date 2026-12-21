@@ -1,4 +1,6 @@
 #include "autons.hpp"
+#include "globals.hpp"
+#include "lemlib/chassis/chassis.hpp"
 
 //Testing
     void testingPID() {
@@ -85,17 +87,37 @@
         //Sets up everything
         chassis.setBrakeMode(pros::E_MOTOR_BRAKE_BRAKE);
         chassis.setPose(-6.1, 60.35, 226);
-        clawRotate.move_absolute(275, 200);
+        clawRotate.move_absolute(280, 200);
         clawIntake.move(127);
         //Toggles
         intake.move(-127);
-        pros::delay(550);
+        pros::delay(650);
         clawIntake.brake();
         intake.brake();
         //Score first pin
         chassis.moveToPoint(-14.8, 53.3, 1250,{.minSpeed = 30}, false);
         clawIntake.move(-127);
         pros::delay(250);
+        lift.move_absolute(450, 200);
+        chassis.moveToPoint(-8, 54, 1000, {.forwards = false, .minSpeed = 50});
+        chassis.swingToHeading(190, DriveSide::RIGHT, 1000, {.minSpeed = 20});
+        chassis.moveToPoint(-12.7, 30, 1500);
+        chassis.turnToHeading(236, 250, {.minSpeed = 50});
+        chassis.moveToPose(-14.9, 27.5, 236, 1000, {}, false);
+        lift.move_absolute(0, 200);
+        clawRotate.move_absolute(265, 200);
+        clawIntake.move(127);
+        pros::delay(500);
+        lift.move_absolute(500, 200);
+        chassis.moveToPoint(-22, 21.6, 500, {.minSpeed = 45});
+        chassis.turnToHeading(355, 750, {.maxSpeed = 75});
+        chassis.moveToPoint(-23.7, 28, 3000, {.minSpeed = 90});
+        // pros::delay(1500);
+        // lift.move_absolute(250, 200);
+        // clawIntake.move(-127);
+        // pros::delay(750);
+        // lift.move_absolute(750, 200);
+        // pros::delay(1000);
     }
 
     void goRightBlue1Pin() {
@@ -112,9 +134,8 @@
         //Score first pin
         chassis.moveToPoint(-14.8, 53.3, 1250,{.minSpeed = 30}, false);
         clawIntake.move(-127);
-        pros::delay(250);
-        // chassis.moveToPoint(0, 0, 0, {}, false); //Needs to move away
-        // clawIntake.brake();
+        pros::delay(350);
+        clawIntake.brake();
     }
 
 
