@@ -1,4 +1,6 @@
 #include "main.h"
+#include "globals.hpp"
+#include "pros/misc.h"
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -20,12 +22,15 @@ void initialize() {
 	//Auton selection
 	  autonSelector({
         .moveSelectionUp = pros::E_CONTROLLER_DIGITAL_UP,
-        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN
+        .moveSelectionDown = pros::E_CONTROLLER_DIGITAL_DOWN,
+        .backOut = pros::E_CONTROLLER_DIGITAL_B,
+        .gamesButton = pros::E_CONTROLLER_DIGITAL_LEFT
       });
 
 	// thread to for brain screen and position logging
 	pros::Task screenTask([&]() {
 		while (true) {
+            if (!doNOTPrint) {
 			// print robot location to the brain screen
 			pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
 			pros::lcd::print(1, "Y: %f", chassis.getPose().y); // y
@@ -33,6 +38,7 @@ void initialize() {
 			pros::lcd::print(3, "driveSpeedMultiplier: %f", currentDriveSpeedMultiplier); // what speed is the drivetrain running at
             pros::lcd::print(4, "claw: %f", claw.get_position()); // what is the position of the claw
             pros::lcd::print(5, "lift: %f", lift.get_position()); // what is the position of the lift
+            }
 			// log position telemetry
 			lemlib::telemetrySink()->info("Chassis pose: {}", chassis.getPose());
 			// delay to save resources
@@ -102,7 +108,9 @@ void opcontrol() {
 
   //Permanent code
     if (teamSelection == GAMES_SELECTED) {
-        gameFunctions[autonSelection + autonSelectionScrollAmount]();
+        doNOTPrint = true;
+        snake::snakeCode();
+        doNOTPrint = false;
     } else {
 	chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 	//All of the robot controls

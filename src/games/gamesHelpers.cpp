@@ -1,4 +1,4 @@
-#include "/games/gamesHelpers.hpp"
+#include "games/gamesHelpers.hpp"
 
 namespace games {
     int cursorY = 0;
